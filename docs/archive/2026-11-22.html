@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Sunday 22 November 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Sunday 22 November 2026 · 14 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Nvidia researchers reckon ever-bigger context windows are a dead end, pushing retrieval and reasoning instead of just cramming more text into prompts.</li><li>Signal is restricting screenshots because AI agents built into Windows, Android and iOS can now read anything on your screen, including encrypted chats.</li><li>Palo Alto Networks is reportedly circling an Israeli AI cybersecurity startup for over $500 million, another sign vertical AI deals are heating up.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Nvidia researchers say bigger context windows won&#39;t fix AI&#39;s memory problem</a></li><li><a href="#story-1">Signal blocks screenshots on phones to fight AI agents reading your chats</a></li><li><a href="#story-2">Reports: China targeted AI chip secrets years before Nvidia smuggling scandal</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Deutsche Bank guides for over €33 billion revenue in 2026</a></li><li><a href="#story-4">SEC opens five-year sandbox for tokenised US stocks, eyes near-24-hour trading by 6 December</a></li><li><a href="#story-5">Could an AI debt bubble bursting hit Portugal&#39;s economy?</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Palo Alto Networks in talks to buy Israeli AI cyber startup Terra for over $500 million</a></li><li><a href="#story-7">SatSure seeks ₹200 crore Series B to expand satellite and AI operations</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Nvidia researchers say bigger context windows won&#39;t fix AI&#39;s memory problem</h3>
+    <p class="standfirst">A new paper from Nvidia&#39;s own research team argues that simply expanding how much text a model can read at once is the wrong way to build smarter AI.</p>
+    <div class="body"><p>Nvidia researchers have published work arguing that the industry&#39;s race to build ever-larger context windows — the amount of text an AI model can &#39;see&#39; and reason over in a single conversation — is reaching a dead end, according to The Decoder. Instead of brute-force expansion, they suggest future gains should come from smarter retrieval and reasoning techniques that let a model fetch only the relevant information rather than holding everything in memory at once.</p><p>Context windows have become a major marketing battleground: labs regularly tout models that can process hundreds of thousands or even millions of tokens, the small chunks of text an LLM processes, as a selling point for tasks like analysing long legal contracts or entire codebases. But stuffing more tokens into a prompt sharply increases inference cost, the computing expense of generating each response, and research has repeatedly shown that models often struggle to use information buried in the middle of very long inputs.</p><p>The critique matters because it comes from inside one of the companies whose chips power this race. If major labs shift investment away from raw context-window size and towards techniques like retrieval-augmented generation (RAG), which pulls in only the most relevant snippets of data on demand, that could change how AI products are built and priced, and dent demand for the memory-heavy hardware needed to run giant-context models.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPbXF6TUlfazBwTXdicE5fMkV0RnhLWmZGVlZDOUlULW1zcGgzSjZnQlFWZThqU3J6TU9ycFc0SGJBd01lcHlqaHltTmpscXpsejhEY0JBTldjVkhOcm9MT1dkRzZ2OThpTjljT0RYS0dvaXpJT1BYOWxNdTZNb2dha2xEa1R5YkFzdUQ1U3lhaUk1Zw?oc=5" target="_blank" rel="noopener">The Decoder</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Context window</dt><dd>This is the maximum amount of text, measured in tokens, that an AI model can consider at once when generating a reply. A 128,000-token window is roughly equivalent to a 300-page book.</dd></div><div><dt>Inference cost</dt><dd>Inference is simply running a trained model to produce an answer, and it costs money in computing power and electricity. Longer inputs and outputs mean more inference cost, which is why giant context windows aren&#39;t free.</dd></div><div><dt>Retrieval-augmented generation (RAG)</dt><dd>RAG is a technique where an AI model searches a database for relevant documents before answering, rather than trying to hold everything in its own memory. It&#39;s like letting someone consult a filing cabinet instead of memorising every file.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If you&#39;re learning to build with LLMs, this is a strong signal that RAG and retrieval skills are more valuable than simply learning to stuff huge prompts into a model. In an interview, you could note that efficient retrieval, not just bigger context windows, is where a lot of near-term engineering demand is heading.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Signal blocks screenshots on phones to fight AI agents reading your chats</h3>
+    <p class="standfirst">The encrypted messaging app says AI assistants built into phone operating systems pose an &#39;existential threat&#39; to its privacy guarantees.</p>
+    <div class="body"><p>Signal announced on Friday that it is restricting the ability to take screenshots within its Android and iOS apps, extending a protection it already applied on Windows. President Meredith Whittaker said the move responds to operating systems increasingly building in agentic AI — AI agents that can act on a user&#39;s behalf, including by scanning whatever is visible on screen.</p><p>Whittaker argued that once an OS-level AI agent captures what&#39;s on a user&#39;s display, that data can be stored or sent to a remote server entirely outside Signal&#39;s control, undermining the app&#39;s core promise that messages stay private between sender and receiver. Signal is one of the most widely used encrypted messaging apps precisely because it promises that not even the company itself can read users&#39; conversations, so any backdoor via screen-reading AI agents strikes at its core design.</p><p>Users can still turn the restriction off if they choose, though Whittaker warned doing so would &#39;break&#39; Signal&#39;s privacy guarantees. She also conceded the fix is incomplete, since AI agents could potentially access app data through other, less obvious routes. The episode highlights a growing tension between phone makers eager to build AI deeply into their operating systems and privacy-focused apps trying to keep user data out of reach.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQeF9fcWItOExCVmROWUl2MDVURkRCcVFwZDQ3UzN1U3FLQmtFZjZZclgwR0RkTGx1TnVxaUNGWFlZNmVSRG5KLXRkS2RZSWhfODdTMWFLNjdINlNNZmJRdzBOQ1NQR1RsV2VZck01d200dXVUblZmcEQ0UXpuMHNkb2k0dEgxems?oc=5" target="_blank" rel="noopener">ForkLog</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Agentic AI</dt><dd>Agentic AI refers to systems that don&#39;t just answer questions but can take actions on a device, such as reading what&#39;s on screen, clicking buttons, or sending messages, on a user&#39;s behalf.</dd></div><div><dt>End-to-end encryption</dt><dd>This means only the sender and the intended receiver can read a message, not even the app provider. If an AI agent reads your screen directly, it can bypass this protection entirely.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Privacy and security roles increasingly need to understand how agentic AI interacts with operating systems, not just with individual apps. This is a good example to raise in a security interview: the risk isn&#39;t just the app you&#39;re using, it&#39;s the AI layer sitting underneath it.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Reports: China targeted AI chip secrets years before Nvidia smuggling scandal</h3>
+    <p class="standfirst">Chinese intelligence efforts to acquire advanced AI chip technology reportedly predate the recent Nvidia smuggling controversy by years.</p>
+    <div class="body"><p>According to the New York Times, Chinese intelligence services have been attempting to obtain advanced AI chip technology and expertise for years, well before the recent controversy over Nvidia chips allegedly being diverted to China despite export controls. The report suggests a longer-running pattern of espionage activity targeting the semiconductor industry.</p><p>This context matters because US export controls restrict the sale of the most advanced AI chips to China, out of concern they could boost Chinese military and surveillance capabilities. Nvidia chips have reportedly ended up in China through indirect routes despite these controls, a diversion risk that regulators and lawmakers have been probing. Framing current smuggling concerns as part of a longer espionage campaign raises the stakes for how seriously Washington treats chip security.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPVkJNbHp2RjF0Y0hlVmh1aGRIQ2llajUxMFE2NXBhRHg4dDBtcHBhd2lrMzFpTDBhRnZPYTRMMWNVczNJdmtUM0wxUFFucEs3dlh3ZldjVmhDRFE3eXlqcXJKWnAzQzNmZGtHWVlrQzBrdVJjMHN6Q0ZSbmthdjk0Z3YySGRiOWtBVGtmaXY0cXRDdw?oc=5" target="_blank" rel="noopener">The New York Times</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls</dt><dd>These are government rules restricting the sale of sensitive technology, like advanced AI chips, to certain countries over national security worries.</dd></div><div><dt>Diversion risk</dt><dd>This is the danger that products sold legally to one buyer end up, through resellers or shell companies, in the hands of a restricted country or organisation anyway.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This reinforces why chip export compliance has become a serious career area, spanning legal, logistics and national security roles. It also ties directly into today&#39;s finance stories about AI-linked national security scrutiny.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Deutsche Bank guides for over €33 billion revenue in 2026</h3>
+    <p class="standfirst">Germany&#39;s biggest bank has reaffirmed its cost targets while pointing to revenue growth above €33 billion next year.</p>
+    <div class="body"><p>Deutsche Bank said it expects 2026 revenue to exceed €33 billion, according to TradingView, while reaffirming its existing cost targets. The guidance signals management&#39;s confidence in continued growth across its business lines heading into next year.</p><p>Banks regularly issue forward guidance like this to shape investor expectations ahead of full results, and hitting cost targets alongside revenue growth is seen as a sign of operational discipline. No further detail on the breakdown by division was available in the report.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxQNEpEZEtrdm9faGdRTzBzVE1iOUpMSElvTkMtUURmT0FiMXVZMDVJZE9RQm9WUHhBZHVkMlp4TEdEc3c2dzhUSHRuOGwwakh1WFpyaTUtRi15aUViVGozOTI5MS1hYmotbnoxdXVOcVNPQ2xCaTBWc3ZHM0pVMzdIMVBfdVIzZW85WmlDR0E5VVBLd0gtaURZcVhYTUxaT2EycE5mdWFacHlVUDZxTlZhZk81VUxGRVlUaWZ2RmExeWNnV1B5Skdod3NaUQ?oc=5" target="_blank" rel="noopener">TradingView</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Revenue guidance</dt><dd>This is a company&#39;s own forecast of how much money it expects to bring in, which investors use to judge whether the business is on track.</dd></div><div><dt>Cost target</dt><dd>A cost target is a goal a company sets for how much it plans to spend, often used alongside revenue goals to show it&#39;s growing profitably rather than just spending more to grow.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding how banks set and communicate guidance is a basic but essential skill for anyone eyeing analyst roles in banking or equity research.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>SEC opens five-year sandbox for tokenised US stocks, eyes near-24-hour trading by 6 December</h3>
+    <p class="standfirst">The regulator is testing a system letting shares trade as digital tokens almost around the clock.</p>
+    <div class="body"><p>The US Securities and Exchange Commission has opened a five-year regulatory sandbox to experiment with tokenised versions of US stocks, according to BigGo Finance, with a target of enabling 23-hour trading by 6 December. Tokenisation means representing ownership of a share as a digital token on a blockchain-style ledger, rather than through traditional settlement systems.</p><p>A regulatory sandbox lets companies test new financial products under looser rules and closer supervision, so regulators can see how they behave before deciding whether to allow them more broadly. Extending stock trading hours close to round the clock would be a significant shift from today&#39;s standard market hours, potentially letting investors react to news at any time rather than waiting for the next trading session.</p><p>The initiative reflects growing interest from both regulators and exchanges in blending traditional securities markets with blockchain-style infrastructure. If the sandbox succeeds, it could pave the way for broader adoption of tokenised trading across US markets, though it remains a limited, supervised trial for now.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE83OGtJUlE4UnpQazQ2dEdaZlY3RE5ma2p0M3lOTHR3dTZZS2UwYjI0eGkxTWQ2b2V0THBJU1VSUHJxV2lrVW1oQ1RsNXJtSmQ5WnFWUjEyc3EwaGY2WXJSelhnZzh5VHNDUGo3eURFN3MyM3ptSXc?oc=5" target="_blank" rel="noopener">BigGo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Tokenisation (of stocks)</dt><dd>This means turning ownership of a share into a digital token recorded on a shared ledger, similar to how a cryptocurrency token represents a unit of value, so it can potentially be traded faster and more flexibly.</dd></div><div><dt>Regulatory sandbox</dt><dd>A sandbox is a controlled space where regulators let companies trial new products under close supervision and with limited risk, before deciding whether to permit them more widely.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Fintech roles increasingly blend knowledge of securities regulation with blockchain concepts, so understanding tokenisation and sandboxes is useful shorthand for showing you can bridge both worlds in an interview.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Could an AI debt bubble bursting hit Portugal&#39;s economy?</h3>
+    <p class="standfirst">Analysts are questioning whether heavy borrowing to fund the AI boom could spill into a wider financial crisis that reaches smaller economies like Portugal.</p>
+    <div class="body"><p>A piece in Essential Business raises concerns that debt taken on to finance the AI boom — much of it used to build data centres and buy chips — could pose risks beyond the US tech sector, potentially affecting economies like Portugal if a downturn triggers broader financial stress. The report frames this as part of a wider debate about whether current AI spending resembles a bubble.</p><p>Much of the AI infrastructure build-out, from data centres to chip supply deals, has been funded through borrowing rather than existing cash, including bonds issued by large tech firms. If AI company valuations or revenues fall short of expectations, concerns are that losses could ripple through lenders and investors well beyond Silicon Valley, a systemic risk that worries some economists given how large AI-related debt has become.</p><p>No specific figures on Portugal&#39;s exposure were given in the source, but the story reflects a broader pattern of commentators asking whether AI investment enthusiasm has outpaced the sector&#39;s actual revenues, and what happens to smaller, more exposed economies if sentiment turns.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbm5UYVFmRkdPUzRnalluemlrZzVwVVR5dDFxa011aE9QQlJ2M3NsNm0zRGtjZ2stYWQ1NlRxOU1udlVlT0dYN1p5TEJOVHNNZHdMTjBydWxtTnJHSW04VGFweFdPb2poU1cwUFlaVmxqakNpNGNVc3BfMmgwNEV3MkhYWGhSQUVOWXF2UTRJQjFQMzJhQ1B5dTlRMTBDdmppcVRsdkZJNnpDcVc0cWo2YXJfalFjNklBMU1aZFIxckg?oc=5" target="_blank" rel="noopener">Essential Business</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI bubble</dt><dd>This is the worry that AI company valuations and spending have risen faster than their actual profits justify, similar to the dotcom bubble of the late 1990s, and could eventually correct sharply.</dd></div><div><dt>Systemic risk</dt><dd>This describes the danger that problems in one part of the financial system, like heavy AI-related debt, spread and cause trouble across banks, markets and even countries not directly involved.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If you&#39;re moving into finance, being able to explain how AI infrastructure debt could create systemic risk, and why smaller economies might be exposed, is exactly the kind of big-picture thinking interviewers at banks look for.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Palo Alto Networks in talks to buy Israeli AI cyber startup Terra for over $500 million</h3>
+    <p class="standfirst">The US cybersecurity giant is reportedly negotiating to acquire Terra, an Israeli AI-focused cybersecurity startup, in a deal that could top half a billion dollars.</p>
+    <div class="body"><p>Palo Alto Networks is in talks to acquire Terra, an Israeli artificial intelligence cybersecurity startup, in a deal reportedly worth more than $500 million, according to Calcalistech. Palo Alto Networks is one of the world&#39;s largest cybersecurity companies, and the move would add Terra&#39;s AI-driven technology to its existing product lineup.</p><p>Israel has become a major hub for cybersecurity startups, many of them founded by veterans of the country&#39;s intelligence and military technology units, and its vertical AI companies — AI tools built for one specific industry or problem rather than general use — are frequently acquired by larger US firms looking to add specialised capabilities quickly rather than building them in-house.</p><p>If completed, the acquisition would be one of the larger AI-cybersecurity deals of the year, underscoring how established security vendors are racing to fold AI-specific threat detection and defence tools into their platforms rather than compete with nimble startups from scratch.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5RMERTdEdfbE1PZTBHbVRhVE02bGpBbWFManZRd2dPckJfQ3FjU0ZpMFFMNXV6bnVLcno1YXc0ekFKZDd2SmJCXzE5cHcxSldPUUxpV2l3TS1GYkZzS2xBQ2FCeTFNMU0?oc=5" target="_blank" rel="noopener">www.calcalistech.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Vertical AI</dt><dd>Vertical AI means an AI product built for one specific industry or use case, like cybersecurity threat detection, rather than a general-purpose assistant that does many things.</dd></div><div><dt>Acquisition</dt><dd>An acquisition is when one company buys another outright, as opposed to merely investing in it, usually to gain its technology, talent or customers quickly.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Cybersecurity is one of the clearest areas where AI is being bought rather than built from scratch, which is worth knowing if you&#39;re considering a career bridging AI and security.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>SatSure seeks ₹200 crore Series B to expand satellite and AI operations</h3>
+    <p class="standfirst">The Indian satellite data startup is raising fresh funding to grow its AI-driven analytics business.</p>
+    <div class="body"><p>Indian startup SatSure is targeting a Series B funding round of ₹200 crore (roughly £19 million) to expand its satellite imaging and AI operations, according to TechGig. SatSure uses satellite data combined with AI analysis to generate insights for sectors like agriculture, infrastructure and insurance.</p><p>A Series B round typically comes after a startup has proven its product works and is used by paying customers, with the new money used to scale operations, hire more staff and expand into new markets, rather than simply prove the idea works. For SatSure, this means growing its satellite data and AI capacity to serve a wider range of industries relying on remote sensing insights.</p><p>The raise reflects continued investor appetite for vertical AI startups that apply machine learning to a specific, data-rich domain like satellite imagery, rather than building general-purpose AI models from scratch.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbHJIdmNPc1BKRk16dEYtaV9vRUZyUmJOZ1pMdWxXUVd4MG9SQkU1ekJLU3Jnc1FJaVVTQ01HVkRFd2FYdWV1NWppcjI1REN2WEJIRm02VmZZWVFFZWpwMnpEaGRPM19hcnNxTWVRRWRRcmx3S0gzYkpYWFFyYlhGTTRTMEZaZWNXWERqNHZSRzRHTm1TZXUwakVQaGdCbmlyLU10akQ3NDk?oc=5" target="_blank" rel="noopener">TechGig</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Series B</dt><dd>This is typically the third major round of startup fundraising, used to help a company that has already proven its product works scale up operations rather than just test an idea.</dd></div><div><dt>Crore</dt><dd>A crore is an Indian unit equal to 10 million, so ₹200 crore equals ₹2 billion, roughly £19 million at typical exchange rates.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Satellite-plus-AI startups show how vertical AI extends well beyond software into physical data like imagery, which is useful to mention if you&#39;re interested in AI applications outside the usual chatbot and coding-assistant space.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating a context window limit</h2>
+  <p class="src">Based on: <a href="#story-0">Nvidia researchers say bigger context windows won&#39;t fix AI&#39;s memory problem</a></p>
+  <p style="margin:0">Nvidia&#39;s researchers argue that simply expanding context windows isn&#39;t the answer to AI memory. Here&#39;s a tiny simulation showing why context windows have limits, and how you might truncate a conversation to fit one, using a fake LLM response instead of a real API call.</p>
+  <pre><code>import json
+
+def count_tokens(text):
+    # Rough approximation: 1 token ~= 1 word
+    return len(text.split())
+
+def truncate_to_window(messages, max_tokens):
+    kept = []
+    total = 0
+    for msg in reversed(messages):
+        tokens = count_tokens(msg)
+        if total + tokens &gt; max_tokens:
+            break
+        kept.insert(0, msg)
+        total += tokens
+    return kept, total
+
+def fake_llm_call(prompt):
+    # Pretend response instead of a real API request
+    return json.dumps({
+        &#34;model&#34;: &#34;demo-llm&#34;,
+        &#34;reply&#34;: f&#34;I considered {count_tokens(prompt)} tokens of context.&#34;
+    })
+
+conversation = [
+    &#34;User: What&#39;s the capital of France?&#34;,
+    &#34;Assistant: Paris.&#34;,
+    &#34;User: And what&#39;s its population roughly?&#34;,
+    &#34;Assistant: Around 2.1 million in the city itself.&#34;,
+    &#34;User: Now explain quantum entanglement in detail please.&#34;
+]
+
+max_window = 15
+fitted, used = truncate_to_window(conversation, max_window)
+prompt = &#34;\n&#34;.join(fitted)
+
+print(&#34;Kept messages:&#34;, fitted)
+print(&#34;Tokens used:&#34;, used, &#34;/&#34;, max_window)
+print(fake_llm_call(prompt))</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>count_tokens approximates how many tokens a piece of text uses by counting words; real tokenisers are more complex but this gives the idea.</li><li>truncate_to_window walks backwards through the conversation, keeping the most recent messages until adding another would exceed max_tokens, mimicking how a context window drops older content.</li><li>fake_llm_call stands in for a real API request to an LLM, returning a JSON string so you can see the shape of a typical API response without needing an API key.</li><li>The conversation list simulates a chat history, and max_window simulates a small context window to make the truncation effect obvious.</li><li>The final print statements show which messages survived the truncation and how many &#39;tokens&#39; were used out of the limit.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Try lowering max_window to 8 and see which messages get dropped, then add a sixth message to the conversation list and observe how the truncation changes.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">In a team meeting, a colleague suggests buying the most expensive LLM plan purely because it offers a 2-million-token context window, so you can paste entire codebases into every prompt.</p>
+    <p class="ask">Based on today&#39;s reporting from Nvidia researchers, what&#39;s the strongest counterpoint to raise?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Bigger context windows always improve accuracy, so the plan is a good idea</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Larger context windows increase inference cost and models often struggle to use information buried in the middle of very long inputs, so retrieval-based approaches may work better</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Context windows have nothing to do with inference cost</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Tokens and context windows are irrelevant to how LLMs process text</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Nvidia&#39;s researchers argue that expanding context windows has diminishing returns and real costs, with retrieval techniques often performing better; the other options either reverse the finding or deny basic facts about how LLMs work.</p>
+        <div class="chips"><span>Context window</span><span>Inference cost</span><span>Retrieval-augmented generation (RAG)</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">You&#39;re an analyst in your first week at a bank, and your manager asks you to summarise why the SEC&#39;s new sandbox for tokenised stocks matters.</p>
+    <p class="ask">Which explanation best captures what a regulatory sandbox is for?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It&#39;s a permanent rule change that immediately applies to all US stocks</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It&#39;s a supervised, time-limited trial letting a new product like tokenised trading be tested under close regulatory oversight before wider rules are decided</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It&#39;s a nickname for a hedge fund that trades only tokenised assets</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It&#39;s a tax-free zone for cryptocurrency trading</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> A sandbox is specifically a controlled testing environment, not a permanent rule or a type of fund; the SEC&#39;s five-year trial fits this definition exactly.</p>
+        <div class="chips"><span>Regulatory sandbox</span><span>Tokenisation (of stocks)</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">During an interview, you&#39;re asked why some commentators worry that heavy borrowing to fund AI data centres could matter beyond the US tech sector, even for smaller economies.</p>
+    <p class="ask">What&#39;s the best way to frame the risk?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>AI debt is contained entirely within tech companies and cannot affect other sectors or countries</span></button></li><li><button type="button" data-i="1"><b>B</b><span>If AI valuations or revenues disappoint, losses on AI-related debt could ripple through lenders and markets globally, creating systemic risk well beyond Silicon Valley</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Systemic risk only applies to retail banks, not debt linked to technology companies</span></button></li><li><button type="button" data-i="3"><b>D</b><span>AI bubbles are purely a marketing term with no connection to actual financial risk</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Systemic risk describes exactly this kind of contagion, where trouble in one heavily indebted sector spreads to banks and markets elsewhere; the other options understate or dismiss the connection entirely.</p>
+        <div class="chips"><span>AI bubble</span><span>Systemic risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">A founder pitches you on their satellite-imagery-plus-AI startup, explaining they&#39;re raising a Series B to expand into new industries after proving the product works with early customers.</p>
+    <p class="ask">What does the term Series B tell you about the stage of this company?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It&#39;s the company&#39;s very first funding round, testing an unproven idea</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It&#39;s typically a later round, used once a startup has a working, customer-validated product and wants to scale operations rather than prove a concept</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It means the company is about to go public via an IPO</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It refers to a type of loan rather than equity investment</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Series B rounds generally follow earlier seed and Series A rounds, coming after a product has shown it works, and are used to scale rather than validate the idea from scratch; the other options confuse it with IPOs, seed rounds or debt.</p>
+        <div class="chips"><span>Series B</span><span>Vertical AI</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition<a href="#story-6">see story</a></dt><dd>An acquisition is when one company buys another outright, as opposed to merely investing in it, usually to gain its technology, talent or customers quickly.</dd></div><div><dt>Agentic AI<a href="#story-1">see story</a></dt><dd>Agentic AI refers to systems that don&#39;t just answer questions but can take actions on a device, such as reading what&#39;s on screen, clicking buttons, or sending messages, on a user&#39;s behalf.</dd></div><div><dt>AI bubble<a href="#story-5">see story</a></dt><dd>This is the worry that AI company valuations and spending have risen faster than their actual profits justify, similar to the dotcom bubble of the late 1990s, and could eventually correct sharply.</dd></div><div><dt>Context window<a href="#story-0">see story</a></dt><dd>This is the maximum amount of text, measured in tokens, that an AI model can consider at once when generating a reply. A 128,000-token window is roughly equivalent to a 300-page book.</dd></div><div><dt>Cost target<a href="#story-3">see story</a></dt><dd>A cost target is a goal a company sets for how much it plans to spend, often used alongside revenue goals to show it&#39;s growing profitably rather than just spending more to grow.</dd></div><div><dt>Crore<a href="#story-7">see story</a></dt><dd>A crore is an Indian unit equal to 10 million, so ₹200 crore equals ₹2 billion, roughly £19 million at typical exchange rates.</dd></div><div><dt>Diversion risk<a href="#story-2">see story</a></dt><dd>This is the danger that products sold legally to one buyer end up, through resellers or shell companies, in the hands of a restricted country or organisation anyway.</dd></div><div><dt>End-to-end encryption<a href="#story-1">see story</a></dt><dd>This means only the sender and the intended receiver can read a message, not even the app provider. If an AI agent reads your screen directly, it can bypass this protection entirely.</dd></div><div><dt>Export controls<a href="#story-2">see story</a></dt><dd>These are government rules restricting the sale of sensitive technology, like advanced AI chips, to certain countries over national security worries.</dd></div><div><dt>Inference cost<a href="#story-0">see story</a></dt><dd>Inference is simply running a trained model to produce an answer, and it costs money in computing power and electricity. Longer inputs and outputs mean more inference cost, which is why giant context windows aren&#39;t free.</dd></div><div><dt>Regulatory sandbox<a href="#story-4">see story</a></dt><dd>A sandbox is a controlled space where regulators let companies trial new products under close supervision and with limited risk, before deciding whether to permit them more widely.</dd></div><div><dt>Retrieval-augmented generation (RAG)<a href="#story-0">see story</a></dt><dd>RAG is a technique where an AI model searches a database for relevant documents before answering, rather than trying to hold everything in its own memory. It&#39;s like letting someone consult a filing cabinet instead of memorising every file.</dd></div><div><dt>Revenue guidance<a href="#story-3">see story</a></dt><dd>This is a company&#39;s own forecast of how much money it expects to bring in, which investors use to judge whether the business is on track.</dd></div><div><dt>Series B<a href="#story-7">see story</a></dt><dd>This is typically the third major round of startup fundraising, used to help a company that has already proven its product works scale up operations rather than just test an idea.</dd></div><div><dt>Systemic risk<a href="#story-5">see story</a></dt><dd>This describes the danger that problems in one part of the financial system, like heavy AI-related debt, spread and cause trouble across banks, markets and even countries not directly involved.</dd></div><div><dt>Tokenisation (of stocks)<a href="#story-4">see story</a></dt><dd>This means turning ownership of a share into a digital token recorded on a shared ledger, similar to how a cryptocurrency token represents a unit of value, so it can potentially be traded faster and more flexibly.</dd></div><div><dt>Vertical AI<a href="#story-6">see story</a></dt><dd>Vertical AI means an AI product built for one specific industry or use case, like cybersecurity threat detection, rather than a general-purpose assistant that does many things.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-11-22.html" aria-current="page">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li><li><a href="../archive/2026-11-03.html">2026-11-03</a></li><li><a href="../archive/2026-11-02.html">2026-11-02</a></li><li><a href="../archive/2026-11-01.html">2026-11-01</a></li><li><a href="../archive/2026-10-31.html">2026-10-31</a></li><li><a href="../archive/2026-10-30.html">2026-10-30</a></li><li><a href="../archive/2026-10-29.html">2026-10-29</a></li><li><a href="../archive/2026-10-28.html">2026-10-28</a></li><li><a href="../archive/2026-10-27.html">2026-10-27</a></li><li><a href="../archive/2026-10-26.html">2026-10-26</a></li><li><a href="../archive/2026-10-25.html">2026-10-25</a></li><li><a href="../archive/2026-10-24.html">2026-10-24</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>

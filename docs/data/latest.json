@@ -1,8 +1,8 @@
 {
-  "date_label": "Saturday 21 November 2026",
+  "date_label": "Sunday 22 November 2026",
   "talking_points": [
-    "Donald Trump has threatened a 'tremendous tax' on US firms building data centres abroad, putting him on a collision course with Big Tech's global cloud strategy.",
-    "Nvidia shares fell 13% after reports emerged that the SEC is probing how the chipmaker discloses revenue from Singapore and China.",
-    "Anthropic says one of its researchers helped crack the 150-year-old Riemann hypothesis, while coding startup Cognition is reportedly in talks to more than double its valuation to $75bn."
+    "Nvidia researchers reckon ever-bigger context windows are a dead end, pushing retrieval and reasoning instead of just cramming more text into prompts.",
+    "Signal is restricting screenshots because AI agents built into Windows, Android and iOS can now read anything on your screen, including encrypted chats.",
+    "Palo Alto Networks is reportedly circling an Israeli AI cybersecurity startup for over $500 million, another sign vertical AI deals are heating up."
   ]
 }
