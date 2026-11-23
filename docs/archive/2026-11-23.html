@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Monday 23 November 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Monday 23 November 2026 · 13 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Jensen Huang is back as Nvidia&#39;s chief executive just twelve days after resigning, sending the stock up around 30% in a single session.</li><li>CrowdStrike is buying rival Zscaler for $43.9 billion in an all-stock deal to build what it calls cybersecurity&#39;s &#39;operating system&#39; for the AI era.</li><li>The European Central Bank has warned that Europe&#39;s financial system is becoming dangerously dependent on a handful of AI giants.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Nvidia reinstates Jensen Huang as CEO, shares jump 30%</a></li><li><a href="#story-1">CrowdStrike to buy Zscaler for $43.9 billion in largest-ever cybersecurity deal for the firm</a></li><li><a href="#story-2">Amazon nears $7.5 billion deal for Israeli AI startup Decart</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">ECB warns financial system is dangerously reliant on a few AI giants</a></li><li><a href="#story-4">SEC reportedly probing Nvidia&#39;s accounting as stock drops nearly 14%</a></li><li><a href="#story-5">Debt-laden cloud firm shows AI boom leaves &#39;little room for error&#39;</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">UK defence AI startup Agon raises $70 million Series A at $450 million valuation</a></li><li><a href="#story-7">Indian startup Matters.AI raises ₹115 crore to expand data security platform</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Nvidia reinstates Jensen Huang as CEO, shares jump 30%</h3>
+    <p class="standfirst">Less than two weeks after resigning amid a scandal involving an alleged Chinese spy, Huang is back at the helm of the world&#39;s most valuable chipmaker.</p>
+    <div class="body"><p>Nvidia&#39;s board announced on Monday that it had unanimously voted to reinstate Jensen Huang as chief executive and chairman, reversing a decision that had stunned the tech industry less than a fortnight earlier. Huang had resigned after admitting to extramarital affairs, one of which was reportedly with a woman U.S. authorities suspect of being a Chinese intelligence asset, raising questions about national security given Nvidia&#39;s role supplying the chips that power much of the world&#39;s AI infrastructure.</p><p>The board said it consulted senior U.S. government officials before concluding Huang posed no national security risk, and President Trump publicly backed his return. A string of prominent tech executives, including Elon Musk and Y Combinator&#39;s Garry Tan, had signed a petition pushing the board to reverse course. Just days earlier, board chair Harvey Jones had told investors on an earnings call that reinstatement was not on the table, and the company had even hired an executive search firm to find a permanent replacement.</p><p>Nvidia shares surged roughly 30% on the news, a dramatic swing after the Nasdaq had suffered its worst week since the early days of Covid. Huang, who co-founded Nvidia in 1993, said he was returning with &#39;renewed commitment&#39;. The episode highlights how closely investors tie Nvidia&#39;s value to Huang personally, and how government scrutiny now shadows the AI chip industry even when the issue is personal conduct rather than policy.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.theverge.com/tech/1039937/nvidia-ceo-jensen-huang-reinstated" target="_blank" rel="noopener">The Verge</a> · <a href="https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair/" target="_blank" rel="noopener">AI - Ars Technica</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>CEO reinstatement</dt><dd>When a board reverses a resignation or firing and restores an executive to their old role. It&#39;s unusual because boards typically avoid the appearance of flip-flopping, which can unsettle investors.</dd></div><div><dt>National security risk review</dt><dd>A government assessment of whether a person or deal could threaten a country&#39;s security, often relevant when a company supplies technology with military or strategic importance, like advanced computer chips.</dd></div><div><dt>Premarket trading</dt><dd>Buying and selling of shares before the stock market officially opens, often used as an early signal of how investors will react to big news.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This saga shows how tightly a company&#39;s market value can be tied to one individual, a risk factor analysts call &#39;key person risk&#39; that you&#39;ll see discussed in company filings. In an interview, you could note how Nvidia&#39;s 30% swing illustrates investor sensitivity to leadership stability in the AI chip sector.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>CrowdStrike to buy Zscaler for $43.9 billion in largest-ever cybersecurity deal for the firm</h3>
+    <p class="standfirst">The all-stock takeover aims to build a single security platform as AI tools make cyberattacks faster and harder to stop.</p>
+    <div class="body"><p>CrowdStrike has agreed to acquire rival Zscaler for $43.9 billion in an all-stock deal, combining two major cybersecurity businesses as artificial intelligence increasingly powers both attacks and defences. Under the terms, Zscaler shareholders will receive 1.135 CrowdStrike shares for every share they hold, and the deal is expected to close in the second half of CrowdStrike&#39;s 2028 fiscal year. CrowdStrike shares fell about 5% on the news while Zscaler jumped more than 20%.</p><p>The combination pushes CrowdStrike into network security, a market Zscaler specialises in, and comes during a record year for cybersecurity dealmaking following high-profile hacks. CrowdStrike CEO George Kurtz said the goal is to build &#39;cybersecurity&#39;s operating system&#39; — a single control layer for deploying and securing AI tools, including autonomous AI agents that can take actions on a company&#39;s behalf. Analysts at JPMorgan said the deal gives CrowdStrike more breadth to compete with market leader Palo Alto Networks, whose combined value with recent acquisitions has made consolidation the industry&#39;s defining trend.</p><p>Both companies also posted strong quarterly results on Monday, beating Wall Street estimates. The deal is CrowdStrike&#39;s largest to date and follows a wave of similar mega-acquisitions this year, including Google&#39;s $32 billion purchase of Wiz and Palo Alto&#39;s $25 billion deal for CyberArk, as security vendors race to bundle AI protection into a single platform before rivals do.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/11/23/crowdstrike-zscaler-aquisition-ai-cyberattacks.html" target="_blank" rel="noopener">Tech</a> · <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPU2w2TDMydkFraWRxWkZLdktFU1VxbENCS0dORkc1VnlvcUdXY3A2eDNKdXpvRG1aYllHY2dSS3MwVFhORGxOMnlZeUg2ekZUczJDN3pDcjZmYU43U2VubHFhbllLT0t5bzQtamkta2dyZF95LVNvWnRRTUFwQ0gyNkd2V255TElPMVE?oc=5" target="_blank" rel="noopener">Sahyadri Startups</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>All-stock deal</dt><dd>An acquisition paid for using shares of the buyer&#39;s company rather than cash, meaning the target company&#39;s shareholders become shareholders in the combined business instead of receiving money.</dd></div><div><dt>Exchange ratio</dt><dd>The number of acquiring-company shares given for each share of the target company; here, 1.135 CrowdStrike shares were offered for every Zscaler share.</dd></div><div><dt>Control plane</dt><dd>A central system that manages and monitors other software or devices, similar to an air traffic control tower coordinating many planes rather than flying them itself.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Cybersecurity-for-AI is becoming its own fast-growing niche, creating demand for analysts and engineers who understand both security and how AI agents operate. If this comes up in an interview, mention how deal consolidation (CrowdStrike, Palo Alto, Google) signals the market treats AI security as essential infrastructure, not an add-on.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Amazon nears $7.5 billion deal for Israeli AI startup Decart</h3>
+    <p class="standfirst">Amazon is reportedly close to acquiring the technology and team behind Decart, an Israeli AI startup, as it looks to challenge Nvidia.</p>
+    <div class="body"><p>Amazon is reportedly nearing a deal worth around $7.5 billion to acquire the technology and team of Decart, an Israeli AI startup, according to multiple outlets. The reported deal would bring Decart&#39;s engineers and intellectual property into Amazon as the company builds out its own AI computing capabilities.</p><p>Details remain limited, with reports describing the move as part of Amazon&#39;s push to compete more directly with Nvidia in AI infrastructure. No official confirmation from Amazon or Decart has been published yet, and terms could still change before any deal is finalised.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ZTGJWcUNFNXRnM0V0R2pheVhHNzJLYTBoZWVLdTdWUVBpMEtQTFMzUVFmMmQ1elAzQzRxUWxTX3Y1RWVQalFfM3RlblgxOG5YVlJ0eXV1TGZ4MDEzakRvNzZ6Nk9oRTQ?oc=5" target="_blank" rel="noopener">CTech</a> · <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxNdXVRRkJ5Wm1MUVBfUW1yZDBPblktZVJhcUVZd2dZZlBqdmJwZmVkZEU3UTA2S1BWbTlkNGhvZElOcTJzSzd4V2NKUWZfZ1dpNktzTTh3Vjh6WVhERDVQSUFwSGo1bzYwbkxiTVNFYkNvdWxqaEVYVzUtWlBxR3lhS3VGN2liUQ?oc=5" target="_blank" rel="noopener">AI Magazine</a> · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOeTlfTHFQZjVqbmhvOGYwWGN6RThtLXhSZlR2bzRTM21NZXpvTU16cUNBYUN2aGRXMllJczZXaXl3TWNZZGdEVXh2M0IwN2hQNzR4cVdzaHBidGFNVXFIRGFnc1h5d3owM0NpZXdDN1k5TDNMZGJnenloVjJ2ZDF0Q3o0cGtZLW9I?oc=5" target="_blank" rel="noopener">조선일보</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acqui-hire</dt><dd>An acquisition made mainly to bring in a company&#39;s talented team and technology rather than its existing revenue or customers — like hiring an entire football squad instead of just the star player.</dd></div><div><dt>AI infrastructure</dt><dd>The computing hardware, chips, and data centres needed to train and run AI models, which is becoming as valuable to big tech firms as the AI software itself.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Big tech companies increasingly buy promising AI startups outright rather than just investing in them, a trend worth tracking if you&#39;re considering a startup job versus a big tech role. It also shows Amazon positioning itself in the same AI chip and infrastructure race as Nvidia, a theme running through today&#39;s other stories.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>ECB warns financial system is dangerously reliant on a few AI giants</h3>
+    <p class="standfirst">The European Central Bank says soaring AI valuations and concentrated exposure to a handful of firms pose a risk to financial stability.</p>
+    <div class="body"><p>The European Central Bank has warned that Europe&#39;s financial system is becoming overly dependent on a small number of large AI companies, flagging the risk that a sharp fall in AI valuations could ripple through banks, pension funds, and insurers that hold exposure to these firms.</p><p>The warning adds to a growing chorus of concern from regulators and economists about whether AI stock valuations have run ahead of the technology&#39;s proven business value, echoing fears about concentration risk — when too much of the financial system&#39;s health depends on too few companies succeeding.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOVkRPSVkzdEdJY2l0QWhpaEk1ZDZLd3YtYVJic0xHN2tiNTl1R2djWmJHNEtaMVRCc3JwREI1YXBESTR5TnVxU0x0WDU2TnlGWkNXamI1UTRtWWtyaDdVZmlYNk5uaXZRaV9iM05oSlh3ZnZwRjBaU0hndk5SeUdidlU4bWZYQ0lYT3FKSGxJNEg5ck8xbnpmUzZGdmdWRElfeHpGQ0RvaklKd0Nt?oc=5" target="_blank" rel="noopener">Essential Business</a> · <a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5hSXNxWmFqc1FxeEFNZGM5ZUdWXzROYzNpbWd2NFNGNUw5eE0zb004RnRKTWJOSG1OcTE5RXAtTllDdTBzTWNMQVctd3pEcS1MTXJ4NXRaa2xtRmtVMkhMVGN0czlNcG5LRmo0Y01sbzB4dHEw?oc=5" target="_blank" rel="noopener">Paperjam.lu</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Concentration risk</dt><dd>The danger that comes from too much money being tied up in a small number of assets or companies, so if one of them stumbles, the damage spreads widely — like a pension fund holding most of its money in one stock.</dd></div><div><dt>Financial stability</dt><dd>A term central banks use to describe a financial system that can absorb shocks without spiralling into crisis, such as banks failing or credit drying up across the economy.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Central bank warnings like this often precede tighter regulation or stress tests for banks with AI-related exposure, which could affect compliance and risk-management hiring in finance. It&#39;s also a useful counterpoint to mention alongside today&#39;s Nvidia stories when discussing whether the AI boom carries systemic risk.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>SEC reportedly probing Nvidia&#39;s accounting as stock drops nearly 14%</h3>
+    <p class="standfirst">A reported regulatory investigation into how Nvidia recognises its $115.8 billion in revenue has rattled investors already nervous about an AI bubble.</p>
+    <div class="body"><p>Nvidia shares reportedly fell as much as 13.8% after reports emerged that the U.S. Securities and Exchange Commission is examining the company&#39;s accounting practices, specifically how it records revenue, which totalled $115.8 billion in recent reporting. The probe comes on top of the turmoil around CEO Jensen Huang&#39;s brief resignation and reinstatement.</p><p>Some analysts argued the sell-off made Nvidia&#39;s stock look undervalued relative to its underlying business, even as the scrutiny raises questions about the quality and sustainability of the company&#39;s reported growth during the AI spending boom.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9uTTd3UHR1bjdTUXQ2TmtSRVJFb3VyVmRCOEtVYVJWRXlYSXF1dVFIdDR6NXBvUHByZ0NCOEo5TndJX1dzUFNpQlRMbzNKVlpfcEMxX0pNc2VXRVZkNXNWTFFYLUFMWnlwU21KcG9wbF8?oc=5" target="_blank" rel="noopener">Korea IT Times</a> · <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1ESDJaY1o5VHhfSVVDNzJyd3MyLTNsZ01CdkdRamp5Y3ZwbWtGQ3gySFJtS1d1QWJCLXdIS3ZEWDJQQXlubWZSRnhiX3daS3VITV9tVVh3QjZJYTJkelo3aXdBS3RiMU9CdmI1SC1STjFzUQ?oc=5" target="_blank" rel="noopener">Markets.com</a> · <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOWjBkdEtTSzYxVUpDbTlQcU1yS2tRbWRfOGFiVm9YbzZ3OHRGZFZXZ0ltNFNwMTZtMlpGMUVXcFpUSWEycmJmbUhaWmtfdFJMdmhSeFNud3pqaGFRcHFsSGFhcnU2TlJ0dF9iWGlxXzQ2LUQ1WXVTeEtkZTR2cE9YbjQydElyV2tOekNVMlVXUnNEY2kzdExibTRUQzYyalRJZm9ibWlHWlphWnRUZ1RaRDZDNTB6TV9zRXpsUHpXRVBmdkhoQ0EydWpTa9IB0AFBVV95cUxOcnBpRGluQU5Tc3JiTzJCTHU5M21JVFpXMTI3YXk2SHQzM21xLUFvRDFNVGNvWjVjUGh1NTRmeC1MWVRLNnNxUkxILUxrMVpWekh3aGVBRHd5YkUwdGZlNFQyYWJFMDNnaFc5Y2dZN3oxRkpkS25Fa3pUWGoybFJFQjRxNVpXZmllLW9oMXJtcDktVkFjenJERnBVWFhIb0V5cjFVNDhwMFJac1B5U2dRdHk5ckxySndIZDQ1bGJxZGFpZUNjNmFDd1BIQlM5SkJ6?oc=5" target="_blank" rel="noopener">Simply Wall St</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>SEC investigation</dt><dd>A formal review by the U.S. Securities and Exchange Commission, the regulator that oversees stock markets and company disclosures, to check whether a company has broken securities laws.</dd></div><div><dt>Revenue recognition</dt><dd>The accounting rules that decide exactly when a company is allowed to count money as &#39;earned&#39; revenue — for example, whether a multi-year supply deal is booked all at once or spread over several years.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding revenue recognition is a genuinely useful technical skill for finance interviews, since it&#39;s a common area regulators scrutinise when a company&#39;s growth looks almost too good. Pair this with story 5 on AI debt to see why regulators are nervous about the accounting behind the AI boom.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Debt-laden cloud firm shows AI boom leaves &#39;little room for error&#39;</h3>
+    <p class="standfirst">A heavily indebted cloud computing company is being cited as a warning sign of how leveraged the AI infrastructure buildout has become.</p>
+    <div class="body"><p>A report highlights how a cloud computing company that has taken on significant debt to fund AI data centre expansion illustrates the financial fragility underlying parts of the AI boom, with commentators warning there is &#39;little room for error&#39; if revenue growth slows or borrowing costs rise.</p><p>The piece adds to a wider debate about whether heavy borrowing to fund AI infrastructure — similar in scale to the spending seen in past tech booms — could leave some companies exposed if demand for AI computing doesn&#39;t grow as quickly as expected.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNbHFEdUcwUjdUdVRBbE1VbnloeE8xRTZTVl9IWFp3MmxKZDktUm5pbE1ZRTFwZHN2Tl9peEpqa2RpOHRSbVg0V21kZmVmbmpvWTE4QTNGN0drMEZwOEY3cGRPRFpSNHktTHlvSlhlelIwVVBZZDB1aEdodjMwNUV3MUtrRlMtNmFqYUxhYkxIVGREUkFmSFp2Q1ZZS2JNcnlSa0RJ?oc=5" target="_blank" rel="noopener">The Guardian</a> · <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPRUhFZVJBU3RIdUNqZmxqQjBzM3k5cmFuckpzNUtMXzRFQjd0MjdtV19KTUhmYlFMMnV3bkFxRUxhT016V3VfcEJFTmZVLXZLVXZoaWpaS2EzQXh6WjVaa2hVOU4weW1iQzJ1OWh4bGFPd3VWMklyQkViLWVzR2lYNldEYnQ1Y3JYYTFnUmRfc3VuOHBZbXpjc0FxRXpBWjRUS1dqd21YUWZHRmNDVjJzbnJ4b3BSM2tybGc?oc=5" target="_blank" rel="noopener">Magzter</a> · <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE4zTEo5YXZBQW9WbTFtWFlqQW9IMWhyb18wa2Jtam5jM252Tlcwb3VpNVdKdEFTcXFLNUxvWE9qcW01QllIZUNkUnNEbEQ2UnVoektjMTZJRFVCLUJNQzkyZ3BvTXdHNGc1X3pFazQ5Z1dwbmhhVVR0cQ?oc=5" target="_blank" rel="noopener">BIG by Matt Stoller</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Leverage (debt financing)</dt><dd>Using borrowed money to fund expansion rather than only using cash on hand, which can boost returns when things go well but magnifies losses if revenue falls short of expectations.</dd></div><div><dt>Capital expenditure (capex)</dt><dd>Reminder: money a company spends on long-term assets like data centres or chips, as opposed to day-to-day running costs. Heavy capex funded by debt is exactly what&#39;s worrying analysts about AI infrastructure firms.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is a useful real-world case for understanding balance-sheet risk, a core skill in credit analysis and equity research roles. It links directly to the ECB&#39;s warning above — both point to the same underlying concern about debt and valuation in the AI infrastructure supply chain.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>UK defence AI startup Agon raises $70 million Series A at $450 million valuation</h3>
+    <p class="standfirst">The London-based startup, building AI simulations for autonomous military systems, attracted backing from a former Sequoia leader and UK state-linked investors.</p>
+    <div class="body"><p>Agon, a UK-based defence AI startup, has raised around $70 million (roughly €64 million) in a Series A funding round that values the company at about $450 million. Investors reportedly include UK-linked funds SovAI and NSSIF, alongside a former senior figure from venture capital firm Sequoia.</p><p>The company is developing AI-driven simulation technology intended to support autonomous military systems, part of a wider trend of investors backing &#39;sovereign&#39; defence technology built within allied countries rather than relying on foreign suppliers.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxOSVk4U2F6ZURISnU5RHJXRnBsRk14WGJvUHJXNU9OeWdyOG1RZjBneXVZaGI5TWF6MEdHaE9IQUkzNXRITnkyekhmbzVyTW5mUHdOR0hQclhYSnNNbGxhTWZCYmE4RFB2S3p4VGJqLWN5UHl6b2VKX3FmbHRDc0h5OVMyVnFzUWQ4bUVVQU0zZjJUVG9aT0M3ekwzbEgxWThrNGxlSzFfajRKWDlQbUMzWmYwRDZSZW9fTXowbUVlSnJNcU41cFp6Wkw3MEJVZW1iZVpxMmVLeVo5NXkxdGlSaGd2SGM0MlRZ?oc=5" target="_blank" rel="noopener">EU-Startups</a> · <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPYnFVUk14WjFPdldJYkpuMXRkQVU4YVk2TzlRdlFvejY1azZCLVo4TVhiUTFkd1hQVXNmOWw0cF9FUC1Yb2pIWjZ2N1BCaUNlWXMtMXhmMldyeEs3VXo1azBJMXdQMFBUcHVpZzg2RXptbmZDTnpVSFJ4bUFNRjFZZjR0dlF1NDZiMTgyekZCNkxURVRDR1BxWg?oc=5" target="_blank" rel="noopener">Tech.eu</a> · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPTGlPTFpOQTRmazJCa1hxa1FMSk5odV9iTV9qOUtfQzQwLXFPeHp5eFhtcW9LTVZES2tRXzUxZFhORTRvUjgyM2RFOXJycVdVcmFQMEhfM3dKdUdnNXBXWG1ianFiNTRmRF91STJPZFlaRXRHTkFNOU9oTUlweXRvY1plekVUTGE3YThvVmJyVmhHSXZGOXY1MG9GSQ?oc=5" target="_blank" rel="noopener">Dealroom</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Series A</dt><dd>Reminder: typically the first major round of venture funding after a startup has shown early traction, usually used to build out the product and team before scaling further.</dd></div><div><dt>Simulation technology</dt><dd>Software that creates realistic virtual environments to test how systems — like autonomous vehicles or military equipment — behave, without the cost or risk of real-world trials.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Defence AI is becoming a distinct and well-funded niche, especially in Europe amid growing talk of &#39;sovereign&#39; capability independent of the US and China. If you&#39;re weighing startup roles, defence-tech funding rounds like this show the sector now offers serious funding and career paths outside traditional consumer AI.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Indian startup Matters.AI raises ₹115 crore to expand data security platform</h3>
+    <p class="standfirst">The enterprise data security startup, which uses AI to protect company information, raised roughly $12 million in a pre-Series A round led by Tanglin Venture Partners.</p>
+    <div class="body"><p>Matters.AI, an Indian startup building an AI-powered data security platform for enterprises, has raised ₹115 crore (around $12 million) in a pre-Series A funding round led by Tanglin Venture Partners. The company plans to use the funds to scale its platform and expand into North America.</p><p>The raise is part of a broader wave of investment into AI-driven cybersecurity tools, as companies worldwide look for ways to protect sensitive data from both traditional hackers and new AI-enabled threats.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxOYVo2Q2twSE5GM2NKU2hCbXBobmZYTmhkby0wc3J4YkRqdFEzSGs5a0VoZzI3ZGhZcmhHQTJJVDMybk9zaDZCQVVNRWFCdUdqRHcxb1NSRzdwR3YwNk5Zck1lZDZQVDI2X3E1d0REV2dQYUZrQkZ1SnVVT2RlWVdYQ3p5SHQ2MXJlRDhIclpnWVAzTnRGNDhzcThRZnc4SGhaVlZGUHRZakZSNXhGbEdjLTN0UkIxVHBwd1U3LUNvWEV6X3lPNkhVNUJWX0w4ek5Mc003c2h5bDdhY21oTXfSAeMBQVVfeXFMT0o3dV9mQTYzX1ducldaWXFNNTdhQnpXcGtYUkNaTzRLUGh5NXpNbi1pNktoWnctOVIyOGV3QXV5QUxuazN4MzZ6a3BzYjk4VEZYWlJDTXdtVzJaZFByNHhpZ3R5a2xnSnlpUkRxSnB5Uzloelk4U1otbVJzTDQ3OFlXV3oyYWZXdXJTMVRwWjNfVnBLMWV3azdWcmhVWFc0b2cwLTI0TWQ3djJPY1hIaE1uLThVTGRWUnZERXVTZTdra2gyaVBwcV9EMXV6dXNuZ004VVR1aDJ6RVMwR0dlWjFrUUU?oc=5" target="_blank" rel="noopener">Business Standard</a> · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMVZzdlRoMjM5bUozVHJnS25UbkhGb1drRFhsb0dSMUxQTTFyc1VMSmZJZW1UWHNWNENPdnFEZTVFTElNaGlDTmpLRjYxRV9fZkF5R0FSUUhSX2RwdE1mZW5rSWZQeFp5cTByaEtBZ0V2YmZyU1pmY1A3SDBhVUZxS2p1VW1ub0Np?oc=5" target="_blank" rel="noopener">Tech in Asia</a> · <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQT081Q194V2NINDNvckV5aTRXekNMRjlKSGlDdTh2Mi1NaEJkYWdJdWwwaktzTDgzMlgtcFhuV1FzYXFWZGs1VjlmMG43M2d5SUpnTjcxcWJBelIwY2tUcllCNlZMSS1OaWNUbWVaX3MtaENvZk5QRlgyNmpQNkFTT1pURWF3ZFNJS0djRFh5dlBKWUtHYzhDcXAyWkZjQW9SOUVLZnhDbWFwcXBtakE?oc=5" target="_blank" rel="noopener">YourStory.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Pre-Series A round</dt><dd>A funding stage that comes before the first official Series A round, usually smaller and used to help a startup prove its product works before raising bigger money.</dd></div><div><dt>Crore</dt><dd>Reminder: an Indian numbering unit equal to 10 million, so ₹115 crore equals ₹1.15 billion, roughly $12 million at recent exchange rates.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>AI-powered data security is attracting investment across markets, from India to the US&#39;s CrowdStrike-Zscaler megadeal — a sign that &#39;secure the AI layer&#39; is becoming one of the hottest investment themes. For a career in venture capital or corporate strategy, tracking how the same theme plays out at different funding stages and geographies is a useful analytical skill.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Calculating the value of an all-stock acquisition</h2>
+  <p class="src">Based on: <a href="#story-1">CrowdStrike to buy Zscaler for $43.9 billion in largest-ever cybersecurity deal for the firm</a></p>
+  <p style="margin:0">CrowdStrike is buying Zscaler using shares instead of cash, offering 1.135 CrowdStrike shares for every Zscaler share. Let&#39;s write a small Python script to work out what that deal is worth per Zscaler share and in total, given a CrowdStrike share price.</p>
+  <pre><code>exchange_ratio = 1.135
+crowdstrike_share_price = 450.00  # example price in dollars
+zscaler_shares_outstanding = 150_000_000  # example share count
+
+# Value offered per Zscaler share
+value_per_zscaler_share = exchange_ratio * crowdstrike_share_price
+
+# Total deal value
+total_deal_value = value_per_zscaler_share * zscaler_shares_outstanding
+
+print(f&#34;Value offered per Zscaler share: ${value_per_zscaler_share:,.2f}&#34;)
+print(f&#34;Total deal value: ${total_deal_value:,.0f}&#34;)
+print(f&#34;Total deal value in billions: ${total_deal_value/1e9:,.2f}B&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>exchange_ratio stores how many CrowdStrike shares are given per Zscaler share, as set in the deal terms.</li><li>crowdstrike_share_price is a stand-in for the actual market price of CrowdStrike stock, which you could update with a real number.</li><li>value_per_zscaler_share multiplies the ratio by the share price to find how much each Zscaler share is worth in the deal.</li><li>total_deal_value multiplies that per-share value by the number of Zscaler shares outstanding to estimate the overall size of the acquisition.</li><li>The f-strings format the numbers with commas and two decimal places so they&#39;re easy to read as dollar amounts.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Try changing crowdstrike_share_price to see how sensitive the deal&#39;s total value is to CrowdStrike&#39;s stock price — this is exactly the risk Zscaler shareholders take on by accepting shares instead of cash.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a team meeting at a cybersecurity firm discussing whether to accept shares or cash if your company is acquired.</p>
+    <p class="ask">Your CFO says the acquirer is offering &#39;an all-stock deal&#39;. What does this mean for your payout?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>You&#39;ll be paid entirely in the acquiring company&#39;s shares, so your payout&#39;s value depends on that company&#39;s future stock price</span></button></li><li><button type="button" data-i="1"><b>B</b><span>You&#39;ll receive a fixed cash amount regardless of either company&#39;s share price</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The deal has no shares involved and is purely a cash transaction</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Your shares will be cancelled with no compensation</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> An all-stock deal pays target shareholders in shares of the acquiring company, meaning their payout&#39;s value rises or falls with that company&#39;s stock price afterward — unlike a cash deal, which locks in a fixed amount.</p>
+        <div class="chips"><span>All-stock deal</span><span>Exchange ratio</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">You&#39;re a junior analyst reading a central bank report before a meeting.</p>
+    <p class="ask">The ECB warns of &#39;concentration risk&#39; in AI investments. What is the bank most worried about?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>That AI companies are too small to matter to the financial system</span></button></li><li><button type="button" data-i="1"><b>B</b><span>That too much of the financial system&#39;s exposure is tied to a small number of AI firms, so trouble at one could spread widely</span></button></li><li><button type="button" data-i="2"><b>C</b><span>That interest rates are too low for AI companies to borrow money</span></button></li><li><button type="button" data-i="3"><b>D</b><span>That AI companies pay too much tax</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Concentration risk refers to too much exposure sitting with too few entities, meaning a shock to one or two major AI firms could ripple through banks and investors that hold large positions in them — not about company size, taxes, or interest rates.</p>
+        <div class="chips"><span>Concentration risk</span><span>Financial stability</span><span>AI bubble</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="2">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">You&#39;re interviewing for a role at a venture capital firm and the interviewer asks about a defence AI startup&#39;s recent raise.</p>
+    <p class="ask">A startup raises a &#39;Series A&#39; round at a $450 million valuation. What does this best tell you about the company?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It is likely a mature public company ready to IPO</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It has already proven major profitability over many years</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It has shown enough early traction to attract investors willing to fund its next stage of growth, though it&#39;s still an early-stage private company</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It has no investors and is self-funded</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: C.</b> A Series A round typically follows early traction (such as a working product or early customers) and funds further growth — it doesn&#39;t mean the company is near an IPO or already highly profitable, which would usually come at much later funding stages.</p>
+        <div class="chips"><span>Series A</span><span>Valuation</span><span>Funding round</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">You&#39;re asked in an interview to comment on Nvidia&#39;s SEC probe and stock drop.</p>
+    <p class="ask">The SEC is reportedly examining Nvidia&#39;s &#39;revenue recognition&#39;. What does this term refer to?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>How much tax Nvidia pays on its profits</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The rules determining exactly when a company is allowed to record money as earned revenue</span></button></li><li><button type="button" data-i="2"><b>C</b><span>How Nvidia chooses its CEO</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The number of chips Nvidia manufactures each year</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Revenue recognition is an accounting concept about the timing and conditions under which revenue can be booked, which is exactly what regulators scrutinise when investigating whether a company&#39;s reported growth is accurate — not related to tax rates, leadership, or production volumes.</p>
+        <div class="chips"><span>Revenue recognition</span><span>SEC investigation</span><span>AI bubble</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acqui-hire<a href="#story-2">see story</a></dt><dd>An acquisition made mainly to bring in a company&#39;s talented team and technology rather than its existing revenue or customers — like hiring an entire football squad instead of just the star player.</dd></div><div><dt>AI infrastructure<a href="#story-2">see story</a></dt><dd>The computing hardware, chips, and data centres needed to train and run AI models, which is becoming as valuable to big tech firms as the AI software itself.</dd></div><div><dt>All-stock deal<a href="#story-1">see story</a></dt><dd>An acquisition paid for using shares of the buyer&#39;s company rather than cash, meaning the target company&#39;s shareholders become shareholders in the combined business instead of receiving money.</dd></div><div><dt>Capital expenditure (capex)<a href="#story-5">see story</a></dt><dd>Reminder: money a company spends on long-term assets like data centres or chips, as opposed to day-to-day running costs. Heavy capex funded by debt is exactly what&#39;s worrying analysts about AI infrastructure firms.</dd></div><div><dt>CEO reinstatement<a href="#story-0">see story</a></dt><dd>When a board reverses a resignation or firing and restores an executive to their old role. It&#39;s unusual because boards typically avoid the appearance of flip-flopping, which can unsettle investors.</dd></div><div><dt>Concentration risk<a href="#story-3">see story</a></dt><dd>The danger that comes from too much money being tied up in a small number of assets or companies, so if one of them stumbles, the damage spreads widely — like a pension fund holding most of its money in one stock.</dd></div><div><dt>Control plane<a href="#story-1">see story</a></dt><dd>A central system that manages and monitors other software or devices, similar to an air traffic control tower coordinating many planes rather than flying them itself.</dd></div><div><dt>Crore<a href="#story-7">see story</a></dt><dd>Reminder: an Indian numbering unit equal to 10 million, so ₹115 crore equals ₹1.15 billion, roughly $12 million at recent exchange rates.</dd></div><div><dt>Exchange ratio<a href="#story-1">see story</a></dt><dd>The number of acquiring-company shares given for each share of the target company; here, 1.135 CrowdStrike shares were offered for every Zscaler share.</dd></div><div><dt>Financial stability<a href="#story-3">see story</a></dt><dd>A term central banks use to describe a financial system that can absorb shocks without spiralling into crisis, such as banks failing or credit drying up across the economy.</dd></div><div><dt>Leverage (debt financing)<a href="#story-5">see story</a></dt><dd>Using borrowed money to fund expansion rather than only using cash on hand, which can boost returns when things go well but magnifies losses if revenue falls short of expectations.</dd></div><div><dt>National security risk review<a href="#story-0">see story</a></dt><dd>A government assessment of whether a person or deal could threaten a country&#39;s security, often relevant when a company supplies technology with military or strategic importance, like advanced computer chips.</dd></div><div><dt>Pre-Series A round<a href="#story-7">see story</a></dt><dd>A funding stage that comes before the first official Series A round, usually smaller and used to help a startup prove its product works before raising bigger money.</dd></div><div><dt>Premarket trading<a href="#story-0">see story</a></dt><dd>Buying and selling of shares before the stock market officially opens, often used as an early signal of how investors will react to big news.</dd></div><div><dt>Revenue recognition<a href="#story-4">see story</a></dt><dd>The accounting rules that decide exactly when a company is allowed to count money as &#39;earned&#39; revenue — for example, whether a multi-year supply deal is booked all at once or spread over several years.</dd></div><div><dt>SEC investigation<a href="#story-4">see story</a></dt><dd>A formal review by the U.S. Securities and Exchange Commission, the regulator that oversees stock markets and company disclosures, to check whether a company has broken securities laws.</dd></div><div><dt>Series A<a href="#story-6">see story</a></dt><dd>Reminder: typically the first major round of venture funding after a startup has shown early traction, usually used to build out the product and team before scaling further.</dd></div><div><dt>Simulation technology<a href="#story-6">see story</a></dt><dd>Software that creates realistic virtual environments to test how systems — like autonomous vehicles or military equipment — behave, without the cost or risk of real-world trials.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-11-23.html" aria-current="page">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li><li><a href="../archive/2026-11-03.html">2026-11-03</a></li><li><a href="../archive/2026-11-02.html">2026-11-02</a></li><li><a href="../archive/2026-11-01.html">2026-11-01</a></li><li><a href="../archive/2026-10-31.html">2026-10-31</a></li><li><a href="../archive/2026-10-30.html">2026-10-30</a></li><li><a href="../archive/2026-10-29.html">2026-10-29</a></li><li><a href="../archive/2026-10-28.html">2026-10-28</a></li><li><a href="../archive/2026-10-27.html">2026-10-27</a></li><li><a href="../archive/2026-10-26.html">2026-10-26</a></li><li><a href="../archive/2026-10-25.html">2026-10-25</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
