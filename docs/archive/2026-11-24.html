@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Tuesday 24 November 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Tuesday 24 November 2026 · 14 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Jensen Huang is back as Nvidia&#39;s CEO but now has to explain himself to Congress on 3 December, with export-control politics hanging over the hearing.</li><li>The US just blacklisted Megaspeed, the Singapore cloud firm at the centre of the Huang scandal, over fears advanced chips were being diverted to unauthorised buyers.</li><li>UK and US regulators are both moving to bring AI agents and &#39;super intelligence&#39; systems used in finance under existing supervisory rules.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Megaspeed and Six Other Firms Added to US Trade Blacklist Over Chip Diversion Fears</a></li><li><a href="#story-1">Jensen Huang to Face Senate Grilling on 3 December After Nvidia Reinstatement</a></li><li><a href="#story-2">OpenAI and Cisco Launch Shirudo to Shield Linux Servers Before Patches Arrive</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">FCA Warns AI Agents Could Pull Tech Firms Into UK Financial Regulation</a></li><li><a href="#story-4">OCC Issues Supervisory Framework for AI &#39;Super Intelligence&#39; Risks in Banking</a></li><li><a href="#story-5">Moody&#39;s Keeps Stable Outlook for Global Banks Into 2027 but Flags Credit Risks</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Robotics Startup Embo Raises $110m Seed Round to Build &#39;World Models&#39; for Robots</a></li><li><a href="#story-7">Kaszek Raises $650m to Fund Latin America&#39;s AI Startups</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Megaspeed and Six Other Firms Added to US Trade Blacklist Over Chip Diversion Fears</h3>
+    <p class="standfirst">The Singapore cloud firm at the centre of the Jensen Huang scandal is barred from buying US technology amid concerns advanced chips reached unauthorised buyers.</p>
+    <div class="body"><p>The US Commerce Department has added Singapore-based Megaspeed and six other Southeast Asian companies to its trade blacklist, known as the Entity List, citing a &#39;significant risk&#39; that they could divert advanced computing products to unauthorised users. The restrictions cover all items subject to US export rules, and any licence applications will now be reviewed under a &#39;presumption of denial&#39; — meaning officials start from the assumption they should say no.</p><p>The move follows an investigation that began in 2024 into suspected export control violations, and comes amid fallout from revelations that Nvidia chief executive Jensen Huang had an affair with Alice Huang, a former Megaspeed executive suspected by US authorities of acting as a Chinese spy. Nvidia placed Megaspeed on its internal &#39;no sell&#39; list in June 2025 after Commerce Department investigators requested sales records, and US officials later carried out an on-site inspection in Singapore.</p><p>The blacklist also sweeps in Megaspeed&#39;s Thai and Malaysian affiliates and an Alibaba subsidiary, Apex Enterprise Solutions, which denies ever diverting restricted chips. Singapore&#39;s prime minister said investigations are continuing and that his government does not want the city-state used as a &#39;conduit&#39; to dodge US export controls — a reputational problem for a country that markets itself as a trusted tech and finance hub.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/11/24/us-adds-megaspeed-to-trade-blacklist-over-export-control-concerns-.html" target="_blank" rel="noopener">Tech</a> · <a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5UUGFuUzRsNVRiaFlJZzRyZjBLVWdjeDVmNnZLaDlYVzhscWo2d3JhSGJFX2w4c0FuQU1YWVJPN3IyclN5MjNXR29hLXc4MUtkZVVjc3hhTkRobUJMSkE?oc=5" target="_blank" rel="noopener">BBC</a> · <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbVhvU1JXRndPNmFTTTFmOGpPYXlvNnhRUEp4bE92dlpoY1k3T1FHWEM5RHhFY0g3WHdKNFNIbGhEWmhTQnlsNXhzdlNDbmx5aG9VQnZjRkVlbU02TmVpUEEtVkJsLURqMUxYRUtDbWhwdkNhNnFwMG91a0NIemo0OGMwQlItV3owM25F?oc=5" target="_blank" rel="noopener">The Guardian</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Entity List</dt><dd>A US government blacklist of foreign companies that American firms cannot sell certain technology to without special permission. Being added usually cuts a company off from US chips and software overnight.</dd></div><div><dt>Diversion risk</dt><dd>The danger that a product sold to one buyer is secretly passed on to someone the seller isn&#39;t allowed to supply — like selling a car to your neighbour knowing they&#39;ll hand the keys to someone banned from driving it.</dd></div><div><dt>Presumption of denial</dt><dd>A licensing standard where officials assume an export request should be refused unless there&#39;s strong evidence otherwise, flipping the usual &#39;approve unless there&#39;s a reason not to&#39; default.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This creates demand for export-compliance analysts and trade lawyers who can trace where chips actually end up, a skill increasingly valuable at any company selling AI hardware internationally. In an interview, you could note how this story shows export control enforcement is now a boardroom-level risk, not just a legal footnote.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Jensen Huang to Face Senate Grilling on 3 December After Nvidia Reinstatement</h3>
+    <p class="standfirst">Nvidia&#39;s newly reinstated chief executive must explain his ties to a suspected Chinese spy and chip-smuggling concerns to lawmakers.</p>
+    <div class="body"><p>Jensen Huang is scheduled to testify before the Senate Banking Committee on 3 December, just hours after being reinstated as Nvidia&#39;s chief executive less than two weeks after resigning. His resignation followed revelations of extramarital affairs, including one with a woman US authorities suspect of working as a Chinese intelligence asset.</p><p>The Senate Banking Committee oversees export control policy — the rules that stop sensitive technology like AI chips from reaching foreign militaries or governments — which is why it has jurisdiction here. Lawmakers from both parties have criticised the decision to bring Huang back, with some calling it a &#39;failure of character&#39; and questioning the Trump administration&#39;s conclusion that he poses no national security risk.</p><p>Huang had already agreed to appear before three House committees on 1 December, meaning he faces a gruelling two-day stretch of congressional questioning. The hearings will test how much scrutiny a chief executive can face over personal conduct intersecting with national security, at a moment when Nvidia&#39;s chips sit at the centre of the global AI race.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/11/23/jensen-huang-scheduled-to-testify-next-week-in-senate-following-reinstatement-as-nvidia-ceo/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-congress-trump.html" target="_blank" rel="noopener">Tech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Congressional testimony</dt><dd>When lawmakers formally question an individual, often under oath, to gather information for oversight or potential legislation. It&#39;s not a trial, but false statements can still carry legal consequences.</dd></div><div><dt>National security risk review</dt><dd>A government assessment of whether a person, deal or technology could threaten a country&#39;s safety or strategic interests — similar to a background check but for high-stakes decisions.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Corporate governance and crisis-communications roles are in demand whenever leadership scandals collide with regulation; this is a good case study to cite if asked about handling reputational risk at the top of a company. It also links directly to the Megaspeed story, since both centre on the same export-control investigation.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>OpenAI and Cisco Launch Shirudo to Shield Linux Servers Before Patches Arrive</h3>
+    <p class="standfirst">The open-source tool uses AI-generated &#39;shields&#39; to block attacks on live systems while permanent fixes are still being written.</p>
+    <div class="body"><p>OpenAI and Cisco have launched Shirudo, an open-source tool that protects running Linux systems from attacks without needing to restart them or wait for a software patch. In a test, a shield generated by OpenAI&#39;s coding tool Codex blocked a real exploit attempt against a live Elasticsearch service, stopping the attack while the service kept running.</p><p>The problem Shirudo addresses is the gap between discovering a software vulnerability and actually fixing it, which can take days or weeks. During that window, security teams often can&#39;t simply block the risky behaviour because legitimate requests use the same underlying code path — doing so could take the whole service offline. Shirudo uses eBPF, a Linux technology that lets small programs run inside the operating system to watch for and block suspicious activity at a very targeted level, without touching unrelated functions.</p><p>Shields are cryptographically signed and verified before deployment, and a hardware chip called a Trusted Platform Module keeps a tamper-proof record of what protections are active. OpenAI and Cisco are open-sourcing the project and inviting outside developers to contribute, framing it as an early step toward AI agents that can detect and patch vulnerabilities at machine speed — while humans retain control over what actually gets deployed.</p></div>
+    
+    <p class="src">Sources: <a href="https://openai.com/index/introducing-shirudo" target="_blank" rel="noopener">OpenAI News</a> · <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1tY2NQbVFCa0xnV2gyeGZwMUxyZVFBR0tma1ZnbGlFTGxTaW1TdDVHVVItYi15dXh4dmZneWQ2MFBnZ3JpWUh2TTNKekd5NDNtd3k5dVp3WnVtSGwtZnZtaVRTdEZhUmZSQW8xeWFfdkRja3VqRExVNTk5bXpaM2M?oc=5" target="_blank" rel="noopener">The Hacker News</a> · <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxPVXhzMHY5S3M4a0J0REE0cXktZVpTWGF0cDBHZnkwUC1iUTI3cmczUnpkV0xHdm10TldKNVhKdnZQTGpXSkJ0NGpjNC1LMU5xSUhyS2lPUjl1UUtjUnJER05OWXJ0N0VTZlg4aENKT2xiSVNxbjJINHNCRGdGTm0wN0dFRmR4TjNJQUhFX2RLY2xZdDVOU3BKOTN6MEt5TUo2cnZ6Q0NTc3dxYkFwS0dkaA?oc=5" target="_blank" rel="noopener">SC Media</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>eBPF</dt><dd>A Linux feature that lets small, sandboxed programs run safely inside the operating system to monitor or filter activity, without the risk of crashing the whole system. Think of it as installing a security camera with the power to lock a specific door, rather than shutting the whole building.</dd></div><div><dt>Exploit</dt><dd>A piece of code or technique that takes advantage of a software bug to do something the system wasn&#39;t meant to allow, such as stealing data or taking control of a server.</dd></div><div><dt>AI coding agent</dt><dd>An AI system, like OpenAI&#39;s Codex, that can write, test and sometimes deploy code on its own with limited human steps in between, rather than just suggesting snippets for a person to copy.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This points to growing demand for security engineers who understand both AI tooling and low-level systems like the Linux kernel. It&#39;s a useful talking point for interviews about where AI agents are already trusted with real infrastructure, not just chat.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>FCA Warns AI Agents Could Pull Tech Firms Into UK Financial Regulation</h3>
+    <p class="standfirst">The watchdog says companies deploying autonomous AI agents for financial tasks may need authorisation even if they&#39;ve never considered themselves a financial firm.</p>
+    <div class="body"><p>The UK&#39;s Financial Conduct Authority has set out guardrails for the use of agentic AI — AI systems that can take multi-step actions on their own, such as processing payments or assessing credit — in financial services. The regulator&#39;s core message is that firms remain fully responsible for whatever their AI agents do, and that deploying such agents could in some cases trigger regulatory obligations even for technology companies that don&#39;t see themselves as financial businesses.</p><p>The warning reflects a wider concern among regulators that AI agents are being rolled out faster than oversight frameworks can keep up, and that outsourcing a decision to an algorithm doesn&#39;t outsource the legal responsibility for it.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQa3dIeGlGcm82OGVfY2ZzWWFXY3FWZ3RVTWFyZV95dlN2a1NWTWhiV19OX1A2OVBTNFI5dGF2dzVMQVhmNjdxa2taQkpHeUpJZnVxTlNZYmZPVFJXYkdxYTNzLTVxTHVfSVVOU1pNbFBUU3BMYzNCZ290d3RIN0RzbE8xekZxNGRBTVdYZlY5UlVpMnJFMFdSNlE5WkpENThvSlVCZjE3eXdMY0ZqUkNSYkxQeGxLMlVJZ19XaGg4NkVDcVU?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5vcjJCTi1FNHNhdkhuVDg5RENEMUVvWGNMN09qZVdRUm5SZF8zdklGbE14b0c4VEVNaElQcmJ3NEFwaWp0MmQ5SWdNYWZmU0dibDBrM2RUSWV0YkFuREFJVXM2RmJCSVBwTTlCcGJTNW9KZ2s4ZVdReWo1R3hVZw?oc=5" target="_blank" rel="noopener">FF News</a> · <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxNelZYNFlzZzc1UFpwbElvSlBUeVFLWUtpMWhfR1lDY3NJVFNiNVp5Q0xkc2ZsUTlSXzVCelFfRUwycXhVM2JLMldia1BDVFZ6OWlIemxMZk41SEpUWjNXVXl5UEF2U2pSRDNzVmk5WmZzamZwV1o5dllTVS1sM3ZyWk9SWTZHYUNqWmRUaVJtU0FmcDFoVm5qYmx3?oc=5" target="_blank" rel="noopener">Mortgage Strategy</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Agentic AI</dt><dd>AI systems that can carry out multi-step tasks with some autonomy — like booking a trade or approving a loan — rather than just answering a single question.</dd></div><div><dt>Regulatory perimeter</dt><dd>The boundary of activities that require a regulator&#39;s authorisation. If what you&#39;re doing crosses into regulated territory — say, by making credit decisions — you need a licence even if you started out as a plain tech company.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Expect compliance and &#39;AI governance&#39; job titles to multiply at fintechs and banks alike; being able to explain where the regulatory perimeter sits is a strong interview answer. It pairs with the OCC story below, showing regulators on both sides of the Atlantic converging on the same issue.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>OCC Issues Supervisory Framework for AI &#39;Super Intelligence&#39; Risks in Banking</h3>
+    <p class="standfirst">The US bank regulator sets out expectations for lenders deploying the most advanced AI systems.</p>
+    <div class="body"><p>The Office of the Comptroller of the Currency has issued a supervisory framework addressing risks from highly advanced AI systems, sometimes referred to as &#39;super intelligence&#39;, used by banks it regulates. The move signals that US bank supervisors are starting to treat frontier AI capability as a distinct risk category requiring its own oversight approach, rather than folding it into general technology risk rules.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUXhlOGFMMzU3MjJXSXdUR00yTTFlNkdxbWJZM2gzaXFlaUp1Ym1zZjBzNkxTb1dyV1doaGZOOXcteTRIU0l0eVNNMm05Q3pfb3ZNaU5zNDh4UmZpNTlJTjdNNlQ4RHJLMDlqUnFtUENCeVdUZ3pMREhpZ2ZGTFpmWVhxeGFGSHA0Nzh3NGYwbldUam8xVndfZFFKSEpwTW1CTUxHTzJ6Z3RUaVJ6T05JNDkyaXJYUVJyRHM3UlBGbzc?oc=5" target="_blank" rel="noopener">Legal 500</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI model risk management</dt><dd>The practice of testing, monitoring and documenting how an AI model behaves before and after it&#39;s used for real decisions, so a bank can prove it understands and controls what the model is doing.</dd></div><div><dt>OCC</dt><dd>The Office of the Comptroller of the Currency, the US federal agency that supervises national banks to keep them safe and sound. It can issue guidance that banks are expected to follow even without new legislation.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Risk and compliance teams at banks will need staff who can translate AI capability into the language regulators use, making this a growing niche for Python-literate analysts with a finance background.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Moody&#39;s Keeps Stable Outlook for Global Banks Into 2027 but Flags Credit Risks</h3>
+    <p class="standfirst">The rating agency sees steady profitability ahead for lenders worldwide despite looming threats to loan quality.</p>
+    <div class="body"><p>Moody&#39;s has maintained a stable outlook for the global banking sector heading into 2027, suggesting ratings agencies expect banks&#39; overall financial health to hold up over the next year. The agency nonetheless flagged persistent risks to credit quality — the likelihood that borrowers will repay their loans — as a factor that could still weigh on individual banks or regions even within an otherwise steady sector.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxNTVFPV0FObnZpTjRaY1hmbXdON3daNVh5eEQ1Q3paRE5CZDU0TGZMY0NJcGdweW1QWWpuaUlDa2NIUUZBbDdhUlM0T2tZeEJzSXNvdC1TcndEVy1HQ0ZsMDNLaTZVX1RLMVItTTV2eWVrV09WSG9yTUN2b3lYRGE1bTdBUlViUG5uQVo5dGc2enhvQmZsZGtTVGRKZ1VDemdNdVE2b0QyMzN0Z3pRQkFRaC1YWG9sQlI2NWxHOHR4OXZDUVpDeFh6bGNFUjBBMUpSLVFSRnNnQ1NIMmg5VXlBOGhjdVlfNVdtMHJyYURn0gHzAUFVX3lxTE9ueENoQmNtTGViNkEzQ2JubGNZOFZ1ajc5dXBDLWJNR3NELXhFNWk5SVVXcXF3eVVRenRua3BjZGEwWUpzekhIbGZlUXJWR0JIQk1Sa1o5UVBBMlZqc3YxWXZYdGczUEh3T19QejMwbE1CR19GemJoZjAzWXgyM214RDBtNmsyaG9TTGpvRlZka2dLSHNncVV0N2hCemh1S0J3aEZUVWVmM05fczF5SlZ3eUdENHR4d08tM2E0SUF6S3pCTjhNRUdzUWx2SEdrdmhCNlZJZFhNVEV1d1RYV2tSSm12S3M5eUFrNC0tTlVybVJqTQ?oc=5" target="_blank" rel="noopener">bfsi.economictimes.indiatimes.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Credit quality</dt><dd>A measure of how likely borrowers are to repay what they owe. A bank full of loans to struggling borrowers has weaker credit quality than one lending to reliably solvent customers, even if both look fine on paper today.</dd></div><div><dt>Stable outlook</dt><dd>A rating agency&#39;s view that a sector&#39;s financial condition is unlikely to meaningfully improve or worsen in the near term — a middle-ground verdict, not necessarily good news.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding how rating agencies frame sector-wide risk is core knowledge for any analyst role in banking or credit, and it&#39;s a useful benchmark against the more AI-specific risks flagged by the FCA and OCC stories above.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Robotics Startup Embo Raises $110m Seed Round to Build &#39;World Models&#39; for Robots</h3>
+    <p class="standfirst">Venture firm a16z leads an unusually large early-stage bet on AI that helps robots understand and predict the physical world.</p>
+    <div class="body"><p>Embo has raised a $110 million seed round led by Andreessen Horowitz (a16z) to develop world models for robots — AI systems designed to simulate and predict how the physical environment will respond to a robot&#39;s actions, rather than just recognising objects in images. The size of the round is notable because seed rounds, typically a startup&#39;s first major outside funding, are usually far smaller, often in the single-digit millions.</p><p>The investment reflects growing investor appetite for robotics companies that pair physical hardware with AI reasoning about space and motion, an area sometimes called spatial intelligence. Details on Embo&#39;s product or customers were not disclosed in the available reporting.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNQkFqZXhjUTZBMkEzZUlOU21vbEJQeWxtOTByeG11NlQ5RkExSnpZcXFYbmlxVE9nbVAtZFdYNzVENS1KNW5CRWRuTlJlQks5VjN5dURtN3FWT2h5SlIwMnVOak14clF2TTNMLXdSMnlkOGJQaE9PUExYbmdjN2xIdUMxdm1NWWNQTVN3NHdGX2pycmpuZlVpVm1fajZwa1Zncmc?oc=5" target="_blank" rel="noopener">AI Insider</a> · <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQeGpLRW1JY3pWTWNMRHVnQk1lMDFCRG96TWlqNV9XYzdEX3FPMi1mWWFWVEt3dFFJZlNFbWo2MmhFTjcwbHBZMGd6emlia1JSUm1oR0dfeTVzTFViZ3kwXzB1Z1pCTnd3QVJkS2NZbWtJWFFyRFZnVlBOMVlGbHlRemdfTmZGSDY5ZFB0cg?oc=5" target="_blank" rel="noopener">Unite.AI</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>World model</dt><dd>An AI system&#39;s internal simulation of how the world works, letting it predict what happens next if it takes a certain action — like a robot &#39;imagining&#39; that pushing a cup will tip it over before actually doing it.</dd></div><div><dt>Seed round</dt><dd>Often the first significant funding round a startup raises from outside investors, usually used to build an initial product and team. A $110m seed round is exceptionally large compared with the typical few million dollars.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Robotics-adjacent AI roles — especially those combining Python, simulation and machine learning — are becoming a hot hiring category, and this is a good example to cite if asked about where AI investment is moving beyond chatbots.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Kaszek Raises $650m to Fund Latin America&#39;s AI Startups</h3>
+    <p class="standfirst">One of the region&#39;s biggest venture firms bets big on AI even as most global funding concentrates in the US and China.</p>
+    <div class="body"><p>Kaszek Ventures has raised a $650 million fund aimed at backing AI startups across Latin America, making it one of the region&#39;s largest dedicated venture pools. The fund will invest across sectors, with a focus on companies applying AI to specific industries rather than building general-purpose models.</p><p>The raise underscores investor confidence that Latin America can produce competitive AI companies despite most of the world&#39;s AI capital flowing to a handful of hubs in the US and China. Details on specific portfolio companies or investment stage were not disclosed in available reporting.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPWlJLS3JDRG1aajF6VzgwWHlrNGNBNzdQbGN3RUpUd0tyQU1VVUlaWkxqMFN4NEdwMWpwcXFaSGRUZG9yV0Zsa1lNdUJCa3pMZ01CMHo0UzV1NXMxMTFFTFVaX0owdUJHVzQyU2Zfd0ZmeUY5SnR3cVNLOE40ZDR1bXdxSHpjeHJBNmhGNThfanVndlZWNVR3TQ?oc=5" target="_blank" rel="noopener">Dealroom</a> · <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOd3NNYlMxYzRneHlCRDZmYUh4bjVmOVgxT0dTNnVlbGVCaEZOLXBQbDdfQmZRN1Qtams2YnRNOEVoNGhrdnNROURDUzFnM1Jxd19sLWw2VTg2Xzl6dVp0RzZNdk45YVdoUkdSVzBZa1hGajZqbHRVbDRDLXM4NldDT1pfZkpqR3REQ0V4QUg3UkxGV2p0SzkxMUY5eXluSVBnZWxmZFdSQTZZOUxCMFpmN2Z5QQ?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxQOUFXUVpHZUtHNklVX0J5NEx3LTFnQUdjTXJXNnNzMjJrQzBGN3owUk1maXNWQnJRUnV1TURaWl9JaTBmQU5DSXp4OWMyb21QYXg4bXVyVjRTbUpaZHlieXBNOXRuMlFmRmF2bURwOTI2dGVmeW9qRFo4ZTJEQ2N4bEY1eF9DdURIaDVZZDNJUTF6aGVqbFdWaFlMY3YyZw?oc=5" target="_blank" rel="noopener">Traders Union</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Venture capital fund</dt><dd>A pool of money raised from investors like pension funds or wealthy individuals, which a venture firm then invests into many startups hoping a few become very valuable.</dd></div><div><dt>Vertical AI</dt><dd>AI products built for one specific industry — like AI for agriculture logistics or AI for insurance claims — rather than general-purpose tools like a chatbot anyone can use.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Growing venture capital in emerging markets means more entry-level analyst and product roles outside the usual San Francisco or London hubs, worth knowing if you&#39;re considering international fintech or AI careers.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating an LLM&#39;s Decision on Whether to Deploy a Security Shield</h2>
+  <p class="src">Based on: <a href="#story-2">OpenAI and Cisco Launch Shirudo to Shield Linux Servers Before Patches Arrive</a></p>
+  <p style="margin:0">Shirudo uses an AI coding agent to generate security &#39;shields&#39; automatically. Here&#39;s a simplified, runnable simulation of how a program might call an LLM, get back structured JSON, and decide whether to trust it enough to act automatically — without needing a real API key.</p>
+  <pre><code>import json
+
+def fake_llm_response(vulnerability):
+    # Simulates what an LLM API would return (no real API call needed)
+    return json.dumps({
+        &#34;shield_name&#34;: f&#34;block_{vulnerability}&#34;,
+        &#34;action&#34;: &#34;reject_malformed_input&#34;,
+        &#34;confidence&#34;: 0.93,
+        &#34;tokens_used&#34;: 142
+    })
+
+def evaluate_shield(vulnerability, threshold=0.85):
+    response = fake_llm_response(vulnerability)
+    data = json.loads(response)
+    print(f&#34;LLM suggests shield: {data[&#39;shield_name&#39;]}&#34;)
+    print(f&#34;Confidence: {data[&#39;confidence&#39;]}, tokens used: {data[&#39;tokens_used&#39;]}&#34;)
+    if data[&#34;confidence&#34;] &gt;= threshold:
+        print(&#34;Deploying shield automatically.&#34;)
+    else:
+        print(&#34;Confidence too low -- routing to human reviewer.&#34;)
+
+evaluate_shield(&#34;java4shell&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`import json` loads Python&#39;s built-in library for reading and writing JSON, the text format most LLM APIs use to send structured data back.</li><li>`fake_llm_response` stands in for a real API call. It returns a JSON string with a shield name, suggested action, a confidence score, and how many tokens (chunks of text) the model used to generate the answer.</li><li>`json.loads(response)` turns that JSON string into a Python dictionary so we can read individual fields like `data[&#39;confidence&#39;]`.</li><li>The `threshold` argument sets a safety bar: only act automatically if the model&#39;s confidence is high enough, otherwise flag it for a human — mirroring how Shirudo lets operators approve shields before they go live.</li><li>The final `if` statement is the decision logic: deploy automatically above the threshold, or hand off to a person below it.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change `threshold=0.85` to `threshold=0.95` and rerun the script. Because the fake confidence score is 0.93, it should now print the human-reviewer message instead of deploying automatically — showing how a stricter threshold changes real-world behaviour even with the same AI output.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re a junior compliance analyst at a cloud computing firm, and your manager asks you to check whether a new overseas customer could expose the company to export control problems.</p>
+    <p class="ask">Which of the following should most concern you, based on the Megaspeed case?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Whether the customer pays in a foreign currency</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Whether the customer might resell or divert restricted chips to unauthorised end users</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Whether the customer&#39;s website is in English</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Whether the customer has fewer than 50 employees</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Diversion risk — restricted technology ending up with unauthorised users — was the core issue that got Megaspeed blacklisted. Currency, language and company size are irrelevant to export control compliance.</p>
+        <div class="chips"><span>Diversion risk</span><span>Entity List</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">In a product planning meeting, your team wants to launch an AI agent that automatically approves small business loans without a human checking each decision.</p>
+    <p class="ask">Based on the FCA&#39;s recent warning, what&#39;s the most important point to raise before launching?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The agent should use a bigger context window so it remembers more customer history</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The company may still be legally responsible for the agent&#39;s decisions and could trigger new regulatory obligations</span></button></li><li><button type="button" data-i="2"><b>C</b><span>AI agents are not real financial products so no regulation applies</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Only banks, not tech firms, can ever be regulated for this kind of activity</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The FCA explicitly said firms remain responsible for their AI agents&#39; actions, and that this can pull tech companies into the regulatory perimeter. The other options either misunderstand the concept of context window&#39;s relevance here or wrongly assume AI agents are exempt from regulation.</p>
+        <div class="chips"><span>Agentic AI</span><span>Regulatory perimeter</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">A founder pitches you, an early-stage investor, on a robotics company that just raised $110 million in its very first funding round.</p>
+    <p class="ask">What should strike you as most unusual about this deal, based on today&#39;s Embo story?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>That a robotics company would want AI investment at all</span></button></li><li><button type="button" data-i="1"><b>B</b><span>That the round size is unusually large for a seed round, which is normally much smaller</span></button></li><li><button type="button" data-i="2"><b>C</b><span>That a16z invested, since venture firms never fund robotics</span></button></li><li><button type="button" data-i="3"><b>D</b><span>That world models are only used in video games, not robots</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Seed rounds are typically just a few million dollars, so $110 million is exceptionally large — a key detail an investor should register. The other options are false: robotics AI investment and a16z backing hardware-adjacent AI firms are both well established, and world models are explicitly used for robot planning, not just games.</p>
+        <div class="chips"><span>Seed round</span><span>World model</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">Your team is deciding whether to let an AI coding agent automatically deploy a security fix to a live production server without human review.</p>
+    <p class="ask">Using the logic from the Shirudo code example, what is the safest approach?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Always deploy automatically regardless of the model&#39;s confidence score</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Only deploy automatically above a confidence threshold, and route uncertain cases to a human reviewer</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Never use AI-generated fixes, even with human review</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Ignore confidence scores since they are not meaningful in LLM outputs</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Shirudo&#39;s actual design — and the code example — shows the safest pattern is combining automation with a confidence threshold, so low-certainty decisions go to a human rather than being deployed blind. Confidence scores are a standard, meaningful part of many AI systems&#39; output, and banning AI fixes entirely ignores their proven usefulness when properly supervised.</p>
+        <div class="chips"><span>AI coding agent</span><span>eBPF</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Agentic AI<a href="#story-3">see story</a></dt><dd>AI systems that can carry out multi-step tasks with some autonomy — like booking a trade or approving a loan — rather than just answering a single question.</dd></div><div><dt>AI coding agent<a href="#story-2">see story</a></dt><dd>An AI system, like OpenAI&#39;s Codex, that can write, test and sometimes deploy code on its own with limited human steps in between, rather than just suggesting snippets for a person to copy.</dd></div><div><dt>AI model risk management<a href="#story-4">see story</a></dt><dd>The practice of testing, monitoring and documenting how an AI model behaves before and after it&#39;s used for real decisions, so a bank can prove it understands and controls what the model is doing.</dd></div><div><dt>Congressional testimony<a href="#story-1">see story</a></dt><dd>When lawmakers formally question an individual, often under oath, to gather information for oversight or potential legislation. It&#39;s not a trial, but false statements can still carry legal consequences.</dd></div><div><dt>Credit quality<a href="#story-5">see story</a></dt><dd>A measure of how likely borrowers are to repay what they owe. A bank full of loans to struggling borrowers has weaker credit quality than one lending to reliably solvent customers, even if both look fine on paper today.</dd></div><div><dt>Diversion risk<a href="#story-0">see story</a></dt><dd>The danger that a product sold to one buyer is secretly passed on to someone the seller isn&#39;t allowed to supply — like selling a car to your neighbour knowing they&#39;ll hand the keys to someone banned from driving it.</dd></div><div><dt>eBPF<a href="#story-2">see story</a></dt><dd>A Linux feature that lets small, sandboxed programs run safely inside the operating system to monitor or filter activity, without the risk of crashing the whole system. Think of it as installing a security camera with the power to lock a specific door, rather than shutting the whole building.</dd></div><div><dt>Entity List<a href="#story-0">see story</a></dt><dd>A US government blacklist of foreign companies that American firms cannot sell certain technology to without special permission. Being added usually cuts a company off from US chips and software overnight.</dd></div><div><dt>Exploit<a href="#story-2">see story</a></dt><dd>A piece of code or technique that takes advantage of a software bug to do something the system wasn&#39;t meant to allow, such as stealing data or taking control of a server.</dd></div><div><dt>National security risk review<a href="#story-1">see story</a></dt><dd>A government assessment of whether a person, deal or technology could threaten a country&#39;s safety or strategic interests — similar to a background check but for high-stakes decisions.</dd></div><div><dt>OCC<a href="#story-4">see story</a></dt><dd>The Office of the Comptroller of the Currency, the US federal agency that supervises national banks to keep them safe and sound. It can issue guidance that banks are expected to follow even without new legislation.</dd></div><div><dt>Presumption of denial<a href="#story-0">see story</a></dt><dd>A licensing standard where officials assume an export request should be refused unless there&#39;s strong evidence otherwise, flipping the usual &#39;approve unless there&#39;s a reason not to&#39; default.</dd></div><div><dt>Regulatory perimeter<a href="#story-3">see story</a></dt><dd>The boundary of activities that require a regulator&#39;s authorisation. If what you&#39;re doing crosses into regulated territory — say, by making credit decisions — you need a licence even if you started out as a plain tech company.</dd></div><div><dt>Seed round<a href="#story-6">see story</a></dt><dd>Often the first significant funding round a startup raises from outside investors, usually used to build an initial product and team. A $110m seed round is exceptionally large compared with the typical few million dollars.</dd></div><div><dt>Stable outlook<a href="#story-5">see story</a></dt><dd>A rating agency&#39;s view that a sector&#39;s financial condition is unlikely to meaningfully improve or worsen in the near term — a middle-ground verdict, not necessarily good news.</dd></div><div><dt>Venture capital fund<a href="#story-7">see story</a></dt><dd>A pool of money raised from investors like pension funds or wealthy individuals, which a venture firm then invests into many startups hoping a few become very valuable.</dd></div><div><dt>Vertical AI<a href="#story-7">see story</a></dt><dd>AI products built for one specific industry — like AI for agriculture logistics or AI for insurance claims — rather than general-purpose tools like a chatbot anyone can use.</dd></div><div><dt>World model<a href="#story-6">see story</a></dt><dd>An AI system&#39;s internal simulation of how the world works, letting it predict what happens next if it takes a certain action — like a robot &#39;imagining&#39; that pushing a cup will tip it over before actually doing it.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-11-24.html" aria-current="page">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li><li><a href="../archive/2026-11-03.html">2026-11-03</a></li><li><a href="../archive/2026-11-02.html">2026-11-02</a></li><li><a href="../archive/2026-11-01.html">2026-11-01</a></li><li><a href="../archive/2026-10-31.html">2026-10-31</a></li><li><a href="../archive/2026-10-30.html">2026-10-30</a></li><li><a href="../archive/2026-10-29.html">2026-10-29</a></li><li><a href="../archive/2026-10-28.html">2026-10-28</a></li><li><a href="../archive/2026-10-27.html">2026-10-27</a></li><li><a href="../archive/2026-10-26.html">2026-10-26</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
