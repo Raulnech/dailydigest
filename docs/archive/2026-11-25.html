@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Wednesday 25 November 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Wednesday 25 November 2026 · 17 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Anthropic&#39;s shares have now fallen below their IPO price, wiping out nearly $200bn in value and testing whether public markets still believe the AI hype.</li><li>The Federal Reserve is openly worried that a web of circular AI financing deals, worth hundreds of billions in debt, could threaten financial stability.</li><li>Stripe is reportedly closing in on a $200bn valuation, while AMD has just spent $8.2bn buying a &#39;world model&#39; startup, showing the AI money machine keeps spinning even as public markets wobble.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Anthropic Stock Drops Below $83 IPO Price, Erasing Nearly $200bn in Value</a></li><li><a href="#story-1">Federal Reserve Flags $680bn AI Debt Pile as Threat to Financial Stability</a></li><li><a href="#story-2">Chinese AI Firms Scramble for Remote Access to Nvidia Chips as US Tightens Token Controls</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">AI Spending Spree Pushes Big Tech Towards a Looming Debt Wall</a></li><li><a href="#story-4">FCA Warns Agentic AI Tools May Need Authorisation Before Launch</a></li><li><a href="#story-5">PhonePe Targets $12-15bn Valuation in February IPO Relaunch</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">AMD Buys AI World-Model Startup World Labs for $8.2bn</a></li><li><a href="#story-7">Stripe Nears Record $200bn Valuation in New Funding Round</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Anthropic Stock Drops Below $83 IPO Price, Erasing Nearly $200bn in Value</h3>
+    <p class="standfirst">A week after its Nasdaq debut, investor enthusiasm for the Amodei brothers&#39; AI bet is fading fast.</p>
+    <div class="body"><p>Anthropic&#39;s shares sank as low as $76 on Tuesday, a fall of nearly 12% on the day and well below the $83 price at which the company&#39;s stock was first sold to investors in its initial public offering, or IPO. That&#39;s the process by which a private company sells shares to the public for the first time and starts trading on a stock exchange.</p><p>The slide is notable because shares had opened at $111.50 when Anthropic debuted on the Nasdaq exchange on 19 November, meaning the stock has lost more than 30% of its value in under a week. Falling below the IPO price is seen as an unusually bad signal, because banks that arrange these listings typically price shares at a discount to what they expect the market will pay, to leave room for gains. When that cushion disappears entirely, it suggests investors have become sharply less confident in the company&#39;s prospects.</p><p>Venture capitalists and analysts have been watching Anthropic&#39;s trading closely because, as one of the first major AI labs to go public, its share price is being treated as a barometer for how public markets value the wider AI sector. If the slide continues, it could put downward pressure on the valuations private AI startups are chasing in their own funding rounds, and make other AI companies think twice about rushing to list. The sell-off wasn&#39;t isolated either: Nvidia dropped more than 7% the same day, despite surging over 30% the previous session when Jensen Huang was reinstated as chief executive.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/11/24/anthropic-shares-fall-below-ipo-price-a-worrying-sign-for-ai-startups/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.cnbc.com/2026/11/24/anthropic-stock-ipo-price.html" target="_blank" rel="noopener">Tech</a> · <a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMkZ3R2JqVlJwZllwVm5BckhhSHZLNDlLVmVZNmpOVmxEVjVKYkk4T1lidzVyTWk2XzJ1LWREQlZRckVlUTMzUl9CVG02OGZXUHNWUmhfTzVlMFlTSWdhbnBYQkdhZ19IQTFmRXhpUTIwTFozTy1LSUpmeTVDM1M0c05DVnlYaUFGLWZuUHFKSjREM2pEYzN0UFY4SDhjLTFnLXJVOU1WVW50Qk80dllwdUZtSnc2Uk9ST1RscXJ4UDlXdDIwYXpzMUtrWjRTRlUtNE91WnE5UWVVUFZONndUbkhB?oc=5" target="_blank" rel="noopener">Yahoo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>IPO price and underwriting discount</dt><dd>Before a company lists on the stock market, banks called underwriters set an IPO price, usually a bit below what they expect the stock to trade for once public, so early buyers have room to profit. If the price falls below that level anyway, it signals investors think the company is worth less than even that cautious estimate.</dd></div><div><dt>AI bubble</dt><dd>Reminder: this is the worry that AI company valuations have risen faster than the actual profits or revenue backing them up, similar to the dotcom boom of the late 1990s. A stock sliding below its IPO price straight after listing is the kind of evidence bubble-sceptics point to.</dd></div><div><dt>Valuation</dt><dd>Reminder: a valuation is what a company is judged to be worth, calculated by multiplying its share price by the number of shares outstanding. A falling share price directly shrinks the valuation, which is why Anthropic is said to be on track to lose close to $200bn.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If you&#39;re interviewing for a markets or VC role, being able to explain why a stock trading below its IPO price is a red flag — rather than just &#39;the price went down&#39; — shows you understand how listings are priced and how sentiment spreads across a sector.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Federal Reserve Flags $680bn AI Debt Pile as Threat to Financial Stability</h3>
+    <p class="standfirst">As banks scrutinise their data-centre clients more closely, regulators warn that a tangled web of AI financing deals could pose wider risks.</p>
+    <div class="body"><p>The Federal Reserve has reportedly warned that around $680bn of debt tied to AI infrastructure, such as data centres and chip purchases, could pose a risk to financial stability if the sector&#39;s spending plans don&#39;t pan out. Separately, banks are said to be putting data-centre clients under closer review before extending further credit tied to AI chip purchases.</p><p>The concern centres on what&#39;s being called a &#39;circular funding loop&#39;: AI chipmakers, cloud providers and AI labs increasingly invest in and lend to one another, with Nvidia, hyperscalers and startups all tied together through overlapping deals, equity stakes and supply contracts. If one part of that chain stumbles, for instance if an AI lab can&#39;t generate enough revenue to repay its backers, the losses could ripple through banks and bondholders that financed the underlying data centres.</p><p>This comes against a backdrop of software stocks sliding and a &#39;debt wall&#39; of maturing borrowing approaching for big tech firms financing their AI build-out, adding to fears the sector&#39;s spending has outpaced its returns. Regulators watching this space next will be looking at how exposed banks are to AI infrastructure loans, and whether lenders are quietly tightening terms.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUW0yNGY2MTA1VWxPQklTTzNNRUpNRHl4U1A2ZVRfNXhpVXNnclJ1d0JuR01FWGdVMnVlS0thWXVJdllNVzhEM0s3d3JCRHJOb0NmZ2pVYTlWMnZHTms1cWRBb1hIX0hvcmEwLVNJdW1PUUs1TXJ1bGYxb1hjZHJINVUwWDJBVVVw?oc=5" target="_blank" rel="noopener">Morningstar</a> · <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxORUJzZHdsdUt1VDhNT2xRY1VSX3VQZFpET1NKVHlyNlF3V0FvbENTYkt4akxXbElMOENpZ0xwNEtJTkIyTnIxV0MzU2xjVWUwRm5qVUJvbE1Gc25rRk1fOWtCX1NtYU5qZ1VVdTF1c2hlbmwzWDgwQ0RrMUlJR0sxTEJleU1Gd3JtOXNOWHd2UkZBUV83RkwybnhLWlpjQzdhOTNxY2xqdk9lR2paWTVZRVF6YkZoYWxVV0dSaFB0OA?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOd2I5aXdTNTlJVW4wMUNkY1lUamhpUjVZbGZXTHBBVVlkOXd4U1FXUUlVeW1EUWFZa2l6MmVpalJzd09nTndveW9TZDBXbm1ZSXN6ZGNkek9vV1ExMmItVXhvVkpCUm1nYW5NUXpDVkxOMURjcUZJQ1FjenVNMFI0ZzFlTEYyWl9iY2dUdENrMENGM193S0s1VDJWOXQ?oc=5" target="_blank" rel="noopener">Crypto Briefing</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Circular funding loop</dt><dd>This describes a situation where companies in the same industry invest in, lend to, and buy from each other in a loop — for example, a chipmaker investing in an AI startup that then uses the cash to buy chips from that same chipmaker. It can make growth look stronger than it really is, because money is circulating rather than coming from outside customers.</dd></div><div><dt>Systemic risk</dt><dd>Reminder: this is the danger that trouble in one company or sector spreads through the wider financial system, the way a few bad mortgage loans helped trigger the 2008 financial crisis. Regulators worry AI debt could work the same way if it&#39;s concentrated among a handful of banks.</dd></div><div><dt>Capital expenditure (capex)</dt><dd>Reminder: capex is money a company spends on long-term assets like buildings or servers, rather than day-to-day costs. Much of the AI debt in question has funded capex on new data centres.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is exactly the kind of story a bank risk or credit analyst needs to understand: knowing how to trace exposure through a &#39;circular&#39; deal structure is a skill that comes up in both interviews and real credit reviews.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Chinese AI Firms Scramble for Remote Access to Nvidia Chips as US Tightens Token Controls</h3>
+    <p class="standfirst">Beijing&#39;s AI champions face a squeeze on both computing hardware and the raw material of AI inference.</p>
+    <div class="body"><p>Chinese AI companies are reportedly exploring ways to access Nvidia chips remotely, for example through overseas cloud providers, as the United States tightens export rules governing both advanced chips and so-called &#39;tokens&#39;, the units AI models use to process and generate text.</p><p>US export controls already restrict the sale of Nvidia&#39;s most powerful chips to China on national security grounds, and the latest tightening reportedly extends to limiting access to AI inference itself, not just hardware. This matters because running a large language model costs money per token processed, so restricting token access can choke off a Chinese firm&#39;s ability to use foreign AI models even without buying any chips.</p><p>The squeeze adds pressure on Chinese AI labs already racing to develop home-grown alternatives to Nvidia&#39;s chips. How firms route around the controls, and whether Washington moves to close any loopholes, will be worth watching in the weeks ahead.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPcUtIYnhjUFNSRkJpR2wtTzl0Z3RIekt5dHF0Q0lGamVnNjBPU0Y1V19QY2p3MGc0NVlUSjV6cmVTN2FYVkk1cXJseTJKMXo0UG5LRC1iMU91WlcxbFFwc0p0ZEtKcS1reTVsbk1hWk1YZWpiWHMzYWNXTUg2YjZLYjQwbTFxVUlxRDBVTDRWcTFVa1JsZ2hCNTNGSEhHQWdrNnNCbGctUWU4d0M2cmxB?oc=5" target="_blank" rel="noopener">The Information</a> · <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9aMTUxNVRhc1JmTDQ1ZVhjcWdlVnBrVDRWUHk1T19wSzFuYTBFTWhaN2JQcmRNSnF4OHlNTHdieWhLYlphVm9VMGVxRDJ4TGs1S1l6NlVLTkxsZ1BIbVRFcVJiQVUyVzR2clNlMDNDYTdVc1pTM1dLM2p5cw?oc=5" target="_blank" rel="noopener">Crypto Briefing</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls</dt><dd>Reminder: these are government rules restricting the sale of certain goods or technology to other countries, often on national security grounds. The US has used them to limit China&#39;s access to advanced AI chips.</dd></div><div><dt>Tokens (inference)</dt><dd>Tokens are the small chunks of text, roughly parts of words, that an AI model reads and generates; running a model costs a tiny amount per token processed. Restricting &#39;token access&#39; means limiting how much a country or company can use a foreign AI model, even if they already own the hardware to run it.</dd></div><div><dt>Diversion risk</dt><dd>Reminder: this is the risk that chips or technology sold legally end up being rerouted to a restricted buyer, for instance a company buying chips in one country and shipping them to China anyway. Remote cloud access to chips raises exactly this kind of concern for regulators.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Export control policy increasingly shapes which cloud providers and AI vendors a company can legally use, which is relevant for anyone working in compliance, procurement or international business at a tech firm.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>AI Spending Spree Pushes Big Tech Towards a Looming Debt Wall</h3>
+    <p class="standfirst">Investors in the booming market for AI-linked debt aren&#39;t convinced the recent sell-off in software stocks is over.</p>
+    <div class="body"><p>Software stocks have been falling as investors grow nervous about how much debt big technology companies are taking on to fund AI infrastructure, with reports pointing to a looming &#39;debt wall&#39;, a point at which large amounts of corporate borrowing will come due and need refinancing or repayment.</p><p>Tech giants have increasingly turned to the bond market, selling debt to investors to fund the enormous capital expenditure, or capex, needed for new data centres and chips, rather than relying solely on cash from operations. That&#39;s partly because AI infrastructure spending has been growing faster than the revenue it&#39;s generating, pushing firms to borrow more and increase their leverage, meaning they rely more heavily on debt relative to their own capital.</p><p>Analysts in the AI debt market reportedly remain cautious, suggesting the recent wobble in tech share prices may not have fully priced in the risks of so much borrowed money chasing AI returns that haven&#39;t yet materialised. How these debts perform as they mature will be a key test of whether the AI build-out pays off.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNTGoxVGp0RzhKMzBvTVlvQ2ZFV2hKNWxOU2RJUGFLY3dJRnpZSHFsTXpYYXF6RVdmQkJVdFNiTFdSVWh1QnZpdXZybjFrVWVuWWJwYno2QWtpQVhxSS1FQ1pOREV4RUIwUlJKYS1raE5CN0R3QUxRTlZmMG5sNzVPemcxVDZpSkl1cmxBMXItUUlkemZpbkxwLTNqTUZGWUZtbFdNaXZfVlRkbTA2?oc=5" target="_blank" rel="noopener">MarketWatch</a> · <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPRUhKczlUa1hBaTFyQktnQ1E4X2RLYUlCT3l2dGtsY1otZjdRN2MzU2duNkNHcVJYaHNxME00WUd3QUdReUVQaktPeXFlcGZfenhVUmwwQ2c2YjVEalhpYmhnelBsV0tYQzNnbnRfc0FBQ3ljOU9FdUxYQXBldWRwMlNiOC1ybTFDWmxMRU9RYWxmSjJQejVSblEweWNYaHY3eThHdGJtbDR4TWUtV1AwOEtzSXRjWGhlMXNyUkVWQWJqOUFCMVE?oc=5" target="_blank" rel="noopener">Yahoo Finance</a> · <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQUnB0TE9pR3BoUGkyWGR3ZWFFcnZQZ2M5U2xDb3dZekdwWE5wN1JDU1pTaFV5emQ0SXFzcjNtcTYwRTJka1FMVHhESno4WFNJZE9sM1N3NHJSQWwwaXV1bjgtSnVjUmt6TnlBZnBuWnNSUW1sVFRuRDkwVVE3c0VVQkdFZEYzSHdIUE1hVlVkRjlXNlhYX3Q2eklXTjgwYXM?oc=5" target="_blank" rel="noopener">Beinsure</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Debt wall</dt><dd>A debt wall is when a large chunk of a company&#39;s or sector&#39;s borrowing comes due around the same time, forcing firms to refinance or repay it all at once. If credit conditions worsen by then, refinancing can become expensive or difficult.</dd></div><div><dt>Bond</dt><dd>Reminder: a bond is essentially an IOU — an investor lends a company money and receives regular interest payments plus their money back at a set date. Big tech firms have been issuing more bonds to pay for AI infrastructure.</dd></div><div><dt>Leverage (debt financing)</dt><dd>Reminder: leverage means funding growth with borrowed money rather than a company&#39;s own cash. More leverage can boost returns when things go well, but amplifies losses if revenue disappoints.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding debt walls and leverage is core material for credit analyst and fixed income roles, and it&#39;s a natural way to connect today&#39;s Fed warning about AI debt to the software stock sell-off.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>FCA Warns Agentic AI Tools May Need Authorisation Before Launch</h3>
+    <p class="standfirst">Britain&#39;s financial regulator sets out expectations for firms deploying AI agents that can make decisions and handle payments on their own.</p>
+    <div class="body"><p>The UK&#39;s Financial Conduct Authority, or FCA, has reportedly published new guidance signalling that firms deploying agentic AI, AI systems that can take autonomous actions like executing trades or initiating payments rather than just answering questions, may need regulatory authorisation before they go live.</p><p>The move reflects growing concern among regulators that AI agents operating with minimal human oversight could fall within, or expand, the regulatory perimeter, the boundary of activities that require a licence or approval. If an AI agent is effectively making financial decisions on a customer&#39;s behalf, the FCA appears to be signalling that this could count as a regulated activity in its own right, regardless of whether a human reviews each action.</p><p>For firms building agentic AI products in finance, this raises the bar: they&#39;ll likely need to demonstrate robust AI model risk management, the processes used to test, monitor and control how an AI system behaves, before launch rather than after problems emerge. The guidance is expected to shape how banks and fintechs roll out AI agents in the UK over the coming year.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYlVsOEF1U1gxQkdlRkJ4RDRILVF1LXJ6R202WVJnVmY5RkdUeXZtSmtsMDJBbWh6RU1uVm9WdDhsanJ0M0xiTGtQbm82TDNpWU9JaHMwa3FnUUU5TlBjWV9wWDZGdWdGWk5IOFNXcVdRWnQwcHMwRlhWOVQtcEY0YkRiU2pEVk12S0VXMkNHNnZvR2lrNy1aWm9BUnNYTGV4c3hjbVhWMEZqaVhuVFhFUm9qdFhaTlBhaXViNnZ5S3VQUDBadXdoZzNzSGFkRE9JUk1jQ3VVdzhkRzVXaFE?oc=5" target="_blank" rel="noopener">Freshfields</a> · <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQNE5uQ3Y2T3dfU3FVYkFfUXhzNGlVb3BZQU9Cd2x1OUtXNExzSVpqSk9oNl81Z1Q1QU16c1BMQlBjcHVWNlRsaFVBNkVLZjl2dFJkc0dPbmxIM3VOQl9DaU1SYUcteVhNV0gyN1lyS0ZsaTNqWjM1czAxT2pyR2NsaTZfZk8yQS1oaWZ0dUktRzF5cnpKZGlJWHduWEdSblJic1E?oc=5" target="_blank" rel="noopener">FinanceX Magazine</a> · <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOb2didlhQTEM5bHUzU3FYMm9hQnlKWklfOFdlTW5oUkxDZHc4SHhhYnNfSGprQVNzSUp6cnV6dUUyVFFDeEtQOFNITEc2WGhCTkNxMzlweGdBWUt4T2pMWVdKT1pQZHBQXzhVQkQ3RF9sZzlETnV2ZmZZek9EVi1yQlJJRmwzZTNWeDlJVThXYw?oc=5" target="_blank" rel="noopener">Global Regulation Tomorrow</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Agentic AI</dt><dd>Reminder: this refers to AI systems that can take multi-step actions on their own, such as booking a trade or moving money, rather than simply producing a text answer for a human to act on. The more autonomy an agent has, the more scrutiny it tends to attract from regulators.</dd></div><div><dt>Regulatory perimeter</dt><dd>Reminder: this is the boundary around activities a regulator actually has authority over. An AI agent making financial decisions might push a firm&#39;s activities inside that boundary even if the firm didn&#39;t think of itself as doing a regulated activity.</dd></div><div><dt>AI model risk management</dt><dd>Reminder: this is the set of practices firms use to test and monitor AI systems for errors, bias or unexpected behaviour before and after deployment, similar to how a bank stress-tests a lending model before using it widely.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Fintech compliance and product teams will need people who understand both how agentic AI works technically and how regulators like the FCA are treating it, making this a genuinely useful topic to raise in a fintech interview.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>PhonePe Targets $12-15bn Valuation in February IPO Relaunch</h3>
+    <p class="standfirst">India&#39;s largest digital payments app resumes plans for a stock market listing after pausing the process earlier.</p>
+    <div class="body"><p>PhonePe, the Walmart-backed digital payments firm that dominates India&#39;s mobile payments market, has reportedly resumed preparations for an initial public offering, targeting a listing between February and March next year at a valuation of $12-15bn.</p><p>The relaunch suggests the company and its advisers believe market conditions have improved enough to proceed, after the IPO process was previously put on pause. A valuation in that range would make PhonePe one of the largest fintech listings to come out of India in recent years, reflecting the scale of its user base in a country where digital payments have grown rapidly.</p><p>Investors will be watching how PhonePe&#39;s order book, the record of investor demand collected before shares are allocated, builds in the run-up to listing, as a strong order book can be a sign that demand exceeds the number of shares on offer.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxPWVh5NnMyZnNRUGNsTXlCaEk3RDZQNERQZ05ubUg1VU5EZkNTb3RnazZtSGFtWXF3U2NVUFNaUVlIODNkeFFPZDNMQTVhcTNmTjdKVHM2SE9VQnltbzI5NDRYWEZTVy1tODlaZFJtRlhIYkE4MzBCNkZBdTBCVkd4SjlKNE0tUTlEMWVGSldaMHlxejBBQ0RsVjR3cnA3NWVFYkh6ZXBMRTFocS1fUEF0SVRsRDNWM2ZMOTdhdjkwY2t5aUlrdklDWVViT1JUbFpScUZLd0hybXFHY241ZEc4X1RrSHZfbV9Cb0RFclZR0gHzAUFVX3lxTFA3X0RmTmo5OHRFUXdCVEZSSXNzRHc5bFF2OGJiV1pLYzRLbVF0Y0JNcUR4TTRUOHUycU8wQjZoTk1BTFdCZW5SVHd6VGZDU0gxN3VWSUhWZmtTRWsxeloyVHl2cGhqRkZteXVmX1NOOVNlQUJOYW1PQ2FQSkV1bWF0cVNYX0lheGprdEl4dEdNd09OYUp5Vk04YlZibms5bWJSZTAwUkNUa1lMeHlKN0xOellSTjl4STBnT1JzYU83VTZ5eGpVMEJERWcxSDlDd083aTV2a2p5WVJLTFJxcHRuTEsyZF9UY2tQX3psbjNOZjE0OA?oc=5" target="_blank" rel="noopener">The Economic Times</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Valuation</dt><dd>Reminder: this is the estimated worth of a company, often based on what investors are willing to pay for a share of it. PhonePe&#39;s targeted $12-15bn range reflects what bankers think the market will pay once it&#39;s public.</dd></div><div><dt>Crore</dt><dd>Reminder: a crore is an Indian unit equal to 10 million, commonly used in Indian financial reporting instead of &#39;million&#39; or &#39;billion&#39;. It&#39;s useful to recognise when reading Indian company news.</dd></div><div><dt>Order book (IPO)</dt><dd>Reminder: this is the tally of how many shares investors want to buy before an IPO prices, built up during a &#39;roadshow&#39; where the company pitches to investors. A heavily oversubscribed order book usually signals strong demand and can push the final price higher.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Large fintech IPOs like this are a good talking point if you&#39;re interviewing with an investment bank&#39;s capital markets team, since they test whether you can discuss valuation, demand and timing together.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>AMD Buys AI World-Model Startup World Labs for $8.2bn</h3>
+    <p class="standfirst">The chipmaker bets on simulation technology that teaches AI systems to understand and navigate physical space.</p>
+    <div class="body"><p>AMD has reportedly agreed to acquire World Labs, an AI startup focused on &#39;world models&#39;, in a deal valued at $8.2bn. World models are a type of AI system trained to understand and simulate physical environments, rather than just generating text or images, so an AI agent can predict what happens if, say, an object is moved or a robot takes a step.</p><p>The acquisition is a strategic move for AMD, which makes chips that compete with Nvidia in AI computing, as it pushes beyond hardware into the software and models that run on top of it. Buying a world-model startup gives AMD a foothold in a technology seen as important for robotics, self-driving systems and more realistic AI simulations.</p><p>The deal adds to a wave of large AI acquisitions this year as chip and cloud companies race to control more of the AI stack, from silicon through to the models themselves, rather than just supplying the hardware underneath.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBqZlo2eF9YY01XbjlobFF3M25WXzZoeE4wbGJVUGduMWJaVm5lNGM2NXo5cXJfeldOaEZuc1pQSlVQb1BzYWNLaU12ZDNwbHFNZmNJTXVVbExDT3lndDN5enlLQTktcmw4Zm1HaHFiRmY3LVE?oc=5" target="_blank" rel="noopener">Daily Tribune</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>World model</dt><dd>Reminder: a world model is an AI system trained to simulate how the physical world behaves, for example predicting what a room looks like from a new angle or how an object falls, rather than just generating text. These are increasingly seen as a building block for robotics and more capable AI agents.</dd></div><div><dt>Acquisition</dt><dd>Reminder: this is when one company buys another outright, usually paying in cash, shares, or a mix of both. AMD&#39;s $8.2bn deal for World Labs is one of the largest AI acquisitions of the year.</dd></div><div><dt>Strategic acquisition</dt><dd>Reminder: this describes a purchase made not purely for the target&#39;s current profits, but to gain technology, talent or market position that supports the buyer&#39;s long-term strategy. AMD is buying capability in world models it couldn&#39;t easily build in-house quickly.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This deal shows chipmakers increasingly want to own the software and models running on their hardware, which is worth mentioning if you&#39;re pitching or interviewing at a hardware-adjacent AI startup about where the industry&#39;s value is moving.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Stripe Nears Record $200bn Valuation in New Funding Round</h3>
+    <p class="standfirst">The payments giant&#39;s reported valuation would make it one of the most valuable private companies in the world.</p>
+    <div class="body"><p>Stripe, the payments processing company used by millions of online businesses to handle transactions, is reportedly set for a valuation of around $200bn in a new funding round, a record for the company.</p><p>Stripe builds the infrastructure that lets businesses, from small online shops to large enterprises, accept card payments and manage transactions without building that system themselves. A valuation at this level would place it among the most valuable privately held companies globally, reflecting continued investor appetite for established fintech infrastructure players even as newer AI startups grab headlines.</p><p>The scale of the figure underlines how much capital continues to flow into fintech infrastructure, even as public markets wobble over AI valuations elsewhere, suggesting investors still distinguish between speculative AI bets and companies with established, profitable business models.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPNG9DSzR1czNQUVQxaklaaHB5UkFBVGxWRWV3cm5pd3ltbjNsbFpZdUR6T2RtQ2ZsMTlrNUNwcWFuVTd5LTFRTXpYNllwT0ZQQnJMY2ZLRFB6TEhMNWtFeFVsVm5UQ2tUcGJFQ3doeW9MWjJ1V1JUYU9HMEhfanZ1Qjg1aXhyNHp3SEE3X2dXM3R3bnZt?oc=5" target="_blank" rel="noopener">Irish Independent</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Valuation</dt><dd>Reminder: this is what investors believe a company is worth, based on what they&#39;re willing to pay for a stake in a funding round. Stripe&#39;s reported $200bn figure comes from the price investors are paying for new shares.</dd></div><div><dt>Funding round</dt><dd>Reminder: this is when a company raises money by selling shares to investors in exchange for cash, done in stages as the company grows (seed, Series A, and so on). Each round usually comes with a new, often higher, valuation.</dd></div><div><dt>Payment processing</dt><dd>This is the behind-the-scenes work of moving money from a customer&#39;s card or bank account to a merchant&#39;s account when a purchase is made. Stripe is one of the largest companies providing this service to online businesses.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Stripe&#39;s valuation is a useful contrast to today&#39;s Anthropic story: it shows investors still reward fintech infrastructure with strong fundamentals, which is a good point to raise when discussing which parts of tech look overvalued versus undervalued.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Modelling a &#39;Debt Wall&#39;: When Do AI Loans Come Due?</h2>
+  <p class="src">Based on: <a href="#story-3">AI Spending Spree Pushes Big Tech Towards a Looming Debt Wall</a></p>
+  <p style="margin:0">Today&#39;s story mentioned a looming &#39;debt wall&#39; for big tech&#39;s AI borrowing. Here&#39;s a simple Python script that models a set of loans with different maturity years and finds which year has the biggest repayment bill, the kind of concentration risk analysts worry about.</p>
+  <pre><code>debts = [
+    {&#34;lender&#34;: &#34;Bank A&#34;, &#34;amount_billion&#34;: 12.5, &#34;maturity_year&#34;: 2027},
+    {&#34;lender&#34;: &#34;Bank B&#34;, &#34;amount_billion&#34;: 30.0, &#34;maturity_year&#34;: 2028},
+    {&#34;lender&#34;: &#34;Bondholders&#34;, &#34;amount_billion&#34;: 45.0, &#34;maturity_year&#34;: 2028},
+    {&#34;lender&#34;: &#34;Bank C&#34;, &#34;amount_billion&#34;: 8.0, &#34;maturity_year&#34;: 2029},
+    {&#34;lender&#34;: &#34;Bondholders 2&#34;, &#34;amount_billion&#34;: 22.0, &#34;maturity_year&#34;: 2027},
+]
+
+totals_by_year = {}
+for debt in debts:
+    year = debt[&#34;maturity_year&#34;]
+    totals_by_year[year] = totals_by_year.get(year, 0) + debt[&#34;amount_billion&#34;]
+
+for year in sorted(totals_by_year):
+    print(f&#34;{year}: ${totals_by_year[year]:.1f}bn due&#34;)
+
+biggest_year = max(totals_by_year, key=totals_by_year.get)
+print(f&#34;\nBiggest debt wall year: {biggest_year} (${totals_by_year[biggest_year]:.1f}bn due)&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`debts` is a list of dictionaries, each representing one loan or bond with a lender, an amount in billions, and the year it matures.</li><li>`totals_by_year = {}` creates an empty dictionary that will store the running total owed for each maturity year.</li><li>The `for debt in debts:` loop goes through each loan one at a time, pulling out its `maturity_year`.</li><li>`totals_by_year.get(year, 0) + debt[&#34;amount_billion&#34;]` adds this loan&#39;s amount to whatever total already exists for that year, starting from 0 if it&#39;s the first loan due that year.</li><li>The second loop prints each year&#39;s total sorted in order, so you can see the schedule of repayments building up.</li><li>`max(totals_by_year, key=totals_by_year.get)` finds the year with the single largest total owed, which is the &#39;wall&#39; analysts would flag as the riskiest point.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Add a sixth loan due in 2028 worth $15bn, then rerun the script. Does 2028 remain the biggest debt wall year, and by how much does the gap to the next-largest year change?</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a VC interview and the partner asks why Anthropic trading below its IPO price is considered a bad sign, not just a normal dip.</p>
+    <p class="ask">What&#39;s the best explanation?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>IPO prices are usually set well above expected trading value, so any drop below them is expected and harmless</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Underwriters typically price IPOs at a discount to expected market value, so falling below that price suggests investors think the company is worth even less than that cautious estimate</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It means the company broke securities law by overpricing its shares</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Stock prices only reflect short-term trading noise and tell you nothing about investor sentiment</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Underwriters deliberately price IPOs below the price they expect the market to support, so when a stock later falls beneath even that conservative number, it signals a meaningful loss of investor confidence. The first option gets the logic backwards, and the other two misstate how IPO pricing and stock markets work.</p>
+        <div class="chips"><span>IPO price and underwriting discount</span><span>AI bubble</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">As a first-week credit analyst at a bank, you&#39;re asked to explain why regulators are worried about AI infrastructure debt even though individual loans to data centre operators look fine on paper.</p>
+    <p class="ask">What risk are regulators most likely highlighting?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>That data centres consume too much electricity and will run out of power</span></button></li><li><button type="button" data-i="1"><b>B</b><span>That a &#39;circular funding loop&#39;, where chipmakers, cloud firms and AI labs all invest in and lend to each other, could spread losses through the financial system if one link fails</span></button></li><li><button type="button" data-i="2"><b>C</b><span>That AI companies are too small to matter to the banking system</span></button></li><li><button type="button" data-i="3"><b>D</b><span>That bonds are illegal for tech companies to issue</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The concern is about concentration and interconnection: if the revenue AI labs promised doesn&#39;t materialise, losses can ripple through the banks, bondholders and companies all tied together in the same funding loop, which is a systemic risk. Power usage is a real issue but isn&#39;t what the debt warning is about, and the other two options are factually wrong.</p>
+        <div class="chips"><span>Circular funding loop</span><span>Systemic risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">Your fintech&#39;s product team wants to launch an AI agent that can automatically move customer funds between accounts to chase better interest rates, and asks if FCA approval is needed.</p>
+    <p class="ask">Based on today&#39;s FCA guidance on agentic AI, what should you tell them?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>No approval is needed as long as a human eventually reviews a monthly report</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Because the agent is making autonomous financial decisions and moving money on its own, it may fall within the regulatory perimeter and need authorisation before launch</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Only banks need FCA authorisation, not fintech apps</span></button></li><li><button type="button" data-i="3"><b>D</b><span>AI agents are automatically exempt from financial regulation because they are software, not people</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The FCA&#39;s guidance signals that autonomous agents taking financial actions, not just assisting humans, may count as a regulated activity and require authorisation before going live, not after the fact. A monthly human review doesn&#39;t remove that need, and the regulation isn&#39;t limited to banks or automatically exempt for software.</p>
+        <div class="chips"><span>Agentic AI</span><span>Regulatory perimeter</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">In a startup pitch meeting, a founder claims their new robotics AI is impressive because it &#39;understands physical space&#39;, and a colleague asks how that&#39;s different from a normal chatbot.</p>
+    <p class="ask">Which answer best captures the distinction, based on today&#39;s AMD/World Labs story?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>There&#39;s no real difference, all AI models work the same way under the hood</span></button></li><li><button type="button" data-i="1"><b>B</b><span>A world model is trained to simulate how the physical world behaves, like predicting what happens when an object moves, whereas a typical chatbot is trained mainly to generate text</span></button></li><li><button type="button" data-i="2"><b>C</b><span>World models are only used for writing marketing copy</span></button></li><li><button type="button" data-i="3"><b>D</b><span>A world model is just a larger version of a chatbot with more parameters</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> World models are specifically built to simulate physical environments and predict outcomes of actions in space, which is why AMD paid $8.2bn for a company specialising in them, rather than simply scaling up a text-based chatbot. The other options either deny any distinction or misrepresent what a world model does.</p>
+        <div class="chips"><span>World model</span><span>Acquisition</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition<a href="#story-6">see story</a></dt><dd>Reminder: this is when one company buys another outright, usually paying in cash, shares, or a mix of both. AMD&#39;s $8.2bn deal for World Labs is one of the largest AI acquisitions of the year.</dd></div><div><dt>Agentic AI<a href="#story-4">see story</a></dt><dd>Reminder: this refers to AI systems that can take multi-step actions on their own, such as booking a trade or moving money, rather than simply producing a text answer for a human to act on. The more autonomy an agent has, the more scrutiny it tends to attract from regulators.</dd></div><div><dt>AI bubble<a href="#story-0">see story</a></dt><dd>Reminder: this is the worry that AI company valuations have risen faster than the actual profits or revenue backing them up, similar to the dotcom boom of the late 1990s. A stock sliding below its IPO price straight after listing is the kind of evidence bubble-sceptics point to.</dd></div><div><dt>AI model risk management<a href="#story-4">see story</a></dt><dd>Reminder: this is the set of practices firms use to test and monitor AI systems for errors, bias or unexpected behaviour before and after deployment, similar to how a bank stress-tests a lending model before using it widely.</dd></div><div><dt>Bond<a href="#story-3">see story</a></dt><dd>Reminder: a bond is essentially an IOU — an investor lends a company money and receives regular interest payments plus their money back at a set date. Big tech firms have been issuing more bonds to pay for AI infrastructure.</dd></div><div><dt>Capital expenditure (capex)<a href="#story-1">see story</a></dt><dd>Reminder: capex is money a company spends on long-term assets like buildings or servers, rather than day-to-day costs. Much of the AI debt in question has funded capex on new data centres.</dd></div><div><dt>Circular funding loop<a href="#story-1">see story</a></dt><dd>This describes a situation where companies in the same industry invest in, lend to, and buy from each other in a loop — for example, a chipmaker investing in an AI startup that then uses the cash to buy chips from that same chipmaker. It can make growth look stronger than it really is, because money is circulating rather than coming from outside customers.</dd></div><div><dt>Crore<a href="#story-5">see story</a></dt><dd>Reminder: a crore is an Indian unit equal to 10 million, commonly used in Indian financial reporting instead of &#39;million&#39; or &#39;billion&#39;. It&#39;s useful to recognise when reading Indian company news.</dd></div><div><dt>Debt wall<a href="#story-3">see story</a></dt><dd>A debt wall is when a large chunk of a company&#39;s or sector&#39;s borrowing comes due around the same time, forcing firms to refinance or repay it all at once. If credit conditions worsen by then, refinancing can become expensive or difficult.</dd></div><div><dt>Diversion risk<a href="#story-2">see story</a></dt><dd>Reminder: this is the risk that chips or technology sold legally end up being rerouted to a restricted buyer, for instance a company buying chips in one country and shipping them to China anyway. Remote cloud access to chips raises exactly this kind of concern for regulators.</dd></div><div><dt>Export controls<a href="#story-2">see story</a></dt><dd>Reminder: these are government rules restricting the sale of certain goods or technology to other countries, often on national security grounds. The US has used them to limit China&#39;s access to advanced AI chips.</dd></div><div><dt>Funding round<a href="#story-7">see story</a></dt><dd>Reminder: this is when a company raises money by selling shares to investors in exchange for cash, done in stages as the company grows (seed, Series A, and so on). Each round usually comes with a new, often higher, valuation.</dd></div><div><dt>IPO price and underwriting discount<a href="#story-0">see story</a></dt><dd>Before a company lists on the stock market, banks called underwriters set an IPO price, usually a bit below what they expect the stock to trade for once public, so early buyers have room to profit. If the price falls below that level anyway, it signals investors think the company is worth less than even that cautious estimate.</dd></div><div><dt>Leverage (debt financing)<a href="#story-3">see story</a></dt><dd>Reminder: leverage means funding growth with borrowed money rather than a company&#39;s own cash. More leverage can boost returns when things go well, but amplifies losses if revenue disappoints.</dd></div><div><dt>Order book (IPO)<a href="#story-5">see story</a></dt><dd>Reminder: this is the tally of how many shares investors want to buy before an IPO prices, built up during a &#39;roadshow&#39; where the company pitches to investors. A heavily oversubscribed order book usually signals strong demand and can push the final price higher.</dd></div><div><dt>Payment processing<a href="#story-7">see story</a></dt><dd>This is the behind-the-scenes work of moving money from a customer&#39;s card or bank account to a merchant&#39;s account when a purchase is made. Stripe is one of the largest companies providing this service to online businesses.</dd></div><div><dt>Regulatory perimeter<a href="#story-4">see story</a></dt><dd>Reminder: this is the boundary around activities a regulator actually has authority over. An AI agent making financial decisions might push a firm&#39;s activities inside that boundary even if the firm didn&#39;t think of itself as doing a regulated activity.</dd></div><div><dt>Strategic acquisition<a href="#story-6">see story</a></dt><dd>Reminder: this describes a purchase made not purely for the target&#39;s current profits, but to gain technology, talent or market position that supports the buyer&#39;s long-term strategy. AMD is buying capability in world models it couldn&#39;t easily build in-house quickly.</dd></div><div><dt>Systemic risk<a href="#story-1">see story</a></dt><dd>Reminder: this is the danger that trouble in one company or sector spreads through the wider financial system, the way a few bad mortgage loans helped trigger the 2008 financial crisis. Regulators worry AI debt could work the same way if it&#39;s concentrated among a handful of banks.</dd></div><div><dt>Tokens (inference)<a href="#story-2">see story</a></dt><dd>Tokens are the small chunks of text, roughly parts of words, that an AI model reads and generates; running a model costs a tiny amount per token processed. Restricting &#39;token access&#39; means limiting how much a country or company can use a foreign AI model, even if they already own the hardware to run it.</dd></div><div><dt>Valuation<a href="#story-7">see story</a></dt><dd>Reminder: this is what investors believe a company is worth, based on what they&#39;re willing to pay for a stake in a funding round. Stripe&#39;s reported $200bn figure comes from the price investors are paying for new shares.</dd></div><div><dt>World model<a href="#story-6">see story</a></dt><dd>Reminder: a world model is an AI system trained to simulate how the physical world behaves, for example predicting what a room looks like from a new angle or how an object falls, rather than just generating text. These are increasingly seen as a building block for robotics and more capable AI agents.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-11-25.html" aria-current="page">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li><li><a href="../archive/2026-11-03.html">2026-11-03</a></li><li><a href="../archive/2026-11-02.html">2026-11-02</a></li><li><a href="../archive/2026-11-01.html">2026-11-01</a></li><li><a href="../archive/2026-10-31.html">2026-10-31</a></li><li><a href="../archive/2026-10-30.html">2026-10-30</a></li><li><a href="../archive/2026-10-29.html">2026-10-29</a></li><li><a href="../archive/2026-10-28.html">2026-10-28</a></li><li><a href="../archive/2026-10-27.html">2026-10-27</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
