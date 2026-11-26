@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Thursday 26 November 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Thursday 26 November 2026 · 11 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Nvidia&#39;s chip export curbs on South-East Asia show Washington tightening the net on Chinese access to AI hardware.</li><li>S&amp;P&#39;s warning on Nvidia&#39;s credit rating is a reminder that even AI&#39;s biggest winner carries &#39;key man risk&#39;.</li><li>The Bank of England&#39;s financial stability warning and the FCA&#39;s scam figures both point to the same theme: AI hype is outrunning regulation.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Nvidia reportedly halts AI server shipments to four South-East Asian nations</a></li><li><a href="#story-1">S&amp;P flags possible one-notch cut to Nvidia&#39;s AA credit rating</a></li><li><a href="#story-2">Anthropic and OpenAI reportedly post large losses as prices fall</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Bank of England warns AI poses threat to financial stability</a></li><li><a href="#story-4">FCA says AI-linked investment scam reports have surged nearly 400%</a></li><li><a href="#story-5">Bank of Korea lifts 2027 growth forecast to 4.1% on chip boom</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">ElevenLabs reportedly in talks for funding at $33bn valuation</a></li><li><a href="#story-7">Workday buys San Francisco AI startup for $850 million</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Nvidia reportedly halts AI server shipments to four South-East Asian nations</h3>
+    <p class="standfirst">Malaysia, Singapore, Thailand and Indonesia are cut off as the US closes a suspected back door to China.</p>
+    <div class="body"><p>Nvidia has reportedly stopped shipping its AI servers to Malaysia, Singapore, Thailand and Indonesia, according to the Financial Times, as Washington tightens export controls aimed at stopping advanced chips reaching China.</p><p>US rules already ban the direct sale of Nvidia&#39;s most powerful AI chips to Chinese buyers. But regulators have grown concerned that hardware routed through third countries in South-East Asia was ending up in China anyway, a practice known as diversion. Several reports this year have detailed shipments of restricted chips surfacing in Chinese data centres despite the ban.</p><p>The halt, if confirmed, would mark one of the broadest expansions yet of the US chip blockade, moving beyond China itself to the regional hubs used to service it. For Nvidia, it risks losing sales in a fast-growing cloud computing market just as demand for AI chips remains at record highs.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQbDFtRGxaSmJxdndYb1VMbTBjLWJGOExCdUdULWNlRXF6RG90SDQzQkdYb29GbmI3Q1J5UHp2Yk80N3R1Wkl4UXlfWFdFd0VmQ2FEYUZXdnFpbnR3SndRWkh6dVJYQlY1cHhQMWVkTEpJaV9lbHJteGc1ai0tS0ppYWxuWVI?oc=5" target="_blank" rel="noopener">Financial Times</a> · <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPLWg0ODBjQVVpdzJiM05ZMmFmdjMwSmdLTVNVMlpwV1gyMUtKUTM4TlZkV1VLTUdZTVc5b1d5aEJ6Q0prNnp1em9fa3llcUxjWmdHYTVWUUhWd2RIMjV5RzJfbWRGYWVvdHYwNi1iSmY5anNjUFJDaDVQUUhwb2xncHlMY2o?oc=5" target="_blank" rel="noopener">Financial Times</a> · <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOQVZtX2ZuWFcxUVB0dkRVVlBMVkZNNkd0X2dPTFExMmF1YndMOE82TERFUDlENkZRcEVxQ2lmaTNxelllYm13dDdiWEtNMzhqVVRGYTN5VXlfOThLeUQ5bk1PMF81U0RCaVRtUGJhVEc2OFFUMWRRN2xxVERFb2s0aEJKRl9XY3JYQlBfVWtJOUk2aGJaTmNsMWFPYkM?oc=5" target="_blank" rel="noopener">Yahoo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls</dt><dd>Rules that stop certain goods, like advanced chips, being sold to specific countries or buyers for national security reasons.</dd></div><div><dt>Diversion risk</dt><dd>The danger that goods sold to one country are secretly re-routed to a banned destination, like a parcel addressed to Singapore that actually ends up in Shenzhen.</dd></div><div><dt>AI server</dt><dd>A computer packed with specialised chips, such as Nvidia GPUs, designed to run the huge calculations behind AI models.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Export control compliance is becoming a genuine career specialism in chip and cloud firms, blending law, logistics and geopolitics. In an interview, you could note how this story links to the Nvidia credit story below: both show how political risk, not just technology, now shapes Nvidia&#39;s business.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>S&amp;P flags possible one-notch cut to Nvidia&#39;s AA credit rating</h3>
+    <p class="standfirst">The rating agency cites &#39;key man risk&#39; around Jensen Huang and weak board oversight, with knock-on effects for Nvidia&#39;s $500 billion financing push.</p>
+    <div class="body"><p>S&amp;P Global Ratings, one of the three big credit rating agencies that judge how likely companies are to repay their debts, says it may downgrade Nvidia from AA to AA- within 90 days. That would still leave Nvidia solidly investment-grade, but the warning itself is striking for a company this profitable.</p><p>The concern is governance, not finances. S&amp;P pointed to the recent ousting and swift reinstatement of chief executive Jensen Huang as evidence of &#39;weak executive oversight and lack of succession planning&#39;, and flagged &#39;key man risk&#39; — the danger that a company leans so heavily on one leader that losing him would hurt its prospects.</p><p>The stakes go beyond Nvidia&#39;s own borrowing costs. In August the company pledged to help arrange $500 billion in financing for AI infrastructure projects with lenders including Goldman Sachs, Apollo and Blackstone, partly by guaranteeing a quarter of the loans itself. Nvidia effectively acts as a backstop for &#39;neoclouds&#39; — newer cloud computing firms that lack strong credit histories of their own — making their debt cheaper. A downgrade would raise Nvidia&#39;s own borrowing costs and could push lenders to demand bigger guarantees, right as the AI buildout needs ever more capital.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.cnbc.com/2026/11/26/nvidia-market-governance-risk.html" target="_blank" rel="noopener">Tech</a> · <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQX3lvSk9oUUkwaWpDR0h3Sk9QV2dTMlVwWUJGcWxBUXV0eVEyR3Z5enl0czliOV9fSzBkMGl3MEdrWUdUTjNIODVpbE9ISU80RFJtZnhnZDA0NFA4Q2JubGJlTVlCMTRvQXYtell0YVJZQWVGaEJHQzhPRmFKVk1IT0FpUDVIblVQMHg5RlJ3d2RhOTBuSGdtdjRnVDFVZ2dJNUE?oc=5" target="_blank" rel="noopener">Semafor</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Credit rating</dt><dd>A grade, like AA or AA-, given by agencies such as S&amp;P showing how risky it is to lend money to a company; higher grades mean cheaper borrowing.</dd></div><div><dt>Key man risk</dt><dd>The risk that a business depends so much on one individual that losing them would seriously damage its future, like a football team built entirely around one star striker.</dd></div><div><dt>Neocloud</dt><dd>A newer cloud computing company that rents out AI computing power, often without the decades of credit history that banks usually want before lending cheaply.</dd></div><div><dt>Collateral</dt><dd>Assets or guarantees a borrower puts up to reassure a lender, so if the loan isn&#39;t repaid, the lender can seize something of value instead.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding credit ratings and corporate governance is core knowledge for anyone eyeing fintech, risk or investment banking roles. It&#39;s also a sharp interview talking point: even the world&#39;s most valuable chipmaker faces financing risk tied to a single executive.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Anthropic and OpenAI reportedly post large losses as prices fall</h3>
+    <p class="standfirst">Competition between AI labs is reportedly squeezing margins even as revenue grows.</p>
+    <div class="body"><p>Anthropic and OpenAI are reportedly recording heavy losses as competition in the AI model market erodes their pricing power — their ability to charge high prices without losing customers. Running large language models is expensive, and as rival labs undercut each other on price, that squeeze is reportedly showing up directly in the bottom line.</p><p>Both companies have raised enormous sums from investors on the promise that revenue will eventually outpace the huge cost of running inference — the computing work done every time a model answers a question. If prices keep falling faster than usage grows, that bet becomes harder to win.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE90NVBtTjNybjhDVW5BMm5tZkZmcFdyUGVnLXp1bzJpdlZFUFVuLTJzVW43TVVoc1YwdThTbEtRaUxvcmk1cFpHYzJFZy15ZlFhc1hKUGZ1OF9xSFozWGJ5dTROWTFFSGN3QWlKbXlRdFhBc21qbVgwR2Radw?oc=5" target="_blank" rel="noopener">Crypto Briefing</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Pricing power</dt><dd>A company&#39;s ability to charge more without customers walking away; AI labs are reportedly losing this as rivals compete to offer cheaper access to similar models.</dd></div><div><dt>Inference cost</dt><dd>The computing expense of actually running a trained AI model to answer a question, as opposed to the cost of training it in the first place.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is the clearest sign yet that AI labs&#39; business models, not just their technology, are under strain — a theme recruiters in AI finance and strategy roles increasingly expect candidates to understand.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Bank of England warns AI poses threat to financial stability</h3>
+    <p class="standfirst">The central bank says roughly $4 trillion of exposure to AI firms could amplify shocks across global markets.</p>
+    <div class="body"><p>The Bank of England has warned that risks linked to artificial intelligence, including complex financing arrangements and cyber incidents, now pose a threat to financial stability — the smooth functioning of the banking and markets system that keeps an economy running. Reports put AI-linked exposure across financial firms at around $4 trillion.</p><p>The concern is concentration: banks, investors and insurers have built up large, interlinked bets on AI companies and the infrastructure behind them, meaning trouble at one major firm could ripple outward. Alongside the warning, the Bank reportedly cut capital requirements for major banks, freeing up roughly £175 billion in lending capacity — a move critics may see as sitting awkwardly next to its own risk warning.</p><p>The warning adds the Bank of England to a growing list of regulators, including the US Federal Reserve, voicing unease about how deeply finance has become entangled with AI investment.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxOdlFsajNjYUluOTVma3lTbUpvdXM4TmVyN1kyQTlpZDZQdndUV1dORlNrcGM4Umg4eDRJNFYtZk1NTW1MZzBYeFIydnZ3TEhqSThUZ3FmaTBBb2ZyVTh0OXpqQWx2N2ZyVkVqbGhiWjYwTVFaM2doNmlmSm9KYUNwRmd5bGVRbjQ5U0pWNWpibVg1WlpTNldxdVZuNVdncFdVaVZwclMyU2FpNzVDNU5GNVdSZU41SGs5RHZhb3hneDNiS1lpTkozVmt2YWo1YzdRMElxUjJ2aGxhcU9TUGFDQVMyRGhmOGJIMkFZ?oc=5" target="_blank" rel="noopener">المتداول العربي</a> · <a href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxPMEN6clBldlhOTFlWVnkzYjE0OEdyZjdFM2wxSVR2eDZxUkxLal9LTFVmX1NUbDJ3aFlxTi11WG1oNEFtY3AtMmQ3ZDJmbW0xb2dQRm5tZTdfQ0JpZDhBT2FuR0Jxa2NlNk5IYUQ4RDRzamhZYjlFWm9LZFo4cl9TdEZBanR5U0djdlVFLWRjaVltQnJUX2Zub25RY0F2X0o1aEQxSzVWU1lLX2xNRUpCX3ZmemJieEplc2NGS1hLejNUVjJfQTBPVU40Zk9NdWFjNUVWbWZHX0ZNNkdPUGI4QkNhblhUd9IB6wFBVV95cUxQLUpXc2RPS1YyRkR2LVFTNG1COVg2UHo1VmduMjBOZjE2N2R1SnNsRDJqLS14akpUdllTMUczUzI0NmdZa3d5RHY4eUhOWS1KUktqZ0FRX0I2bnkzWjdCRUVISWtlNWRKVzJWc19YellfRV9BSkowcklKSGJpSTZRdXktTVVCS09XNDFGeGRHZFF2OE1tazRLTlkxaXhYV1REX3puQ2JGMXFDWkVGMmpvaTQ1UXFCdC1BN2lQVlpEYlpVME1HYmc2SEYtZkVIbG9SVHVqSVlROGh5dWtkNEM0NGJxdGFRemcxcnZN?oc=5" target="_blank" rel="noopener">Business Standard</a> · <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOb1ptTHNzczJ2cHo5Q0Z6T3ZYQ2JsdEZFRnlpRHhXS3g2Y1FXU0E1SWphbm5keWNwQzRMeUw3U1padEFNZ0RzelV6RHp1cnRBWWQ5ajc1RmNQSVZaeGNBcWdsVEJ6Nktia3BPVHRUbUVxTjhSQ09GZ0dYZDd4Qk0xODE4c0tad3hiWjQ3cGpsZXlQX0JUc2t3d1ZFa3pVRzRf?oc=5" target="_blank" rel="noopener">Arise News</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Financial stability</dt><dd>A state where banks and markets can absorb shocks without the wider system seizing up, much like a well-built bridge flexing in wind without collapsing.</dd></div><div><dt>Concentration risk</dt><dd>The danger of too much exposure sitting with too few firms or sectors, so a problem in one place spreads quickly, like one domino toppling a long row.</dd></div><div><dt>Capital requirements</dt><dd>Rules forcing banks to hold a buffer of their own money against losses; lowering them frees banks to lend more, but leaves less cushion if things go wrong.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Regulators flagging systemic AI risk is a strong sign that risk management and compliance roles touching AI will keep growing in banks and insurers. It also ties directly to the ElevenLabs and Workday stories below — all part of the same wave of capital chasing AI.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>FCA says AI-linked investment scam reports have surged nearly 400%</h3>
+    <p class="standfirst">The UK regulator warns a third of adults have seen AI-themed investment adverts, many from unregulated firms.</p>
+    <div class="body"><p>The Financial Conduct Authority (FCA), the UK&#39;s financial regulator, says reports of AI-linked investment fraud have jumped by almost 400%, as scammers use the AI boom&#39;s credibility to lure victims into fake trading schemes. The regulator says around a third of UK adults have seen AI-themed investment promotions online.</p><p>The FCA is urging people to check whether a firm is genuinely authorised before investing, warning that slick marketing and buzzwords about artificial intelligence are increasingly used to disguise unregulated, high-risk, or entirely fraudulent schemes.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPRVNETHdPMEd1UFJxUExkLXRDemp5UkJzR0JiRVBWSlJDeEZvcEUwOTZhcXE4UHlQTmhrZ0JLVFBfYnNNb3otcGNadlRteldQSFlsR0NDcGw0djNRbHlXQTdwamJ3RHJjLUFFbjR5cHFRemVGM0hQVGJtaVFZSjMtTUc1S09TWGMwRElwXzRpS2hLSHpwY0Nn?oc=5" target="_blank" rel="noopener">Money Marketing</a> · <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOczlUYnJRZnlnWU9IbXFkQnFMTG5Pd2ViLWtuaS1CeVp2VEZvY09KcWdXc0NHQm1nVGw5SUdSMG9kUWtpRWF3U1dvZmY3eFNXRGZhY2RfV2o0WHV5emdkWldoRWI5X1N2dk9SNFJ2SFRuRGFoNTNNdFNtVGw4dzYyWkpCaUo2QUpnSkdvTFBpVG1oeWN3UDlNTm5ydmtpOU0?oc=5" target="_blank" rel="noopener">Investment Week</a> · <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxPMHJxd3FlUk01cjVLVVVrVnI0TDR4YWVnY1hnR2h4NGN1N1gzWEVnQnAzdVVxM1Vobm5yczRaSU5IZ0R1d1NITXhzNGo1VTVSWDhzcEtkc29DZlVzTXF2OXVNZEJ0OGdzckoyZzQtdEtHZjlhbDgzeXJxZ3B6bmVNWXlWcV9JQQ?oc=5" target="_blank" rel="noopener">ABC Money</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>FCA</dt><dd>The Financial Conduct Authority, the UK body that regulates financial firms and tries to protect consumers from scams and misconduct.</dd></div><div><dt>Regulated firm</dt><dd>A company that has been formally checked and approved to offer financial services; investing through an unregulated firm usually means no protection if things go wrong.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Fraud detection and consumer protection are growing niches in fintech compliance, and this is a timely example to raise in interviews about why &#39;AI-powered&#39; claims need scrutiny, not blind trust.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Bank of Korea lifts 2027 growth forecast to 4.1% on chip boom</h3>
+    <p class="standfirst">South Korea&#39;s central bank credits surging AI semiconductor demand for its sharply upgraded outlook.</p>
+    <div class="body"><p>The Bank of Korea has raised its growth forecast for 2027 to 4.1%, reportedly pointing to a boom in demand for AI-related semiconductors as the main driver. The upgrade marks a notably stronger outlook than previous projections.</p><p>South Korea is home to major chipmakers that supply memory and components used in AI data centres worldwide, meaning the country&#39;s economy is unusually exposed to swings in global AI spending. The central bank has also raised its key interest rate to 3.25% amid concerns that inflation will stay above its target.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOSlktMndNNFE1am1KOUM5cjBDVGxqM0pfZXZtMWE2QU5kbXk4cmo4LXlubldiNTdNV1RoTXlGcDhYd2NkUFdQME5QNkxXWWZTa1M3a1ktX29rR2xabW1RVC1iZmQ1SmxjeS1SOGkxR2F6NTBCWkt6N18zSWppRDg2VW5GS2cyenlJSk5JczlLUF9LVGZPSnNOal9VWk9JcUJoS19yWC1qMkw4WE8tM3gtSWVn?oc=5" target="_blank" rel="noopener">www.upi.com</a> · <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNU3JNcVM5TUo4eGxzVnRQSkwtMl9IUVhvT05RZXJtcjNNTHJDRlVrNXVWZzQ2UkNoR192eW1rYXR0d1pRMldIX1Q5N09vaDM4QTdfclFjU2x0djVmWVNNbEdwTzZvaFVuay13WHRUeVFtc3BVYzNTek80Q05fZUdHWXk0OGl1bEYwVi1QMnpR?oc=5" target="_blank" rel="noopener">조선일보</a> · <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQRGg2d3FFajF2WDYzZ0VyT1N4SEQ1LXgtaWh6WkZ4MVJXZjJKTDNUOHNFTmhidDVqeXA1aVZxTHNTM2o3cDlDN2ZEVFUxdXgzWWdOY2x2bUg2RUtzVVpyVWw1dkQtSUVPOE9lYXlUUnRlR184azZpdDVGdjdHczdrWUthZ185a2ZyYkdhOUY0a2pHOTY0NHE3eE9Vazg5TFE?oc=5" target="_blank" rel="noopener">China Labour Bulletin</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>GDP growth forecast</dt><dd>An economist&#39;s prediction of how much a country&#39;s total economic output will expand, often expressed as a percentage change year on year.</dd></div><div><dt>Key interest rate</dt><dd>The rate a central bank sets that influences borrowing costs across the economy; raising it usually makes loans more expensive to cool inflation.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>It shows how the AI boom is reshaping entire national economies, not just tech company valuations — useful context if you&#39;re asked in an interview how AI demand ripples beyond Silicon Valley.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>ElevenLabs reportedly in talks for funding at $33bn valuation</h3>
+    <p class="standfirst">The voice AI startup&#39;s valuation would mark a sharp jump as investors keep betting big on vertical AI products.</p>
+    <div class="body"><p>Voice AI startup ElevenLabs is reportedly in early talks to raise new funding at a $33 billion valuation, according to multiple reports. The company, known for realistic AI-generated speech and voice cloning tools, has seen its valuation climb rapidly as demand grows for audio and voice applications built on AI models.</p><p>ElevenLabs is an example of &#39;vertical AI&#39; — building specialised tools for one use case, in this case voice and audio, rather than a general-purpose chatbot. Investors have increasingly favoured such focused companies, betting they can build defensible businesses even as the big labs compete on general models.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFAxWks4My1DLU5USGx6VENkOElVblJueExHZ1RpdG5mbEY3N25aVmxSNnhDQUFKTWhqWTdNVWxTVjVtZEVibkJKc1ItNTZiOVdhN3JRNmZLQXJ4RUUza0tScGdaUXM4LURjRWUtN3JsVUVKU2VENUd3ZjlB?oc=5" target="_blank" rel="noopener">Sifted</a> · <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNYkhhVHR1a1Jha0dHX2dwbm9CWjBwc3pmWjc1U1Raa2pIU3lxWW8xMW1oQjB1a0NTTkN3WmtUb3F2UHRNaXYyNTdlaTBYcHplaUVvendoMGZsUUZFSW1wUkxpekdOR21GcmZncVdZWVpOc3NlUlkxZFVfQ1hRaFFlYnV4aDhsZ2UtZEVRSnlRbFhrQzNqMnV0Y254eVN2QmdZcTc0b3lmcjBydnA0SGJCemRR?oc=5" target="_blank" rel="noopener">SiliconANGLE</a> · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQM3BIeVR1cFF6MFdfSFZldnRneHh1eGFoQi00bV9yVzF3SWh6TGFIQ29jVVpEcndBN2d1WmxEMTBHU2pvSUZ6TnQ5M3E5bVFVR1pGdFU0N0V2RnVSNHRyQjVSZEltWXhhRFRUSC1zRFd3TFRBYXFnUkcya2NqcFN0aTdkRk8wdkRK?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Valuation</dt><dd>What a company is judged to be worth, usually based on a funding round&#39;s price per share multiplied by total shares; $33bn means investors value the whole company at that price.</dd></div><div><dt>Vertical AI</dt><dd>AI products built for one specific industry or task, like voice generation, rather than a broad general-purpose assistant.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Rising valuations for specialised AI startups show where investor appetite is shifting, and voice AI is a growing field for product, engineering and ethics-focused roles alike.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Workday buys San Francisco AI startup for $850 million</h3>
+    <p class="standfirst">placeholder</p>
+    <div class="body"><p>placeholder</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNcl8tN1UtVlZUVXpJTWh2VzBEMXprWHQzR3RqU29ONW9zcnd1QXdlRjdOWTh0TzhBbkJTVEY4aHVWdk00MldRdFdnVnZTZEhhYzZQdnZHeUhnUnpFbW5SaHhtS3Z0OFBrVjk1Qi11bGxvNzlVNVVmRFRKLXd0Y1h6UlhUUmk2YUdINXdtcWtQb2VzdS1ETzFPTWdodlg1LVU?oc=5" target="_blank" rel="noopener">The Business Journals</a></p>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>placeholder</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Estimating the cost of an AI answer</h2>
+  <p class="src">Based on: <a href="#story-2">Anthropic and OpenAI reportedly post large losses as prices fall</a></p>
+  <p style="margin:0">Anthropic and OpenAI&#39;s losses partly come down to inference cost — what it costs to actually run a model each time someone asks it something. Here&#39;s a tiny simulation of how token-based pricing works, using a fake API response instead of a real one.</p>
+  <pre><code>def fake_llm_response(prompt):
+    # Pretend this came back from an LLM API
+    return {
+        &#34;input_tokens&#34;: len(prompt.split()) * 2,
+        &#34;output_tokens&#34;: 120,
+        &#34;text&#34;: &#34;Here is your answer.&#34;
+    }
+
+price_per_1k_input = 0.003   # dollars
+price_per_1k_output = 0.015  # dollars
+
+prompt = &#34;Summarise today&#39;s AI and fintech news in two sentences.&#34;
+response = fake_llm_response(prompt)
+
+input_cost = (response[&#34;input_tokens&#34;] / 1000) * price_per_1k_input
+output_cost = (response[&#34;output_tokens&#34;] / 1000) * price_per_1k_output
+total_cost = input_cost + output_cost
+
+print(f&#34;Input tokens: {response[&#39;input_tokens&#39;]}&#34;)
+print(f&#34;Output tokens: {response[&#39;output_tokens&#39;]}&#34;)
+print(f&#34;Estimated cost: ${total_cost:.5f}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>fake_llm_response simulates what a real API would return: counts of input and output tokens plus generated text, without needing an internet connection or API key.</li><li>Tokens are the small chunks of text (roughly parts of words) that models process; here we estimate input tokens crudely from word count just for the example.</li><li>price_per_1k_input and price_per_1k_output represent typical per-1000-token pricing that AI labs charge, split between reading your prompt and generating the reply.</li><li>The cost calculations divide token counts by 1000 and multiply by the price, then add input and output costs together to get one total.</li><li>The f-string print statements format the dollar amount to five decimal places so tiny costs are still visible.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change the prompt to a much longer paragraph and see how input_cost rises, then try doubling price_per_1k_output to see how heavily output pricing drives the total — mirroring why labs&#39; margins shrink when they cut prices to compete.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">In a bank risk meeting, a colleague argues that AI-related financial stability warnings only matter to tech companies, not retail banks.</p>
+    <p class="ask">Which concept best explains why the Bank of England&#39;s warning applies across the whole financial system, not just AI firms?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Export controls</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Concentration risk</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Pricing power</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Key man risk</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Concentration risk explains how deeply interlinked exposure to AI firms across many banks and investors means trouble in one place can spread system-wide. Export controls and key man risk are relevant to other stories but don&#39;t explain system-wide contagion, and pricing power is about AI labs&#39; margins, not systemic exposure.</p>
+        <div class="chips"><span>Concentration risk</span><span>Financial stability</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">An interviewer at a chip company asks why Nvidia&#39;s credit rating could be cut despite record profits.</p>
+    <p class="ask">What is the main reason S&amp;P gave for possibly downgrading Nvidia?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Falling chip sales in Asia</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Governance and key man risk around leadership</span></button></li><li><button type="button" data-i="2"><b>C</b><span>A missed earnings target</span></button></li><li><button type="button" data-i="3"><b>D</b><span>New export control violations</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> S&amp;P specifically cited weak executive oversight and dependence on Jensen Huang, not sales or earnings figures. Export controls are a separate story affecting South-East Asia shipments, not the credit rating reasoning.</p>
+        <div class="chips"><span>Credit rating</span><span>Key man risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">A founder pitching investors claims their new voice AI startup deserves a $30bn valuation &#39;because it&#39;s vertical AI, like ElevenLabs&#39;.</p>
+    <p class="ask">What does calling a startup &#39;vertical AI&#39; actually mean, and why might investors question the comparison?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It means the company only sells to vertical integrators, so the comparison is irrelevant</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It means the company builds AI for one specific industry or task rather than general-purpose use, so investors would still want proof of traction, not just the label</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It means the company&#39;s valuation must automatically match any other vertical AI firm</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It means the company doesn&#39;t use large language models at all</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Vertical AI refers to specialising in one use case, which can support high valuations if backed by real usage and revenue, but the label alone doesn&#39;t justify a specific price tag. The other options misuse or overstate what the term means.</p>
+        <div class="chips"><span>Vertical AI</span><span>Valuation</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">Your team is deciding whether to switch from a cheaper AI model to a more expensive one for a customer support tool, after reading about AI labs&#39; shrinking margins.</p>
+    <p class="ask">Which factor from today&#39;s code example would most directly affect your monthly bill if you make this switch?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The number of employees on your team</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The price charged per 1,000 input and output tokens</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The company&#39;s credit rating</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The regulator&#39;s capital requirements</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Token pricing directly drives inference cost, exactly as shown in the code corner calculation; switching models changes these per-token prices and thus your bill. The other options are unrelated to the mechanics of running an AI model.</p>
+        <div class="chips"><span>Inference cost</span><span>Tokens</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>AI server<a href="#story-0">see story</a></dt><dd>A computer packed with specialised chips, such as Nvidia GPUs, designed to run the huge calculations behind AI models.</dd></div><div><dt>Capital requirements<a href="#story-3">see story</a></dt><dd>Rules forcing banks to hold a buffer of their own money against losses; lowering them frees banks to lend more, but leaves less cushion if things go wrong.</dd></div><div><dt>Collateral<a href="#story-1">see story</a></dt><dd>Assets or guarantees a borrower puts up to reassure a lender, so if the loan isn&#39;t repaid, the lender can seize something of value instead.</dd></div><div><dt>Concentration risk<a href="#story-3">see story</a></dt><dd>The danger of too much exposure sitting with too few firms or sectors, so a problem in one place spreads quickly, like one domino toppling a long row.</dd></div><div><dt>Credit rating<a href="#story-1">see story</a></dt><dd>A grade, like AA or AA-, given by agencies such as S&amp;P showing how risky it is to lend money to a company; higher grades mean cheaper borrowing.</dd></div><div><dt>Diversion risk<a href="#story-0">see story</a></dt><dd>The danger that goods sold to one country are secretly re-routed to a banned destination, like a parcel addressed to Singapore that actually ends up in Shenzhen.</dd></div><div><dt>Export controls<a href="#story-0">see story</a></dt><dd>Rules that stop certain goods, like advanced chips, being sold to specific countries or buyers for national security reasons.</dd></div><div><dt>FCA<a href="#story-4">see story</a></dt><dd>The Financial Conduct Authority, the UK body that regulates financial firms and tries to protect consumers from scams and misconduct.</dd></div><div><dt>Financial stability<a href="#story-3">see story</a></dt><dd>A state where banks and markets can absorb shocks without the wider system seizing up, much like a well-built bridge flexing in wind without collapsing.</dd></div><div><dt>GDP growth forecast<a href="#story-5">see story</a></dt><dd>An economist&#39;s prediction of how much a country&#39;s total economic output will expand, often expressed as a percentage change year on year.</dd></div><div><dt>Inference cost<a href="#story-2">see story</a></dt><dd>The computing expense of actually running a trained AI model to answer a question, as opposed to the cost of training it in the first place.</dd></div><div><dt>Key interest rate<a href="#story-5">see story</a></dt><dd>The rate a central bank sets that influences borrowing costs across the economy; raising it usually makes loans more expensive to cool inflation.</dd></div><div><dt>Key man risk<a href="#story-1">see story</a></dt><dd>The risk that a business depends so much on one individual that losing them would seriously damage its future, like a football team built entirely around one star striker.</dd></div><div><dt>Neocloud<a href="#story-1">see story</a></dt><dd>A newer cloud computing company that rents out AI computing power, often without the decades of credit history that banks usually want before lending cheaply.</dd></div><div><dt>Pricing power<a href="#story-2">see story</a></dt><dd>A company&#39;s ability to charge more without customers walking away; AI labs are reportedly losing this as rivals compete to offer cheaper access to similar models.</dd></div><div><dt>Regulated firm<a href="#story-4">see story</a></dt><dd>A company that has been formally checked and approved to offer financial services; investing through an unregulated firm usually means no protection if things go wrong.</dd></div><div><dt>Valuation<a href="#story-6">see story</a></dt><dd>What a company is judged to be worth, usually based on a funding round&#39;s price per share multiplied by total shares; $33bn means investors value the whole company at that price.</dd></div><div><dt>Vertical AI<a href="#story-6">see story</a></dt><dd>AI products built for one specific industry or task, like voice generation, rather than a broad general-purpose assistant.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-11-26.html" aria-current="page">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li><li><a href="../archive/2026-11-03.html">2026-11-03</a></li><li><a href="../archive/2026-11-02.html">2026-11-02</a></li><li><a href="../archive/2026-11-01.html">2026-11-01</a></li><li><a href="../archive/2026-10-31.html">2026-10-31</a></li><li><a href="../archive/2026-10-30.html">2026-10-30</a></li><li><a href="../archive/2026-10-29.html">2026-10-29</a></li><li><a href="../archive/2026-10-28.html">2026-10-28</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
