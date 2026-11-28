@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Saturday 28 November 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Saturday 28 November 2026 · 16 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>OpenAI and Apple are now suing each other over alleged corporate espionage in the AI device race.</li><li>DeepMind&#39;s new benchmark shows even top AI models still fumble basic everyday reasoning tasks.</li><li>Investors from Michael Burry to Raghuram Rajan are warning that debt funding the AI boom looks dangerously like 2007&#39;s subprime mortgages.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">OpenAI counter-sues Apple, alleging a spy leaked secret device plans</a></li><li><a href="#story-1">DeepMind&#39;s new exam shows top AI models still fail easy everyday tasks</a></li><li><a href="#story-2">Neocloud firms face stricter chip terms than Nvidia&#39;s old 50% cutoff</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Burry and Rajan warn AI debt is being mispriced like 2007 subprime</a></li><li><a href="#story-4">US bank regulators swap strict AI rulebooks for looser guardrails</a></li><li><a href="#story-5">Anthropic short interest climbs as IPO lockup nears expiry</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Design guru Nielsen pulls free AI book, criticises frontier labs</a></li><li><a href="#story-7">Dubai fintech Tamara raises $400m as Middle East funding surges</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>OpenAI counter-sues Apple, alleging a spy leaked secret device plans</h3>
+    <p class="standfirst">The ChatGPT maker claims Apple pressured suppliers and used stolen information to block it from building hardware that could rival the iPhone.</p>
+    <div class="body"><p>OpenAI has filed a counter-lawsuit against Apple, alleging that the iPhone maker pressured its suppliers to avoid working with OpenAI on new AI-powered devices. According to OpenAI&#39;s filing, reported by Bloomberg and the BBC, the company also alleges that a spy passed confidential plans for its hardware projects to Apple, giving the tech giant insight into products that could have challenged it on its own turf.</p><p>The dispute began when Apple sued OpenAI and former Apple design chief Jony Ive, who is working with OpenAI on new devices, accusing them of misusing Apple&#39;s trade secrets. A trade secret is confidential business information, such as a product blueprint or source code, that a company protects rather than patents because patenting it would mean revealing it publicly. OpenAI&#39;s countersuit flips that accusation back at Apple, reportedly alleging that Apple itself obtained sensitive information improperly.</p><p>The case underscores how fiercely the biggest tech companies are fighting over the next generation of AI hardware, from smart glasses to pocket companions meant to succeed the smartphone. With neither company&#39;s claims yet tested in court, the legal battle could run for years, but it signals that Apple sees OpenAI&#39;s hardware ambitions as a genuine competitive threat rather than a side project.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1fSlRINV9XMURoXzBFRXdBUGhiRjRobS1uSGhwZ1FBZjFjdUFQeDNScVRTeWRNTzRTZGM0SUQyRXBCZXpFai1tcHRZX2FKaTU3MTVmQl9xcFJwX19VV3c?oc=5" target="_blank" rel="noopener">BBC</a> · <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxON1UyNzVUM1VWYllDUVB5Rl9LVDYwZExiMWt2WFp4eWVUckVjdDhqbFFfSXR1b2NiRm9LbFZQZ2xlZTNkRmtaSkZnb2M4ekJwVkVxbE1jdmNlazc2QUMxallwb1JpTWRvVk9ZOW12SVM5MTZ4RS1CQkNGcW5qZlMySWJZTjBkNXBtZXByR0NuVWdJZWVXWW8zcWRsTUF1ZUJXMlNVNWxEM2l0VThn0gGyAUFVX3lxTE16T05QbEdEbTdCUklBU3kyX05YX2RxaTZrVl9yWTEtWDF4dThXOFAyODNDTjFHTy1LRmJkZEJpd1E0eTBOaWxkS0NXV1BIWFo0V1ZTU01JMzd5bVpkMHFWTEhSNEVBT3E1cXd1NVJFbEJtSXFURGpxMzlKOWtNTXg1amFKZDhEOWttUlhkU1Y2UmVnSUgwRWZqWmJmTzdRaVBNM01pczFxTnh0RzYxRk02MFE?oc=5" target="_blank" rel="noopener">Al Jazeera</a> · <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPV0xaWXJoMk5iSnR5QTZlS2ZUeWNxZlVmQU9NZEs4TnpYVWRGYWdoeW1yWVdlNlUxRDZ2QmZtbVJncGxJUW5HcjBrbzFISUJKYkxGVzJmN2NvWW9QeWtmNkVOTHBpNkZBYXRwdjBOUjRyeDBHMWplZmQ4YUx0cjNMcE9naVV4bzZuSlVBZTB4WHg0RUlsZkRxLVdobWpUUFlUbmNVYkxMX3ZPQlQw?oc=5" target="_blank" rel="noopener">Bloomberg.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Trade secret</dt><dd>A trade secret is confidential information, like a recipe or design, that gives a company an edge and that it protects by keeping it hidden rather than patenting it.</dd></div><div><dt>Countersuit</dt><dd>A countersuit is when the party being sued files its own lawsuit back against the person or company that sued them, often over related but opposite claims.</dd></div><div><dt>Corporate espionage</dt><dd>Corporate espionage is the illegal or unethical gathering of a rival company&#39;s secret information, for example by bribing an insider to hand over confidential documents.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Legal disputes like this shape who gets to build the next wave of AI hardware, which matters if you&#39;re weighing a job at a device startup versus an established giant. In interviews, being able to explain the difference between a patent and a trade secret shows you understand how companies protect innovation.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>DeepMind&#39;s new exam shows top AI models still fail easy everyday tasks</h3>
+    <p class="standfirst">Google&#39;s &#39;Humanity&#39;s First Exam&#39; tests simple, real-world questions rather than expert-level problems, and leading models still stumble when asked repeatedly.</p>
+    <div class="body"><p>Google DeepMind has launched a benchmark called Humanity&#39;s First Exam, designed to test AI models on simple, everyday questions rather than advanced academic problems. A benchmark is a standard test used to measure and compare how well different AI systems perform, similar to a school exam used to compare students. Reports from The Decoder and MLQ.ai say that even the most advanced models made mistakes when the same easy question was asked multiple times.</p><p>This matters because many existing AI benchmarks focus on difficult, specialist tasks, like advanced maths or coding, where top models already perform impressively. Humanity&#39;s First Exam instead probes basic reasoning and common sense, the kind of thing a child would get right every time. The finding that models are inconsistent, sometimes correct and sometimes not on an identical question, points to a known weakness called hallucination, where an AI confidently produces an answer that sounds right but is actually wrong.</p><p>The results are a reminder that AI progress is uneven: a model can ace a graduate-level physics problem yet trip up on something trivial. For companies deploying AI in customer service, finance, or healthcare, this inconsistency is a bigger practical risk than failing a hard exam, because it undermines trust in everyday use.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOa0p4QWdjN1VOcUJBaUZCQjRlRU1DWlJUVi1VWHZ0SmRwdWRTVGYyVm4xNTNzaXpsMXlocGhNbEJpNmE3Y0Uya05wLTF6c1dkczlzcENRNnIxZGNfcVNkZXFycDdBaUZTSnFKVmVVTUF1Nm83d19SUFpXazFsTUVMeGVHSldBSUtMcUlsVDZUd2poQUJ2TU01R0pLRGNyN3dvWVp2T2Y3bHowUmoydlBQMmp1NWk4V2MtS0hpaHVxNE9BbTZka1l6anNQWXY1ai1B?oc=5" target="_blank" rel="noopener">The Decoder</a> · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNemhFT1Z5NFNRZGpWTzBVWm5TY3BwV2VhSG4wWm1tRnBQWTFJZEUwSUd1ZS1WeFlMbFBKMmg5eXUzYmFnQTlJZGNiZ3gwdHAzNzJEMlFtWE9UendJUEVTNlBkdGdXc0prdHM2TWZ5YjZQVmZfUXk0VDlZZ1lwMm91VHlGcXpGWmI2?oc=5" target="_blank" rel="noopener">Pasquale Pillitteri</a> · <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxNb0tSc18wQi1XS3NIV2t0bTUtNXlhNi1HeDI3bzVUN1VsZkF1THFNRjM4bzlRSFZlblkyT01LaXdxODEySlVaX2VsZXZmVXh2WE9kMm96Ukxuc3ZvT2NQYjZvYUctcTFPc0wxSDlBMWZOcl9iTHJTaURWdG9HYWJFUkVWWkpHZXhWWTVERU5Gc0o?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Benchmark</dt><dd>A benchmark is a standard test used to measure and compare the performance of different AI models, much like a school exam lets you compare students.</dd></div><div><dt>Hallucination</dt><dd>Hallucination is when an AI model generates an answer that sounds confident and fluent but is factually wrong, for example inventing a statistic that doesn&#39;t exist.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If you&#39;re building or evaluating AI products, this is a reminder to test for consistency, not just peak performance, which is exactly what companies hiring for &#39;AI evaluation&#39; or &#39;prompt testing&#39; roles care about. It&#39;s also a good example to raise in interviews when asked about the limits of current AI.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Neocloud firms face stricter chip terms than Nvidia&#39;s old 50% cutoff</h3>
+    <p class="standfirst">Smaller cloud providers renting out Nvidia GPUs are reportedly being offered tougher financing and allocation terms than in the past.</p>
+    <div class="body"><p>Neocloud companies, specialist firms that rent out banks of Nvidia chips to AI developers rather than owning general-purpose data centres, are reportedly facing tighter supply terms than Nvidia&#39;s previous policy of capping any single customer&#39;s share of chips at around 50%, according to Proactive. The report suggests new deals come with stricter conditions on financing or allocation.</p><p>Neoclouds emerged because many AI startups need vast numbers of powerful GPUs, the chips that do the heavy computing behind training and running AI models, but don&#39;t want to build and own their own data centres. Instead they rent capacity from neoclouds, who in turn depend heavily on a steady, predictable supply of chips from Nvidia.</p><p>Tighter terms could squeeze neocloud providers&#39; margins or limit their ability to expand quickly, at a moment when demand for AI computing power remains extremely high. Given how central chip supply is to the entire AI boom, any shift in Nvidia&#39;s allocation policy ripples through the whole industry, from startups training new models to investors pricing data centre deals.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPRDJobksyYWNlbXZpcmxzRkpiWFEyU3pnV2RmTkQyclVORGQxUmVYX0hwMURxU0ZzdEJmYm05X1E5cUZDcTlrT2pMNlVFSXFjY0tBT3RDdEhwUE1tR2lFVmRtNTUxczFIdTRlWFJrb0d3aVNkYlNORTdZV3ZZQ3JkNEszdTNqU3g5MkhOZFVoOXI2U01xUHJKUUthNmNoUDh3bjhsNkJvT2FoSmVPbFI5My1SazVaLVNhcHpYNWljUEc3dU9JYy1wWWpSSGQ5ZVpzM3BjNV9Ddw?oc=5" target="_blank" rel="noopener">Proactive financial news</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Neocloud</dt><dd>A neocloud is a company that specialises in renting out large numbers of AI chips, rather than offering the full range of services of a traditional cloud provider like Amazon or Microsoft.</dd></div><div><dt>GPU allocation</dt><dd>GPU allocation refers to how a chip supplier like Nvidia divides up its limited stock of graphics processing units among different customers, similar to rationing a scarce product.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Chip supply constraints directly affect how much AI infrastructure gets built, which in turn affects job demand for data centre engineers and cloud specialists. It&#39;s also a good link to today&#39;s debt stories, since neoclouds often borrow heavily to buy chips in the first place.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Burry and Rajan warn AI debt is being mispriced like 2007 subprime</h3>
+    <p class="standfirst">Two investors famous for calling past crises say the real risk isn&#39;t AI valuations, but the debt being used to finance the build-out.</p>
+    <div class="body"><p>Investor Michael Burry, known for predicting the 2008 financial crisis, has flagged a report warning that debt tied to AI infrastructure is being mispriced in a way that echoes the subprime mortgage crisis, according to BeInCrypto. Separately, economist Raghuram Rajan, who also warned of the 2008 crash, reportedly said the real signal to watch isn&#39;t AI itself but the debt piling up to fund it.</p><p>Much of the AI boom is being built on borrowed money: data centre operators and chip buyers are taking out large loans, known as leverage, to fund enormous capital expenditure on GPUs and facilities. Mispriced debt means lenders may be charging interest rates too low for the actual risk that AI firms fail to generate enough revenue to repay what they owe, similar to how mortgage lenders in the mid-2000s underestimated the risk of borrowers defaulting.</p><p>If these warnings prove right, a slowdown in AI spending or a wave of defaults could ripple beyond tech firms into the banks and bond markets that hold this debt, raising concerns about financial stability more broadly. For now, these are warnings rather than confirmed losses, but they add to a growing chorus of scepticism about how the AI boom is being financed.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9VRnZXNmYzWVRGX2IwaVpTallNbndJVC1WZGwyMUtMZmNfeDVyMFlsZno2S1ROak1SMTJBYnhMVGZRdFZIc2h1MjNuSjdyaDdPN2gtRkJyTHN0c09zMTZyRFVnR1R3UkRjYU43RjEwTQ?oc=5" target="_blank" rel="noopener">BeInCrypto</a> · <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcVVqQU8yTHVhM0ZBOURYMF9qeExpTWt6ZzY3YzNHWURJSjBmWFg4UnhtRi1uZnZrOTcxMlYyUzlrSDM5WUptVE8wY3BIWnlFc1BTeTFndjdPOXZHWUpHTUp3Tld6SnBLRlMtOU1GdVo5N0RUY1lteXhWajdPM18wQTctUVhieF9BUS1F?oc=5" target="_blank" rel="noopener">조선일보</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Subprime mortgage crisis</dt><dd>The subprime crisis was the 2007-08 meltdown caused by banks lending to risky homebuyers and underpricing the chance they would default, triggering a global financial crash.</dd></div><div><dt>Debt mispricing</dt><dd>Debt mispricing happens when lenders charge an interest rate that doesn&#39;t properly reflect how risky a borrower is, meaning they&#39;re not paid enough to cover likely losses.</dd></div><div><dt>Leverage</dt><dd>Leverage means using borrowed money to fund an investment; for example, borrowing £800 to add to £200 of your own money to buy £1,000 of chips magnifies both potential gains and losses.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding how debt, not just equity valuations, can create risk is core knowledge for any finance or credit analyst role, and it&#39;s a sharp talking point in interviews at banks or investment firms. It also connects directly to today&#39;s neocloud story, since that debt is often used to buy exactly the chips those firms rely on.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>US bank regulators swap strict AI rulebooks for looser guardrails</h3>
+    <p class="standfirst">Federal regulators are reportedly moving away from detailed, rule-by-rule AI oversight towards broader principles that give banks more flexibility.</p>
+    <div class="body"><p>US federal bank regulators are shifting their approach to overseeing AI use in banking, moving from strict, detailed rulebooks to looser guardrails, according to PYMNTS. Rather than specifying exact rules banks must follow for every AI system, the trend is reportedly towards broader principles that give institutions more room to decide how to manage AI risk themselves.</p><p>This matters because banks are increasingly using AI for tasks like credit scoring, fraud detection, and anti-money laundering checks, where mistakes can have serious consequences for customers and financial stability. A detailed rulebook tells a bank exactly what to do, for example &#39;test this model quarterly using this exact method&#39;, while guardrails set broader goals, like &#39;ensure the model is regularly tested and explainable&#39;, leaving the specifics to the bank.</p><p>Looser guardrails could speed up AI adoption in finance by cutting compliance costs, but critics may argue it also increases the chance that weaker institutions cut corners on AI model risk management. How this plays out will shape how quickly banks roll out AI tools like automated lending decisions or customer service bots over the coming year.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNMjhWTFNibU1CZ0xoWmc4Y1hQTnpvYUZtTDBwU2prTXIwVjk3REVZSEdFaVl2dkhlMEZaVDA2c0wtYVNpWkRleFEtLXAySkV3M1c2OExKc19kTW5MZ1NyWG03ajE2MW9GMElxUnRqZVFxUi12YjBPRUlwU1hkQms4b3VtTm1PbmI4T1poS05QWE95b2lFVmd2cFBxd2wxNnFSdEZfZ2dnRWhJNWlTVXpYNkdHbjQwWWNNWUE?oc=5" target="_blank" rel="noopener">PYMNTS.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Guardrails vs rulebook regulation</dt><dd>Rulebook regulation spells out precise steps a company must follow, while guardrail regulation sets broad goals and lets companies choose how to meet them, trading predictability for flexibility.</dd></div><div><dt>AI model risk management</dt><dd>This is the practice of testing, monitoring, and controlling AI systems to catch errors or unfair outcomes before they cause financial or reputational harm, much like a car gets safety inspections before being sold.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This shift creates demand for compliance and risk professionals who can interpret broad principles rather than tick boxes, a skill worth highlighting if you&#39;re applying for roles in bank risk or regulatory affairs. It&#39;s also a useful contrast with the stricter rules being proposed in other jurisdictions, a good thing to mention if asked about regulatory trends.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Anthropic short interest climbs as IPO lockup nears expiry</h3>
+    <p class="standfirst">More investors are betting against Anthropic&#39;s stock as the window preventing early shareholders from selling is about to open.</p>
+    <div class="body"><p>Short interest in Anthropic, the AI company behind the Claude chatbot, has reportedly been rising as its IPO lockup period approaches expiry, according to Yahoo Finance. Short interest measures how many investors have bet that a stock&#39;s price will fall, usually by borrowing shares to sell now and buying them back later, hoping to profit from the difference.</p><p>An IPO lockup period is a set window, often three to six months, after a company goes public during which early investors and insiders are barred from selling their shares, meant to prevent a flood of selling that could crash the price. As that lockup nears its end, markets often become jittery, because founders and early backers may finally be free to cash out large stakes.</p><p>Separately, reports suggest a decision by Anthropic co-founders Dario and Daniela Amodei may have cost the company or themselves around $560 million, though details of exactly what this misstep involved were not fully specified. Combined with rising short interest, these reports suggest some investors are growing cautious about Anthropic&#39;s near-term stock performance even as the company remains a leading AI lab.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPVENsUWQ4RDVwOXZhSGtHbmdhNS1LY1RFRTIwOWoyNlhlWTVhTnd6Ni1kOFJGMTAtbWh0S1EzMElTTndpcEtOaGRiTm5VQ0ZpMXhMekJJdHpFcHpOZVBXemtqSVBtdWlWOVdyMG5DUURQSVFfcXBPNjB0N09vU0I1YWgzNUpQT21vdl8tbklEZ1Uzb0hubGY1ZVVPblVta0lscFE?oc=5" target="_blank" rel="noopener">Yahoo Finance</a> · <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOMEVyQjJDbk9hZFRvdVlWQ3pIZmdRNTJtVzdOMnBpY0ZQMlB6aS1mZmtBNU1VaUFqbmhQYV91SVZUU2Q2SldWWXRYaFVIdGllRWJXZkZENGtmNmhLaVQ2Q01Db3dPblMyUHNZTTdFaHhvMlVJUWgyZUpoemJDbVJkeVRoYnozN2kycWI1RHdOX21qSjVHdldjYWtwbU10cjNLU0xDQVB6SUZZemE3V2Y1RFBMN2sxbWFGbVFNTWVFQU9xbmdlNm5tUlpHZUJKUQ?oc=5" target="_blank" rel="noopener">Yahoo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>IPO lockup period</dt><dd>A lockup period is a set time after a company&#39;s stock market debut, typically three to six months, during which insiders are barred from selling their shares to avoid flooding the market.</dd></div><div><dt>Short interest</dt><dd>Short interest is the total number of shares investors have borrowed and sold, betting the price will drop; high short interest signals that many investors expect a stock to fall.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Lockup expiries are a classic moment of stock price volatility worth knowing if you&#39;re moving into equity research or trading, and they&#39;re a good example to bring up when discussing IPO mechanics in an interview. It also ties into today&#39;s broader scepticism about whether AI company valuations can be sustained once early investors start selling.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Design guru Nielsen pulls free AI book, criticises frontier labs</h3>
+    <p class="standfirst">Usability expert Jakob Nielsen has withdrawn a free book on AI and sharply criticised leading AI companies, though full details remain limited.</p>
+    <div class="body"><p>Jakob Nielsen, a well-known expert in user experience and usability design, has pulled a free book he had published about AI and publicly criticised frontier AI labs, the small group of companies, including OpenAI, Google DeepMind and Anthropic, that build the most advanced AI models, according to Wisevoter. Details of exactly what prompted the withdrawal were not fully specified in available reports.</p><p>Nielsen has spent decades studying how people actually use software and websites, and his critiques of AI tools often focus on whether they are genuinely useful and usable for ordinary people rather than just technically impressive. His decision to pull a free resource rather than simply revise it suggests a notable falling out with how frontier labs are presenting or building their products.</p><p>With limited detail available, it&#39;s unclear whether this reflects a dispute over content accuracy, licensing, or broader concerns about AI usability. It&#39;s a smaller story than today&#39;s funding and debt headlines, but it&#39;s a reminder that some of the most respected voices in software design are increasingly willing to publicly challenge the biggest AI companies.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMGp6Vzl6cGVyaG9mMENaWjVhUlJ2bXR5OXg3U1NhRUE3djJ0bGdVaXFLb25LczlVRXZ1N0l3VmoteW5KVnlXbnpmQlItX1lJcTloYy1vVnNjMm54aEFkd25sN3JFb3NnUzBvLTBFNGcwME9ZZllfU0RjczFGN0pDUDc1aDBDQnp1?oc=5" target="_blank" rel="noopener">Wisevoter</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Frontier AI lab</dt><dd>A frontier lab is one of the handful of companies, such as OpenAI or Anthropic, working at the cutting edge of building the most capable AI models.</dd></div><div><dt>Usability</dt><dd>Usability is how easy and intuitive a product is to use for real people, separate from how technically advanced it is, like a powerful phone that&#39;s useless if nobody can figure out the settings menu.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Usability expertise is increasingly valuable as AI products move from technical demos to everyday tools, and it&#39;s worth knowing that not all criticism of AI comes from technologists, some comes from design and user research specialists.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Dubai fintech Tamara raises $400m as Middle East funding surges</h3>
+    <p class="standfirst">The buy-now-pay-later firm&#39;s raise anchors a $552.6m week of funding across Africa and the Middle East.</p>
+    <div class="body"><p>Tamara, a buy-now-pay-later (BNPL) fintech operating across the Middle East, has reportedly raised $400 million in new funding, according to shattered.io. BNPL services let shoppers split the cost of a purchase into instalments, often interest-free if paid on time, instead of paying the full amount upfront.</p><p>The raise was the largest piece of a reported $552.6 million in combined funding raised across Africa and the Middle East in the period covered, pointing to continued investor appetite for fintech in these regions despite broader caution around tech valuations elsewhere. Tamara has built its business around partnering with retailers to offer instalment payments at checkout, a model that has grown rapidly across emerging markets where credit card use is lower than in Europe or the US.</p><p>The scale of this round signals that investors still see strong growth potential in Middle Eastern and African consumer fintech, even as AI-focused funding dominates headlines elsewhere. It&#39;s also a reminder that not all fintech innovation is AI-driven; payment and credit infrastructure remains a major investment theme in its own right.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOX2FoaUJHQ0R6c28wb1JHTlg3YnA3em44ZUZWNmUzNFVfV1dhV1BZX1dZb3lOSkdCWkZjWFl0LXVhQTRhQjFGUVZ6WGpmd01vZlgzbFRSY05QTE5OWV9HUEpRdlhNeVVNbTVGYnRyVEdKRTRnVU11VDlobS11TE52NklabWJXMENmZFNVek1uWS1LbUtyM1VfYQ?oc=5" target="_blank" rel="noopener">shattered.io</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Buy now, pay later (BNPL)</dt><dd>BNPL is a payment option that lets a customer split a purchase into several instalments, often without interest if paid on schedule, unlike a traditional credit card that charges interest from the start.</dd></div><div><dt>Funding round</dt><dd>A funding round is a specific instance of a company raising money from investors in exchange for equity, with rounds typically growing in size as the company matures, from seed through to later-stage rounds.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is a useful reminder for anyone focused purely on AI that fintech investment is broader than chatbots and GPUs, and that payments infrastructure in emerging markets is a strong area for analyst and product roles. It&#39;s a good data point if asked in an interview to name a growth area outside the US and Europe.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Grading an AI exam: simulating an eval like Humanity&#39;s First Exam</h2>
+  <p class="src">Based on: <a href="#story-1">DeepMind&#39;s new exam shows top AI models still fail easy everyday tasks</a></p>
+  <p style="margin:0">DeepMind&#39;s new benchmark repeatedly asks AI models the same simple questions and checks whether they answer consistently. Here&#39;s a tiny simulation of that idea using fake model responses, so you can see how an &#39;eval&#39; script works without needing an API key.</p>
+  <pre><code>import random
+
+questions = [
+    {&#34;question&#34;: &#34;How many days in a week?&#34;, &#34;answer&#34;: &#34;7&#34;},
+    {&#34;question&#34;: &#34;What colour is the sky on a clear day?&#34;, &#34;answer&#34;: &#34;blue&#34;},
+    {&#34;question&#34;: &#34;What is 2 + 2?&#34;, &#34;answer&#34;: &#34;4&#34;},
+]
+
+def fake_model_response(correct_answer):
+    # Simulate occasional mistakes, like a real model under repeated runs
+    if random.random() &lt; 0.3:
+        return &#34;incorrect answer&#34;
+    return correct_answer
+
+def run_eval(questions, repeats=5):
+    results = {}
+    for q in questions:
+        correct_count = 0
+        for _ in range(repeats):
+            response = fake_model_response(q[&#34;answer&#34;])
+            if response == q[&#34;answer&#34;]:
+                correct_count += 1
+        accuracy = correct_count / repeats
+        results[q[&#34;question&#34;]] = accuracy
+    return results
+
+scores = run_eval(questions)
+for question, accuracy in scores.items():
+    print(f&#34;{question} -&gt; accuracy: {accuracy * 100:.0f}%&#34;)
+</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`questions` is a list of dictionaries, each holding a simple question and its correct answer, just like a small test bank.</li><li>`fake_model_response` simulates an AI model, returning the correct answer 70% of the time and a wrong one 30% of the time, mimicking inconsistent behaviour.</li><li>`run_eval` asks each question multiple times (`repeats=5`) and counts how often the simulated model got it right, storing the accuracy as a fraction.</li><li>The final loop prints each question with its accuracy percentage, showing how a model can be &#39;mostly right&#39; but not perfectly reliable, exactly the inconsistency DeepMind&#39;s benchmark is designed to catch.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change `repeats` to 20 and the error rate in `fake_model_response` to 0.1, then re-run the script. Notice how the accuracy percentages change and become more stable with more repeats, just as real evals use many repeated trials to get a reliable accuracy score.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a team meeting at a startup deciding whether to deploy a new AI assistant for customer support. Someone mentions the DeepMind findings from today&#39;s news.</p>
+    <p class="ask">Why does the DeepMind report on simple-task inconsistency matter for your decision, even if the model scores well on hard benchmarks?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It doesn&#39;t matter, because hard benchmarks are always a better predictor of real-world reliability</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It shows that models can hallucinate and behave inconsistently even on easy questions, so you should test repeatedly before trusting the assistant with real customers</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It means the model is definitely too weak to use for any business purpose</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It only applies to DeepMind&#39;s own models, not to competitors&#39; products</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The report specifically shows models can be inconsistent on easy, repeated questions, which is a direct warning sign for customer-facing use where reliability matters more than peak performance. Dismissing it because hard benchmarks look good misses the point that different types of failure matter in production.</p>
+        <div class="chips"><span>Benchmark</span><span>Hallucination</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">As a junior analyst at a bank, your manager asks you to assess risk in a loan the bank made to a neocloud company that borrowed heavily to buy Nvidia chips.</p>
+    <p class="ask">Given today&#39;s warnings from Burry and Rajan, what should you flag as the key risk in this loan?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The chips might become technologically outdated within a decade</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The loan&#39;s interest rate may not reflect the real risk that the neocloud can&#39;t generate enough revenue to repay it, similar to subprime mortgage mispricing</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Neoclouds are not allowed to borrow money under current law</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The loan is risk-free because it&#39;s backed by physical chips</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The core warning in today&#39;s stories is about debt mispricing, where lenders may be underestimating default risk, not about chip obsolescence or legality. Physical collateral doesn&#39;t make a loan risk-free if the borrower&#39;s revenue can&#39;t cover repayments.</p>
+        <div class="chips"><span>Debt mispricing</span><span>Leverage</span><span>Subprime mortgage crisis</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">You&#39;re being interviewed for a compliance role at a bank and asked about the shift described in today&#39;s PYMNTS story.</p>
+    <p class="ask">How would you explain the move from strict AI rulebooks to looser guardrails to a non-technical interviewer?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Regulators are banning AI use in banks entirely</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Regulators are giving banks more flexibility to decide how to manage AI risk, rather than dictating exact steps to follow</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Guardrails are stricter than rulebooks because they cover more situations</span></button></li><li><button type="button" data-i="3"><b>D</b><span>This only affects how banks market their apps, not how they manage risk</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Guardrail-based regulation sets broad goals and leaves implementation choices to the institution, which is more flexible, not stricter, than detailed rulebooks. The other options misstate either the direction of the change or its scope.</p>
+        <div class="chips"><span>Guardrails vs rulebook regulation</span><span>AI model risk management</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">A founder pitching you, a venture associate, mentions Tamara&#39;s $400 million raise as proof that BNPL is a safe bet to invest in.</p>
+    <p class="ask">What&#39;s the most important follow-up question to properly evaluate this comparison?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Ask whether the founder has ever met Tamara&#39;s team in person</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Ask about this startup&#39;s actual repayment default rates and market, since a large funding round for one company doesn&#39;t guarantee the model works everywhere</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Ask whether the startup also builds AI models, since that&#39;s the only thing investors fund now</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Assume the comparison is valid since BNPL succeeded once in the Middle East</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> A single large funding round for one company in one region tells you about investor appetite there, not about whether the underlying credit model will perform well for a different startup or market; due diligence on fundamentals like default rates is essential. The other options are irrelevant or overconfident shortcuts.</p>
+        <div class="chips"><span>Buy now, pay later (BNPL)</span><span>Funding round</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>AI model risk management<a href="#story-4">see story</a></dt><dd>This is the practice of testing, monitoring, and controlling AI systems to catch errors or unfair outcomes before they cause financial or reputational harm, much like a car gets safety inspections before being sold.</dd></div><div><dt>Benchmark<a href="#story-1">see story</a></dt><dd>A benchmark is a standard test used to measure and compare the performance of different AI models, much like a school exam lets you compare students.</dd></div><div><dt>Buy now, pay later (BNPL)<a href="#story-7">see story</a></dt><dd>BNPL is a payment option that lets a customer split a purchase into several instalments, often without interest if paid on schedule, unlike a traditional credit card that charges interest from the start.</dd></div><div><dt>Corporate espionage<a href="#story-0">see story</a></dt><dd>Corporate espionage is the illegal or unethical gathering of a rival company&#39;s secret information, for example by bribing an insider to hand over confidential documents.</dd></div><div><dt>Countersuit<a href="#story-0">see story</a></dt><dd>A countersuit is when the party being sued files its own lawsuit back against the person or company that sued them, often over related but opposite claims.</dd></div><div><dt>Debt mispricing<a href="#story-3">see story</a></dt><dd>Debt mispricing happens when lenders charge an interest rate that doesn&#39;t properly reflect how risky a borrower is, meaning they&#39;re not paid enough to cover likely losses.</dd></div><div><dt>Frontier AI lab<a href="#story-6">see story</a></dt><dd>A frontier lab is one of the handful of companies, such as OpenAI or Anthropic, working at the cutting edge of building the most capable AI models.</dd></div><div><dt>Funding round<a href="#story-7">see story</a></dt><dd>A funding round is a specific instance of a company raising money from investors in exchange for equity, with rounds typically growing in size as the company matures, from seed through to later-stage rounds.</dd></div><div><dt>GPU allocation<a href="#story-2">see story</a></dt><dd>GPU allocation refers to how a chip supplier like Nvidia divides up its limited stock of graphics processing units among different customers, similar to rationing a scarce product.</dd></div><div><dt>Guardrails vs rulebook regulation<a href="#story-4">see story</a></dt><dd>Rulebook regulation spells out precise steps a company must follow, while guardrail regulation sets broad goals and lets companies choose how to meet them, trading predictability for flexibility.</dd></div><div><dt>Hallucination<a href="#story-1">see story</a></dt><dd>Hallucination is when an AI model generates an answer that sounds confident and fluent but is factually wrong, for example inventing a statistic that doesn&#39;t exist.</dd></div><div><dt>IPO lockup period<a href="#story-5">see story</a></dt><dd>A lockup period is a set time after a company&#39;s stock market debut, typically three to six months, during which insiders are barred from selling their shares to avoid flooding the market.</dd></div><div><dt>Leverage<a href="#story-3">see story</a></dt><dd>Leverage means using borrowed money to fund an investment; for example, borrowing £800 to add to £200 of your own money to buy £1,000 of chips magnifies both potential gains and losses.</dd></div><div><dt>Neocloud<a href="#story-2">see story</a></dt><dd>A neocloud is a company that specialises in renting out large numbers of AI chips, rather than offering the full range of services of a traditional cloud provider like Amazon or Microsoft.</dd></div><div><dt>Short interest<a href="#story-5">see story</a></dt><dd>Short interest is the total number of shares investors have borrowed and sold, betting the price will drop; high short interest signals that many investors expect a stock to fall.</dd></div><div><dt>Subprime mortgage crisis<a href="#story-3">see story</a></dt><dd>The subprime crisis was the 2007-08 meltdown caused by banks lending to risky homebuyers and underpricing the chance they would default, triggering a global financial crash.</dd></div><div><dt>Trade secret<a href="#story-0">see story</a></dt><dd>A trade secret is confidential information, like a recipe or design, that gives a company an edge and that it protects by keeping it hidden rather than patenting it.</dd></div><div><dt>Usability<a href="#story-6">see story</a></dt><dd>Usability is how easy and intuitive a product is to use for real people, separate from how technically advanced it is, like a powerful phone that&#39;s useless if nobody can figure out the settings menu.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-11-28.html" aria-current="page">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li><li><a href="../archive/2026-11-03.html">2026-11-03</a></li><li><a href="../archive/2026-11-02.html">2026-11-02</a></li><li><a href="../archive/2026-11-01.html">2026-11-01</a></li><li><a href="../archive/2026-10-31.html">2026-10-31</a></li><li><a href="../archive/2026-10-30.html">2026-10-30</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>

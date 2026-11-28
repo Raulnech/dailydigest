@@ -1,61 +1,5 @@
 [
   {
-    "date": "2026-11-21",
-    "headlines": [
-      "Trump Threatens 'Tremendous Tax' on US Firms Building AI Data Centres Abroad",
-      "Nvidia Shares Sink 13% as SEC Probes Its China Accounting",
-      "Anthropic Researcher Says AI Helped Crack 150-Year-Old Riemann Hypothesis",
-      "Bill.com Agrees to $6bn Take-Private Deal with TPG and Corpay",
-      "Barclays, Citadel and BNY Deploy Anthropic's Claude Across Trading and Operations",
-      "Fed Governor Cook Says Central Bank Is Watching How AI Firms Are Financed",
-      "Coding Startup Cognition in Talks for $75bn Valuation",
-      "Arva AI Raises $20m to Automate Bank Financial-Crime Compliance"
-    ],
-    "concepts": [
-      "Tariff",
-      "Hyperscaler",
-      "Data sovereignty",
-      "SEC (Securities and Exchange Commission)",
-      "Revenue disclosure (geographic reporting)",
-      "Short selling (reminder)",
-      "Riemann hypothesis",
-      "AI reasoning model",
-      "Peer review",
-      "Take-private deal",
-      "Definitive agreement",
-      "Spend management",
-      "Large language model (LLM)",
-      "Enterprise AI deployment",
-      "Hedge fund (reminder)",
-      "Federal Reserve",
-      "Systemic risk (reminder)",
-      "AI bubble (reminder)",
-      "AI coding agent",
-      "Funding round (reminder)",
-      "Up round (reminder)",
-      "Series A",
-      "Anti-money laundering (AML)",
-      "Vertical AI (reminder)"
-    ],
-    "links": [
-      "https://www.cnbc.com/2026/11/20/trump-data-centers-ai-companies-tax.html",
-      "https://www.theverge.com/policy/1038892/trump-foreign-data-centers-tax",
-      "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMzlPdFVTT2cyVkhmMFVKNWZ1MnpNT0NLcURnblg4THMwUWNuYTRBLWUxU0ZSSUR5bk1zNnBmVlhIUjByNkN6TzVBNC1uaXQxM0dwY2FkMzZQdm00a0xyMXo3NFNpSUNPdERZWU82aGZLa0lNZHpMOXVnVDBVQW9lMmNrWEVRczVYS1Racm1NNlNERDBJeTFJRG1pZVRfTC1LTy1pNjhpVzRaeGRrY25kSzQ1aDNUUQ?oc=5",
-      "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOUTByVEFEb202bVlZSXFnSmg2UDJtcGQyS0Z6RHEydldXV3VJMkFseU1XdUoyc0V1YzVKNzJmQWNWWkh2NHlWbldmak5oaWtBYll0b01fMGhsSmtyRjBIZXFiYk5HUFplcjAzRFUwY24wQ2tiSEZCMzdTR3VLZlNJQ1NmTFNpaFJTY3pPR2JvZUNsTlRwVUJrbkh5b2phYkRmcWZaZHlLaXo2eWRfM01tWXNaOFFORTZGSTkyeGFTUk1qVDdiNHl3cmw3a3JTX3dNQzJlcmhqTENyakRYU3JIc2c4NGhYUjZHckRsbHhYRDUyemM2U09feNIB_gFBVV95cUxPSnllN0U0M094ZHZTWVZWc1RHUXBBZ0V6YnFjLVdZaTN0RjBVeVBwdVhYbHZYMGxhZmlNX2RBMk14S2JSQ1NpQjlZNWRpaWFMaUVrQnBwQWdKZEtpcnlpN0NyQm55aWVMMUVZRUN4ejVJUENkLU5nRzczX3JIZThoYkdPQlFoVldqTExQV2RCdEdHOHFMdmlMLUgxeGEzMDlKZzhyVlFkR283SjdIUHdxYUJfUlRJbDduNmRXdHowZXpBTnpxQjRNekkwbVVmYTMydEFQMkVfQV82enp2NFVFMkEwbWpQVk5mdHJrd0xwaU94anJLYUxfeWFwMmppZw?oc=5",
-      "https://news.google.com/rss/articles/CBMidkFVX3lxTE9FSWRXdzg4OFVyS2psVVE5X2lGMkZlbzNTbEc4Q0JGeXZKcVg2N0ZOVUIzdmVDS3JPYWw5WjU4MXBzMUZjQkl1MURZX3lIYnNtSEczaHJfMXhxT25iUGl2cUE0ZUxZdDNWRDQ0RkswZW02Yi1ITkE?oc=5",
-      "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5Bb1piT1o1MksyOHJFX1Z2WXM3WVpqcDNGd0czODZyN1Iyd1JYRmlTWDFPWmxNSlFmeWRuQWFvNTBDcmRseWtHR05FMlg2XzV0Ny1iazhwdlFKaXpqQkE?oc=5",
-      "https://news.google.com/rss/articles/CBMitgFBVV95cUxQd2R1UU5HMEVNTGhtYWxQaTNBMjVRZnZxZjJVU0U1MVk0U2dIRHh6akhYNV9tNWxXYjNmeU16UzdqZDM3bUpDS1BxOEd2b3oySzVMako4Z25JMmNFUVd5ZlFWNTZ4WmJ6d2NXT0R5Z1JsNVNGMi04MGowVF9CQkl4dEEtXzJNYWRDeHA3Rk1hV250dEZWQjNRLW5RZHZPQ0ZMMlNLSDdkejFKTklvZW1ZNDZZalFOQQ?oc=5",
-      "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOZE9XWEc4d3I3VjlqVUhQZmhVdjNaRkNBbkY0cmIzbkg4a19YZmIzVDRFZjBqb0VIWlNqUkF5RXZUWVd4RVd3eXZLTVo0RkFienNVOGc0Yl9ZV2RuU3lYZWpRUjJxMldGaW51ZGw3OW5XREdDRUpMUFdnbHlaemhIR3dPb25uWXZMLVpReEduaE80VktsX0w3d29DNU5RVWhfZ3RNOG1jdHhLQzBlc240a0xGMHA0WXZJYXJZbm54c3l3bkVESzNCdVBBclBQWUpfUV9mUXlYTjZQcTlGc2Y1VnhxdVDSAeoBQVVfeXFMUHl5X3JkS3FJaHI0UGR5ZHJTSHEwcE5LNkxVWmpaT1NwcnZRaXJ0b3dadFppNkl2UTNjLVM3ZjdWMVZPLVREN19YMWpGR0tkOGZfVG0tRDZMOE5HUkpFc09kR0lVcHJXV293Uk5JVllIZ1NETVBnNmRwTl94a0xtVjNoZXkxT2tGZ2pCeDZyWlMxdjUyRFZuNkhzNjhqd1dvTE1yZ1RHSE04VzBFVEFHdEJoZkhaWlR2cXZ5RTNiT0hjTFVmNnBxUHNvZFpnT2g0Nm1QUVpoT1pPOVpTTjJVY2pIcXlWSi1EV3FB?oc=5",
-      "https://www.finextra.com/pressarticle/111752/bill-agrees-to-be-acquired-by-tpg-in-6bn-deal?utm_medium=rssfinextra&utm_source=finextrafeed",
-      "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWGdDcDFGTVNMdmJjdTM3UEZITDRUa3ZONXo5RWVZZjlxaTdwUXFES19JWjBQdG1qYTBMWDRPbHFjSHZ2S0l1Q0V2dFpPU1QwUk0ydGVKeGFndUk1SkRNSDJxUUUySEIwX0cwSDYzemQxN1IxN0ZkT0s3S3lRWjdWOHVVaEloNFlWbGE1V080OG15X29KM1J5M2ZwN3NMVEZxdHdxMVBPMA?oc=5",
-      "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRHI2aWRzcEgxVVM4TVNuQWFOMVpVZ2cwb19XUEo2ZlhhYjJQXzJlMXdZVFlRVFdicHlrYmoxRE9GZ1NZUFF0R09CeFZ4SV80dWh5M0YxUzFyUEVqMXJLUDBGR0Q5NEhNMkhDYWRRVHZMVWZYZ05UczcyT1hvMkdJLW5jSDZyQU9lUloza1hhQ2EzZWl1cldEaXdmUE50aWJZVGoxYmF3?oc=5",
-      "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanNxamp2UGFnbHNLSlFpZW4yMXN5MkNzT3ZZTmhLLTcyYmM1clBTc0h3TzRxN2JxM0taQnlCU2tPVnZIMGVJQ1VlSGhtcEZDbE80YjhWOVNyLWtPdW1sekwwN3ZuSnYxcWhJbDBWNDVmRzBqZjhBbkpvYnRFQUxoaW9YZDNOZl9Zd3hETmF3MUwzMklyRnBzVk5ZNkxvcUZvMGg5djFCOWEzZE0?oc=5",
-      "https://news.google.com/rss/articles/CBMivwFBVV95cUxOcWhpaU9neVJMd3hnYmh2YlYzbl9DMF8yWjFqQ2k4LWZVazFRTHdLNmh6alVaM29vaTIwUjFHX1FWWksyX3k4Y1ZmRHk0V21mcldQa29vUXR1QWQyX2xaT1NRaTVHaW1UZGRXQllFM0ticDU1S2lxSG5kMGNLdE1SRnFCNzFGMnd1TW1tVlRWcTZrQVlBVVI5UWx0M29xR2gyckhhTmxKVHVxWllDZlQ3WkJoS1V0VW0tVFpoS0JRTQ?oc=5",
-      "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNzd6LXFGYl9OUTlMYnladkRCa0lFeWZQU09nM3Y1ZXAtbUl5X2NCbnA2eDhhejE5a084RGs5czhJOFVUQ1l1M3FYSjZfQjVWTkVwbGpBTWE2ZzllZ09uRzM4WjhQSTBlNXJiMGpPRGZpenFvN0U2UW01Zjk1bkNNQ2V4aHlzQ1J1TUw5eEhkQWQ?oc=5",
-      "https://news.google.com/rss/articles/CBMiU0FVX3lxTE95UEl3YUE2M3ZfMVR3TjJNUW9BN2VsVFdJaWgxNGZfRFloZy1hb1ltLXZDRk9PUFhiSGlIWkw0TWRIVXViMHlXekJ2VDkxV2RXMng4?oc=5"
-    ]
-  },
-  {
     "date": "2026-11-22",
     "headlines": [
       "Nvidia researchers say bigger context windows won't fix AI's memory problem",
@@ -413,6 +357,56 @@
       "https://news.google.com/rss/articles/CBMixAFBVV95cUxPN0pwcnFxQ3lBZUJfT1pyNmZBSzNXNVpKcmZWYWNVUW1UMUZvb0ZONk9MRDFKOEEyTU9qLUtYM1VCYTZMOU1GX3RrUmp4NzkySXAxQkhmbWxLT3Q2U2l2MjZYdFI4Zkk3MmVQcVJxWWg3akdBdEdiRDMyY0VZUExzWU84R19oaW9RNGRvX0dYTU5kalZseE5qbVNvZGdOcEtBYnNCV243MVRxZmd1OWR5Y3hVMHZvMHpqUmxqQ2wzR21zb1dV?oc=5",
       "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB2bjBEelFwQklHb3lrUWZqWWQ1VEY1MHgtSWlDdVFwYXVQZzdIWU1kUXFLWEI2OXg0MkdZdnE3WEwxY1d5MFBMbWl3djlRc21PZGNJ?oc=5",
       "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSnFGNHJlTC1oTl8tZ0JyLXE4ZTFrel9lQ3VXbGFnVXFsYkt0NVNvLUEtT2gwbUVvY0txYVFNTFRBSHJXWTBwYlQ2a0w4Z1ZWekduWW1ka1J2QUlJbGxpY2lFaDlWVGZBZUdZcGRjWTRuZ0JsMmhrMnZFSHBIUXlqelZqNFAxcWZVQWI5SUVPMkQ?oc=5"
+    ]
+  },
+  {
+    "date": "2026-11-28",
+    "headlines": [
+      "OpenAI counter-sues Apple, alleging a spy leaked secret device plans",
+      "DeepMind's new exam shows top AI models still fail easy everyday tasks",
+      "Neocloud firms face stricter chip terms than Nvidia's old 50% cutoff",
+      "Burry and Rajan warn AI debt is being mispriced like 2007 subprime",
+      "US bank regulators swap strict AI rulebooks for looser guardrails",
+      "Anthropic short interest climbs as IPO lockup nears expiry",
+      "Design guru Nielsen pulls free AI book, criticises frontier labs",
+      "Dubai fintech Tamara raises $400m as Middle East funding surges"
+    ],
+    "concepts": [
+      "Trade secret",
+      "Countersuit",
+      "Corporate espionage",
+      "Benchmark",
+      "Hallucination",
+      "Neocloud",
+      "GPU allocation",
+      "Subprime mortgage crisis",
+      "Debt mispricing",
+      "Leverage",
+      "Guardrails vs rulebook regulation",
+      "AI model risk management",
+      "IPO lockup period",
+      "Short interest",
+      "Frontier AI lab",
+      "Usability",
+      "Buy now, pay later (BNPL)",
+      "Funding round"
+    ],
+    "links": [
+      "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1fSlRINV9XMURoXzBFRXdBUGhiRjRobS1uSGhwZ1FBZjFjdUFQeDNScVRTeWRNTzRTZGM0SUQyRXBCZXpFai1tcHRZX2FKaTU3MTVmQl9xcFJwX19VV3c?oc=5",
+      "https://news.google.com/rss/articles/CBMirAFBVV95cUxON1UyNzVUM1VWYllDUVB5Rl9LVDYwZExiMWt2WFp4eWVUckVjdDhqbFFfSXR1b2NiRm9LbFZQZ2xlZTNkRmtaSkZnb2M4ekJwVkVxbE1jdmNlazc2QUMxallwb1JpTWRvVk9ZOW12SVM5MTZ4RS1CQkNGcW5qZlMySWJZTjBkNXBtZXByR0NuVWdJZWVXWW8zcWRsTUF1ZUJXMlNVNWxEM2l0VThn0gGyAUFVX3lxTE16T05QbEdEbTdCUklBU3kyX05YX2RxaTZrVl9yWTEtWDF4dThXOFAyODNDTjFHTy1LRmJkZEJpd1E0eTBOaWxkS0NXV1BIWFo0V1ZTU01JMzd5bVpkMHFWTEhSNEVBT3E1cXd1NVJFbEJtSXFURGpxMzlKOWtNTXg1amFKZDhEOWttUlhkU1Y2UmVnSUgwRWZqWmJmTzdRaVBNM01pczFxTnh0RzYxRk02MFE?oc=5",
+      "https://news.google.com/rss/articles/CBMirAFBVV95cUxPV0xaWXJoMk5iSnR5QTZlS2ZUeWNxZlVmQU9NZEs4TnpYVWRGYWdoeW1yWVdlNlUxRDZ2QmZtbVJncGxJUW5HcjBrbzFISUJKYkxGVzJmN2NvWW9QeWtmNkVOTHBpNkZBYXRwdjBOUjRyeDBHMWplZmQ4YUx0cjNMcE9naVV4bzZuSlVBZTB4WHg0RUlsZkRxLVdobWpUUFlUbmNVYkxMX3ZPQlQw?oc=5",
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxONmJXZ0VsaDNFSmhXQzcxZkpLaTRwb29aTTR3RTVrSTFMNnJ0aS12WlNpZFZ1TTFOenFCeE9rSWFBWk0wbTJRWHVSZVJuWXFUV3QxOGMza0Q0ZmxzRTBEdnZmX0ZOdWRKQjlNV1VTa003R0FEMTZYLW0yT1pMQnp2WUI4M1VVejZMTUFXdA?oc=5",
+      "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOa0p4QWdjN1VOcUJBaUZCQjRlRU1DWlJUVi1VWHZ0SmRwdWRTVGYyVm4xNTNzaXpsMXlocGhNbEJpNmE3Y0Uya05wLTF6c1dkczlzcENRNnIxZGNfcVNkZXFycDdBaUZTSnFKVmVVTUF1Nm83d19SUFpXazFsTUVMeGVHSldBSUtMcUlsVDZUd2poQUJ2TU01R0pLRGNyN3dvWVp2T2Y3bHowUmoydlBQMmp1NWk4V2MtS0hpaHVxNE9BbTZka1l6anNQWXY1ai1B?oc=5",
+      "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNemhFT1Z5NFNRZGpWTzBVWm5TY3BwV2VhSG4wWm1tRnBQWTFJZEUwSUd1ZS1WeFlMbFBKMmg5eXUzYmFnQTlJZGNiZ3gwdHAzNzJEMlFtWE9UendJUEVTNlBkdGdXc0prdHM2TWZ5YjZQVmZfUXk0VDlZZ1lwMm91VHlGcXpGWmI2?oc=5",
+      "https://news.google.com/rss/articles/CBMikAFBVV95cUxNb0tSc18wQi1XS3NIV2t0bTUtNXlhNi1HeDI3bzVUN1VsZkF1THFNRjM4bzlRSFZlblkyT01LaXdxODEySlVaX2VsZXZmVXh2WE9kMm96Ukxuc3ZvT2NQYjZvYUctcTFPc0wxSDlBMWZOcl9iTHJTaURWdG9HYWJFUkVWWkpHZXhWWTVERU5Gc0o?oc=5",
+      "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPRDJobksyYWNlbXZpcmxzRkpiWFEyU3pnV2RmTkQyclVORGQxUmVYX0hwMURxU0ZzdEJmYm05X1E5cUZDcTlrT2pMNlVFSXFjY0tBT3RDdEhwUE1tR2lFVmRtNTUxczFIdTRlWFJrb0d3aVNkYlNORTdZV3ZZQ3JkNEszdTNqU3g5MkhOZFVoOXI2U01xUHJKUUthNmNoUDh3bjhsNkJvT2FoSmVPbFI5My1SazVaLVNhcHpYNWljUEc3dU9JYy1wWWpSSGQ5ZVpzM3BjNV9Ddw?oc=5",
+      "https://news.google.com/rss/articles/CBMib0FVX3lxTE9VRnZXNmYzWVRGX2IwaVpTallNbndJVC1WZGwyMUtMZmNfeDVyMFlsZno2S1ROak1SMTJBYnhMVGZRdFZIc2h1MjNuSjdyaDdPN2gtRkJyTHN0c09zMTZyRFVnR1R3UkRjYU43RjEwTQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcVVqQU8yTHVhM0ZBOURYMF9qeExpTWt6ZzY3YzNHWURJSjBmWFg4UnhtRi1uZnZrOTcxMlYyUzlrSDM5WUptVE8wY3BIWnlFc1BTeTFndjdPOXZHWUpHTUp3Tld6SnBLRlMtOU1GdVo5N0RUY1lteXhWajdPM18wQTctUVhieF9BUS1F?oc=5",
+      "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMjhWTFNibU1CZ0xoWmc4Y1hQTnpvYUZtTDBwU2prTXIwVjk3REVZSEdFaVl2dkhlMEZaVDA2c0wtYVNpWkRleFEtLXAySkV3M1c2OExKc19kTW5MZ1NyWG03ajE2MW9GMElxUnRqZVFxUi12YjBPRUlwU1hkQms4b3VtTm1PbmI4T1poS05QWE95b2lFVmd2cFBxd2wxNnFSdEZfZ2dnRWhJNWlTVXpYNkdHbjQwWWNNWUE?oc=5",
+      "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVENsUWQ4RDVwOXZhSGtHbmdhNS1LY1RFRTIwOWoyNlhlWTVhTnd6Ni1kOFJGMTAtbWh0S1EzMElTTndpcEtOaGRiTm5VQ0ZpMXhMekJJdHpFcHpOZVBXemtqSVBtdWlWOVdyMG5DUURQSVFfcXBPNjB0N09vU0I1YWgzNUpQT21vdl8tbklEZ1Uzb0hubGY1ZVVPblVta0lscFE?oc=5",
+      "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMEVyQjJDbk9hZFRvdVlWQ3pIZmdRNTJtVzdOMnBpY0ZQMlB6aS1mZmtBNU1VaUFqbmhQYV91SVZUU2Q2SldWWXRYaFVIdGllRWJXZkZENGtmNmhLaVQ2Q01Db3dPblMyUHNZTTdFaHhvMlVJUWgyZUpoemJDbVJkeVRoYnozN2kycWI1RHdOX21qSjVHdldjYWtwbU10cjNLU0xDQVB6SUZZemE3V2Y1RFBMN2sxbWFGbVFNTWVFQU9xbmdlNm5tUlpHZUJKUQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMGp6Vzl6cGVyaG9mMENaWjVhUlJ2bXR5OXg3U1NhRUE3djJ0bGdVaXFLb25LczlVRXZ1N0l3VmoteW5KVnlXbnpmQlItX1lJcTloYy1vVnNjMm54aEFkd25sN3JFb3NnUzBvLTBFNGcwME9ZZllfU0RjczFGN0pDUDc1aDBDQnp1?oc=5",
+      "https://news.google.com/rss/articles/CBMimAFBVV95cUxOX2FoaUJHQ0R6c28wb1JHTlg3YnA3em44ZUZWNmUzNFVfV1dhV1BZX1dZb3lOSkdCWkZjWFl0LXVhQTRhQjFGUVZ6WGpmd01vZlgzbFRSY05QTE5OWV9HUEpRdlhNeVVNbTVGYnRyVEdKRTRnVU11VDlobS11TE52NklabWJXMENmZFNVek1uWS1LbUtyM1VfYQ?oc=5"
     ]
   }
 ]
