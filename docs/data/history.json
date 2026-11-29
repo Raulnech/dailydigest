@@ -1,48 +1,5 @@
 [
   {
-    "date": "2026-11-22",
-    "headlines": [
-      "Nvidia researchers say bigger context windows won't fix AI's memory problem",
-      "Signal blocks screenshots on phones to fight AI agents reading your chats",
-      "Reports: China targeted AI chip secrets years before Nvidia smuggling scandal",
-      "Deutsche Bank guides for over \u20ac33 billion revenue in 2026",
-      "SEC opens five-year sandbox for tokenised US stocks, eyes near-24-hour trading by 6 December",
-      "Could an AI debt bubble bursting hit Portugal's economy?",
-      "Palo Alto Networks in talks to buy Israeli AI cyber startup Terra for over $500 million",
-      "SatSure seeks \u20b9200 crore Series B to expand satellite and AI operations"
-    ],
-    "concepts": [
-      "Context window",
-      "Inference cost",
-      "Retrieval-augmented generation (RAG)",
-      "Agentic AI",
-      "End-to-end encryption",
-      "Export controls",
-      "Diversion risk",
-      "Revenue guidance",
-      "Cost target",
-      "Tokenisation (of stocks)",
-      "Regulatory sandbox",
-      "AI bubble",
-      "Systemic risk",
-      "Vertical AI",
-      "Acquisition",
-      "Series B",
-      "Crore"
-    ],
-    "links": [
-      "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbXF6TUlfazBwTXdicE5fMkV0RnhLWmZGVlZDOUlULW1zcGgzSjZnQlFWZThqU3J6TU9ycFc0SGJBd01lcHlqaHltTmpscXpsejhEY0JBTldjVkhOcm9MT1dkRzZ2OThpTjljT0RYS0dvaXpJT1BYOWxNdTZNb2dha2xEa1R5YkFzdUQ1U3lhaUk1Zw?oc=5",
-      "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/",
-      "https://news.google.com/rss/articles/CBMihwFBVV95cUxQeF9fcWItOExCVmROWUl2MDVURkRCcVFwZDQ3UzN1U3FLQmtFZjZZclgwR0RkTGx1TnVxaUNGWFlZNmVSRG5KLXRkS2RZSWhfODdTMWFLNjdINlNNZmJRdzBOQ1NQR1RsV2VZck01d200dXVUblZmcEQ0UXpuMHNkb2k0dEgxems?oc=5",
-      "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVkJNbHp2RjF0Y0hlVmh1aGRIQ2llajUxMFE2NXBhRHg4dDBtcHBhd2lrMzFpTDBhRnZPYTRMMWNVczNJdmtUM0wxUFFucEs3dlh3ZldjVmhDRFE3eXlqcXJKWnAzQzNmZGtHWVlrQzBrdVJjMHN6Q0ZSbmthdjk0Z3YySGRiOWtBVGtmaXY0cXRDdw?oc=5",
-      "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNEpEZEtrdm9faGdRTzBzVE1iOUpMSElvTkMtUURmT0FiMXVZMDVJZE9RQm9WUHhBZHVkMlp4TEdEc3c2dzhUSHRuOGwwakh1WFpyaTUtRi15aUViVGozOTI5MS1hYmotbnoxdXVOcVNPQ2xCaTBWc3ZHM0pVMzdIMVBfdVIzZW85WmlDR0E5VVBLd0gtaURZcVhYTUxaT2EycE5mdWFacHlVUDZxTlZhZk81VUxGRVlUaWZ2RmExeWNnV1B5Skdod3NaUQ?oc=5",
-      "https://news.google.com/rss/articles/CBMidkFVX3lxTE83OGtJUlE4UnpQazQ2dEdaZlY3RE5ma2p0M3lOTHR3dTZZS2UwYjI0eGkxTWQ2b2V0THBJU1VSUHJxV2lrVW1oQ1RsNXJtSmQ5WnFWUjEyc3EwaGY2WXJSelhnZzh5VHNDUGo3eURFN3MyM3ptSXc?oc=5",
-      "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbm5UYVFmRkdPUzRnalluemlrZzVwVVR5dDFxa011aE9QQlJ2M3NsNm0zRGtjZ2stYWQ1NlRxOU1udlVlT0dYN1p5TEJOVHNNZHdMTjBydWxtTnJHSW04VGFweFdPb2poU1cwUFlaVmxqakNpNGNVc3BfMmgwNEV3MkhYWGhSQUVOWXF2UTRJQjFQMzJhQ1B5dTlRMTBDdmppcVRsdkZJNnpDcVc0cWo2YXJfalFjNklBMU1aZFIxckg?oc=5",
-      "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5RMERTdEdfbE1PZTBHbVRhVE02bGpBbWFManZRd2dPckJfQ3FjU0ZpMFFMNXV6bnVLcno1YXc0ekFKZDd2SmJCXzE5cHcxSldPUUxpV2l3TS1GYkZzS2xBQ2FCeTFNMU0?oc=5",
-      "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbHJIdmNPc1BKRk16dEYtaV9vRUZyUmJOZ1pMdWxXUVd4MG9SQkU1ekJLU3Jnc1FJaVVTQ01HVkRFd2FYdWV1NWppcjI1REN2WEJIRm02VmZZWVFFZWpwMnpEaGRPM19hcnNxTWVRRWRRcmx3S0gzYkpYWFFyYlhGTTRTMEZaZWNXWERqNHZSRzRHTm1TZXUwakVQaGdCbmlyLU10akQ3NDk?oc=5"
-    ]
-  },
-  {
     "date": "2026-11-23",
     "headlines": [
       "Nvidia reinstates Jensen Huang as CEO, shares jump 30%",
@@ -407,6 +364,69 @@
       "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMEVyQjJDbk9hZFRvdVlWQ3pIZmdRNTJtVzdOMnBpY0ZQMlB6aS1mZmtBNU1VaUFqbmhQYV91SVZUU2Q2SldWWXRYaFVIdGllRWJXZkZENGtmNmhLaVQ2Q01Db3dPblMyUHNZTTdFaHhvMlVJUWgyZUpoemJDbVJkeVRoYnozN2kycWI1RHdOX21qSjVHdldjYWtwbU10cjNLU0xDQVB6SUZZemE3V2Y1RFBMN2sxbWFGbVFNTWVFQU9xbmdlNm5tUlpHZUJKUQ?oc=5",
       "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMGp6Vzl6cGVyaG9mMENaWjVhUlJ2bXR5OXg3U1NhRUE3djJ0bGdVaXFLb25LczlVRXZ1N0l3VmoteW5KVnlXbnpmQlItX1lJcTloYy1vVnNjMm54aEFkd25sN3JFb3NnUzBvLTBFNGcwME9ZZllfU0RjczFGN0pDUDc1aDBDQnp1?oc=5",
       "https://news.google.com/rss/articles/CBMimAFBVV95cUxOX2FoaUJHQ0R6c28wb1JHTlg3YnA3em44ZUZWNmUzNFVfV1dhV1BZX1dZb3lOSkdCWkZjWFl0LXVhQTRhQjFGUVZ6WGpmd01vZlgzbFRSY05QTE5OWV9HUEpRdlhNeVVNbTVGYnRyVEdKRTRnVU11VDlobS11TE52NklabWJXMENmZFNVek1uWS1LbUtyM1VfYQ?oc=5"
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "headlines": [
+      "OpenAI Countersues Apple Over Alleged Hardware Secret Theft and Supplier Pressure",
+      "DeepMind Chief Credits Gemini's Gains to AI Teaching Itself",
+      "Microsoft Offers Buyouts to 60,000 Staff Amid Doubts Over Nadella's AI Push",
+      "Big Tech's AI Borrowing Reportedly Tops $680bn, Fed Data Shows",
+      "Trump Says SEC Will Make Firms Use the Term 'Super Intelligence' Instead of AGI",
+      "AI Agent Buys Nine Pizzas in UK's First Open Banking Agent Payment",
+      "Amazon Reportedly in Talks to Buy AI Video Startup Decart for $7.5bn",
+      "OpenAI Reportedly Targets 2027 for Stock Market Listing"
+    ],
+    "concepts": [
+      "Trade secret",
+      "Non-disclosure agreement (NDA)",
+      "Anticompetitive conduct",
+      "Recursive self-improvement",
+      "Frontier AI lab",
+      "Buyout offer",
+      "AI-first strategy",
+      "Leverage (debt financing)",
+      "Capital expenditure (capex)",
+      "Interest coverage ratio",
+      "AGI vs superintelligence",
+      "Securities disclosure",
+      "Open banking",
+      "Agentic AI",
+      "FCA",
+      "Acquisition",
+      "Valuation",
+      "Crore",
+      "IPO",
+      "Private valuation / funding round",
+      "Markup round"
+    ],
+    "links": [
+      "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+      "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOWFJZldVS3pwY0Z3ZS05NDF4WFNjVk12b3pJU29DdDljQkxSM3NWalNxdUYwRVZMTE51V1V1UmZyRkw0cVBDdlhseUpQVTNKS3RHM3htNTZGOUVLWUlMaWNZNkp2U3hRY2VfdTBtelhCeGZLVHlqX25JZGszc3lvdnI3YTk?oc=5",
+      "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWWp6SnNKSHJoVjZ5ZDdVWWFZcFBEMVpCRmRDLWVxbzUwelhmYl9fMTc4cWNTaUNveG4tRkJLSEdybEdPRV9WaXhWQW5ESXlfXy1laUtVLVFad195S2ZCcEtYMXdEVXpRMTU5aC1nSWZrd3FJNElqbDdHNC1LT0lBd0hTeEhSLWV5al8wZl8yS05XTExKWjJlNi0za1ptZmxLakVxMjVwcERIWFBFLXZmMXdBeUxScDlnZ2c?oc=5",
+      "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMVN6WjVsbEYyQWJkdUNTUlZHQm51b2ZnaWhycG5ZVnB2b0FRWTVIejNnVEVFX1hGa2NiODVLLTh1ckFmLWJhLUZzcTF3M1RDcjhSRjUwblFBdU5pNlotTWFwNERmbm9VV3A4OGRpZXdDZ3lNZWFDblhBMWZYWE1HLU42a2pwcDVfdG8tOEZsUHVWSFlZMkdHRlZmX1lkd2pVRERxcmloMWtvdnNzUG9rX3RvZWxGUzJCWkRELVQxQUxDYWhyYW9IS2ln?oc=5",
+      "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSmstSG5hdUtjWEZJNmRCWlVROVl6SVZXSTBuWHYxMlEzTTZFUlM0S3A0U0VOWEswOFBweERsNm1EallhTzFCMk5WTC0yZ3NiNUs0REplRkFtbWpQdXM2UEZGWG93MkNuM1BySkJDMWhTTzRKcWJVNkhOb3Bfa0VkdEN6MFNfanBFaHVqb3FoTlhBN3BFMmxIaXRfOHNuQUU?oc=5",
+      "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdWM5SmJNbFJ4X19ZX3BJSEpDbmdnM2Vickc2ekl4WEl3YTFfbmtXcUkxY21XMFRRZ3BmMW5zVEZrVE5fZkZIYldhTTlKMjdxNFM2cGZzWXh2RGR6MGRKSk1SelQ2V3RJcnNHS3R3VVB0bUpZOU1uenNSN1ByUmhOTw?oc=5",
+      "https://news.google.com/rss/articles/CBMihAFBVV95cUxOb19GLUViamFBNkd0MDliWUJqWmpsUUVWQzdVVTc0T2gyYS0zck53dGQycE1lZEFoVXF4TEdTZzNBOHJoNnZma2owWTFUeXhCQjR4N1ZxZnJiZXNrZmRnck1sUmpZNUdHRWFpNDhWNUV5U24xWDcyWVdQZ1dHeVg0dVIwMDI?oc=5",
+      "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUTRvUGc4UVFmd3NRcW85NzlOQTZVSEJ2dGR4YlFRRTR1TVdKcWtQYzg1dVlsZHBVQmp2QjlMVGFqLUpIM1pfbmNtT2hEbFNGaEhjaFA2em9HYnBOeHB4YTNyRXN0dTc2YlE1NlAxUE8tMWt4RGlkMGdHdVZuN0d2ckViOWhUSDRIdlI4aENnNVI0dG9h?oc=5",
+      "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZE04X0hsNUYzQkVFdTNTWHo3dmJJZy0tV0hSZFpiV1hjdTU4WTRZYnMwbzg2cjJPTlN4QVF6MEdXal8yd1JrUnhjSG1VZlhjd29vYnlhUThhdlFXRVpLSWNOYjVMVDhEQzdLQzhLZVlwbEh2ZW9yUDBvdUtOU2YwR3FCYzZPWWc3bmhlQmt3X3NENkdmZVE?oc=5",
+      "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPMi1yUEM2aVVoYXg1bDByOUlvT0JNMHQwSjRXRTAwZUNOWnpUZkw3UkpzbXE2cVJka2I4dFNYbVJRdnJ1YzRYUzdldzlSMVVEdE4zNHF4RmJ0QXBwT2ZQOUJKWWlET0JzejhxVkdCS2g0elc2RHhLYXloNHRmQWE1U19JWmlQTlRNWVQxVnFHcnprYlpoSnNXY2RwUjhhaW91X0VIV29OOUhHcjRhaWtiTjZPSlFRZzhybDZtbkg3SFR2eTl4T3IwVC1UUURpOTM3bjBJRFlGZFI0WmlB0gHiAUFVX3lxTFBCS2hyOGNhRDQ2d05ITTlXUzJMeTdYZjZjQS1ERzhwVHBsdXVyakV6elEyTWNKS0N6S3pWVzJPbmJWeFRmNWpLZS1Ub2lSR1Z4cWhiQ1dUeFZ6T0diMzNIdWwwRVlUcTEzRWYyOEdqeGNIVlI1SW1WQ1Fza2g3T0JpWHRWdzQ1S1pDMElMN0lNd3kzQjJWQ2pIWGNiR0FVcGhfNzNrNm4zMVNkb19CRnlfNmo0aUhVWjVZby1SamQwMlllQ01aZXR5aGNNWnp6YnRJNUNEOHh1ZndadDY5eXJSeEE?oc=5",
+      "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaEpPZzJXdWZGekJuTVJaclVjbm9oaUJZZ1U2aVJzenZyVU4yM081TzdQZUoxTXhydldqV0l4ZzItZzBCR3lkZm1hcFEtTFo1bmVvbnphdnAybUpKTDFRYlpuZUpNNjNjb0UzaUUwMmJtTjQ4X1lpeGotbzZtdjRkYzNvZGluN2ZSWWU4dXBySnZ0Umt2d0FDY0JKdUZLVjdZdXE4VHdDSWIwNmF5ZnFVUnV6YUZtXzA1dmxLMzVTTlYteTZQalhpZUdiN1BCX2prVTQ3SEthZW05RUpSajBYOFMyUQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeHNuY25XOEVoWjNvUGh4bEh1YkxKNFQ1STZwdExBWWFVd3dTeENlMzJtNmNPc1lqYmZJRTRDdkY1Ry1SQ0xzVF9JeERLU2VnajFLZHRLd0F2MHNjQWdhcHV4ci12cnJsQkZSa0hvOWJ6bVRJaHo0RjhueFk3T0tqQkk3aldKTXZCdDItQlJGeDNISEJ2Q0Q5blVWLVNLUERFYXY1cWFMenNwc3kyR3dBcWp6WGhzSEpZ?oc=5",
+      "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeTV0MWJWMHJyMzVJZFFZSGFvelhYMW1ZZlVzNzZrb01MRUUzQ0pQdG9pX1Z5aEZqemlWbnhFemZrVVlEWWZ6c1ZuV1g5b1NHTWdyS05xZm5Bd2ZhUkR2eFRfY1AzNFd2aDE3TVJyZWhMUkp3Y0NxR3hHaERGbVdMZEdkLVplaVo3?oc=5",
+      "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVTlFX0E0N1pLVjgwblZxZFozc3l6VWM2d3pUWklnZGdtd2RDV0ZfRWJEZzBudU5UVXlwc21OY081d0xoekRzalJTaFg3cnZDdUZpSGRRNmVJenZvNVl3ZmRsOGFQT05OZTlHUXlZTDJQdzZQYVBVNGgwNnp6UlF5eXBybw?oc=5",
+      "https://news.google.com/rss/articles/CBMikgJBVV95cUxOLWNMWTk0em9NREU3bjRJaVVfMy1ISnlmT0N6U0ROYWdiaGVfRmUyU25GcHBTZE5ic1BoWXhvVEpWM3ZMZFZWR1pIT01KWDFOb2RCU2QzdmZvX1Z2ZkdtN3oxd0ZELXIyMWZjYlpZamd3M051M2RsLXJOZ09oSHBsUjZ6VUNtMVJZLU1JR3RhS083U1ZEUndIeGFOUXJYLWctTWVRSG5SZUtzajdsZmNPQ0lBTHhBRjhOeFlTbnZESW45UFBfZV93QVRVUUtUMWpOYUFQT3ctY1MxOWlBSTc5YXNLVzYxVTIwV3pNNGVpTEw5VjE5NXVOM2pJZG1BeVlLUGxVOTNXMFB4bl9aSG9aVU1B?oc=5",
+      "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQbmljSk44bjBUOC1ocUtTNjNuRWh0TnlMNXJzU011TERSQTFTYTR1TjZYWkZOdUlNTEw5TVkwMW8yZzd4ODgyY2s5MUlPRklQTF9JUzViZmRxdmZnTk5GdHV4M0Z2dmRuZC1yMUhxWlVpbkV2dXBpeGFTbllMek5kY1BLWXBCTzRpZFhja3V2ZVZKOXp2TlY0a3JUbGlWZE5ZZFJJVk5pd2dvQlZiTURaM0FFWFRoN0o5OXRUdzY0bnNEbVNDdjkzelBGTHhic09xNnJwM9IB1AFBVV95cUxQbmljSk44bjBUOC1ocUtTNjNuRWh0TnlMNXJzU011TERSQTFTYTR1TjZYWkZOdUlNTEw5TVkwMW8yZzd4ODgyY2s5MUlPRklQTF9JUzViZmRxdmZnTk5GdHV4M0Z2dmRuZC1yMUhxWlVpbkV2dXBpeGFTbllMek5kY1BLWXBCTzRpZFhja3V2ZVZKOXp2TlY0a3JUbGlWZE5ZZFJJVk5pd2dvQlZiTURaM0FFWFRoN0o5OXRUdzY0bnNEbVNDdjkzelBGTHhic09xNnJwMw?oc=5",
+      "https://news.google.com/rss/articles/CBMidkFVX3lxTE9nTE9icjJfbm5wdG42c3lZMzA0OVY5eC1rZmNvLURzMW1ESm1QYmhGYXF6cXVGQ0lYZjQwc040RWVyckxYTEhIVFJWcWx6QV9KNE5vQW5OWEhKcWZ4ZDZXVzRpRzg1UXFabF85eVI1RlVPT3ZvUmc?oc=5",
+      "https://news.google.com/rss/articles/CBMikwFBVV95cUxNU3VJc1Z5VUVxZFBXUGNFbURuTVFYUDRfdGNpdmZoNGpteW8tTzFYMkhBb0NGUVJzY3dGOTlMWFZxRW9PaklaYWREMUpaS2ZJdDJ1VzVvcUtCWVFFQVZrUGJyTndkWERzMUlLcS11YXg3X0xIeTZibVRsc2lZY2swcjRoZ0NwRUpnQ1J3VUFZa1A4WUE?oc=5",
+      "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNaVNFbjFXVWFhLXpEZ1Q4U0MzUmZkSnQwR0RlazF6Rzc0T0dQYnVDbkxWWDg0QkRBYTJKYTE1UVY5dEktR0NybnpQMHUxNEt4Wm9ZcVhYRzdIUXBWVDlRZUlPWkMyWGp6R0dyMXlxSjBqbUM3WnBya0FvTkFFQjRMNURyODNxYlRYS3FuNHBYb0NRV0pNSjM3RDA4UDNpQ2djbms0R05HaXF4S2V5dVdGT3hUTTlnTjVPV05xd3VDYzdnRmNDT3pqdDduYVJMYzBoc3djZURNREdDTDg?oc=5",
+      "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbnZuZG9XVDg0d09PczA4MjlkTDBxVzZTd09ONjI5ejFkRlpRdVI4UG0tZU1pcnBkMkNKNllralYyVDZDM29YQ21hUzR3Vk5OcnFKYVZ6STdPcHlTZG5kWUNQbTFtbzJqSXV0Wjg3OVc5bWE4RExsZElDTFJZd3Juc0ZNYko3UEdWWVRQWmRYd01pVi1LdHF4Z3lTTG9QVmtiUWJRUlFVYWNMMGd3QXhrdnpCZUFtRnphVUE?oc=5",
+      "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZk5ObWJKQkVCV0QzWTltREJxXzlkVDNqZTNkWG5kQWJhX01reVdfWWNQVFlaWGIyYmpKZ19WOGppWjR6RzNZOTRVOElUZ3hxNGlhbTJScWRKUnMxRnFjSlk1aVQ5SDBSY1JLTFl2RzhyQXh5NGJzWW1GTmp6QmlfZHpLNE1BTXVESm96bXJrczhTTlQxTlBTWHhLT1djaDFaLWVLS3QzcnZCcDE1WGJsT0JGeTV2Zk83RW9vdl90c0VQQlFsMzhBN1FR0gHQAUFVX3lxTE1nUDFNWFZLZW5FTVYwaXN1TV81OThkaC1JXy1qTHZhNmVzbHFWRDRsQmc1NW15Y3VaQ25keEZ2aFdqbjdFdm5EZFFDRTNxSmFDcWYwRlkwUVZub2kzaVNuSmtEN3JCWVNmVDFEYWNTS0NqTjVuUlVvSkpWQlkwRlVfSlhxYVVYMnlSWUJubnk4cnpxRW4zRDZpY2YzMjZUNVZWQ2ZWaE5ncFF4bUtOTEpyb2xlamhnVUEwbjZRY2kxQ3dhYUI4eUJobzhGWTBqSUg?oc=5",
+      "https://news.google.com/rss/articles/CBMiekFVX3lxTE1KZXVqLVEyTlZ1OExuczExLUV6TmVMNVNiWVhpcHczWWZMUHkxazItOXlnWkNzdVlFbW5ESXEwVk1EQzF2Rmxrc0tzYlJ5djRHaHNQSDdBRHdCRWVpUFZ6S0dveVVrb3BlUllIbzJvR25IZkw5RXp6UFV3?oc=5",
+      "https://news.google.com/rss/articles/CBMigwFBVV95cUxOS2Z6MmZxRjlzNk5FM2NQeUtHTGxYZ2wtaks1VnRBM1YybWZkY2h3RGtMTU5WV1U4UVVucmRVeFIwZmsxcW5pVHlCTnVRRFlMa0lCUnhrazd2b251UWFFMHhCU21CdnF3OHpVYUhBWVhkWG8yQWJBQnpRbzF6MTgtVXhGTQ?oc=5",
+      "https://news.google.com/rss/articles/CBMingFBVV95cUxONTFFTzRjUUwtZ1Rucy1XLXZMaFppZ3ZzNzZzYVlidHg3NmgxRDZrNlhhQ2JPNWI2YTNjR1VzSGsyRU1iUV9iVW5wTHQzVnVhMV9QMW5Hb2F0elpBSWRDOHRtWWxKQUNLVXdOLUJNZG9HQlRmTHVfSUtIb0hieHI4UExhclhsSEJra0pFSFVBU3NrdzZzOUpvUjJIS0YyUQ?oc=5",
+      "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQnZqTmpwRjdsZ0kzSkVYRW1oTTBEUWhPaXoyX3VqWGZHTk5tMGUxX1UyVFprTGJadm0zNzNvUVZPMEpudVh2VFF0VlphUDliako4Zm0xOVlxMmtIaEZIbUVKNVZJSnk0aW9GTXl0c25qLVZ1UVdtS0JOX1lXQmpsRjduOXh1WHA1RDlUZnU1QTdmNXV4?oc=5"
     ]
   }
 ]
