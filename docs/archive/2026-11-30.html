@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Monday 30 November 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Monday 30 November 2026 · 14 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Jensen Huang testifies before Congress this week as Nvidia races to prove it can stop its chips reaching &#39;bad hands&#39;.</li><li>Anthropic has delayed its next model&#39;s pretraining by six weeks while its CEO lobbies for laws to slow the whole industry down.</li><li>AI debt issuance has topped $368 billion this year, and credit analysts say the old rules for pricing risk no longer apply.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Nvidia Adds Three Security Chiefs as Huang Faces Congress Over Chip Smuggling</a></li><li><a href="#story-1">Anthropic Delays Next AI Model by Six Weeks, Calls for Legal Speed Limits on AI</a></li><li><a href="#story-2">Amazon Launches AI-Native Office Suite to Challenge Microsoft and Google</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">AI Debt Issuance Hits $368bn, Straining Credit Market Playbooks</a></li><li><a href="#story-4">Microchip to Spin Off Data Centre Chip Unit as PMC Solutions Ahead of IPO</a></li><li><a href="#story-5">Lian Group Eyes $500m London Listing for AI Data Centre Expansion</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Ex-Apple Chip Veterans&#39; Nuvacore Raises $200m at $2.2bn Valuation to Build New CPU</a></li><li><a href="#story-7">Nebius Agrees to Acquire Eigen AI for $643m</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Nvidia Adds Three Security Chiefs as Huang Faces Congress Over Chip Smuggling</h3>
+    <p class="standfirst">Nvidia is tightening tracking of its AI chips abroad days before its chief executive testifies on Capitol Hill about alleged diversion to China.</p>
+    <div class="body"><p>Nvidia announced sweeping new security measures on Monday, including a chip-tracking tool called Fleet Intelligence that non-US neocloud providers will now be required to use to verify a chip&#39;s identity. The company said the technology is already deployed across at least 100,000 data centre GPUs. Nvidia is also creating three new executive roles: a chief compliance officer, a chief security officer, and a vice president of global intelligence and national security.</p><p>The timing is no accident. CEO Jensen Huang, recently reinstated after a scandal involving an alleged affair with a suspected Chinese spy, is heading to Washington this week to testify for the first time since the episode. The White House has admitted that &#39;a few&#39; of Nvidia&#39;s most advanced chips may have reached what it called &#39;bad hands&#39;, and scrutiny has intensified since new rules on 16 November curbed Chinese companies&#39; remote access to advanced American chips. Neoclouds, which rent out computing power rather than owning it outright, have become a particular focus because they sit between Nvidia and end users who might illegally reroute chips to restricted countries.</p><p>Huang faces a closed-door session with three House committees on Tuesday, including the intelligence and foreign affairs panels, before a public grilling by the Senate Banking Committee on Thursday. Nvidia shares fell below $150 ahead of the hearings, a sign investors are nervously watching whether the testimony derails the wider AI rally. The stakes are high: further evidence of diversion could trigger tougher export rules that squeeze Nvidia&#39;s China revenue and ripple through the whole AI supply chain.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html" target="_blank" rel="noopener">Tech</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance" target="_blank" rel="noopener">The Verge</a> · <a href="https://www.cnbc.com/2026/11/30/jensen-huang-congress-hearings-nvidia-china.html" target="_blank" rel="noopener">Tech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Neocloud</dt><dd>A neocloud is a company that buys up Nvidia chips and rents out computing power to others, rather than building AI models itself — think of it as a chip landlord rather than a chip owner.</dd></div><div><dt>Know-your-customer (KYC)</dt><dd>KYC is the process of verifying who you are actually selling or trading with, much like a bank checking a customer&#39;s identity before opening an account, to stop products ending up with the wrong people.</dd></div><div><dt>Export controls</dt><dd>Export controls are government rules restricting which countries or companies can buy sensitive technology, such as advanced AI chips, for national security reasons.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Expect a hiring wave for compliance and trade-control specialists at chipmakers and cloud providers — knowing terms like KYC and diversion risk is a genuine edge in interviews for fintech or hardware roles. It also links directly to today&#39;s finance story on AI debt: tighter chip controls could slow the data-centre buildout that underpins a lot of that borrowing.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Anthropic Delays Next AI Model by Six Weeks, Calls for Legal Speed Limits on AI</h3>
+    <p class="standfirst">CEO Dario Amodei says Anthropic is pushing back training of its next model to tighten security, while lobbying for laws that would slow the whole industry&#39;s race toward self-improving AI.</p>
+    <div class="body"><p>Anthropic has delayed the pretraining of its next flagship model by at least six weeks, pushing the start from November into January, according to a lengthy essay published by CEO Dario Amodei. More than 100 technical staff who had been working on reinforcement learning, pretraining and inference — essentially the teams pushing the model&#39;s raw capability — have been reassigned to alignment, security and monitoring work instead.</p><p>Amodei says the delay isn&#39;t a response to any specific incident but is meant to hold the company to a &#39;higher standard of safety&#39;. In the essay he revives his call for legislation that would block companies from training or releasing models that pass certain capability thresholds without matching safety measures, overseen by a government body he calls CAISSI. He goes further this time, proposing a 60-to-90-day &#39;speed limit&#39; to prevent what he calls full recursive self-improvement — a scenario where one AI model builds its own successor with no human involved at all.</p><p>Critics argue the gesture is modest: Anthropic itself is only committing to a two-week pause before using new models to help build the next one, far short of the 60-plus days Amodei wants written into law. The essay follows findings from independent evaluator METR that Anthropic&#39;s capability gains have nearly doubled over the past year, helped along by the company&#39;s own AI tools. Policy watchers note Anthropic has previously lobbied against stronger state-level safety bills, raising questions about how serious the push for binding rules really is.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html" target="_blank" rel="noopener">Tech</a> · <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOVi1aMGdUdWc2TE9WMGQ5VW5GMHVrQnpld1NTWk5zelBmZjV5T053MDkyWjAzZHpiU2UtVjFFSGRKVkVZdzhpSUVzbVhwUUZVWGZnVWxXRUxUTjBYeFE0TzFxYW5tQWRNRWp4c0hjdjlOVzdMNU9wa0NqRUZZbFZHdXpjVGZUbkdDemp6eTNmdnFrcG5hNXBCYUVfZ0RGRWFHcEtQaHRCekFka09ueFVfOVRB?oc=5" target="_blank" rel="noopener">Bloomberg.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Pretraining</dt><dd>Pretraining is the first, most expensive phase of building a large language model, where it learns patterns in language by digesting huge amounts of text before any fine-tuning happens.</dd></div><div><dt>Recursive self-improvement</dt><dd>Recursive self-improvement is the idea of an AI model helping design or train its own successor, which then helps build the next one, and so on — like a factory machine that builds a better version of itself without a human engineer involved.</dd></div><div><dt>Reinforcement learning</dt><dd>Reinforcement learning is a training method where a model is rewarded or penalised based on its outputs, gradually learning which behaviours get a better score — similar to training a dog with treats for good behaviour.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is a live example of an AI lab trying to set its own safety rules before regulators do — useful context if you&#39;re asked in an interview how AI companies think about risk versus speed. It also pairs with today&#39;s Nvidia story: both show frontier AI firms trying to get ahead of Congress rather than be dictated to by it.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Amazon Launches AI-Native Office Suite to Challenge Microsoft and Google</h3>
+    <p class="standfirst">AWS unveils Quick Docs, Sheets and Slides, built using AI coding agents, in a direct assault on Microsoft 365 and Google Workspace.</p>
+    <div class="body"><p>Amazon Web Services has launched three new productivity apps — Quick Docs, Quick Sheets and Quick Slides — designed from the ground up for humans and AI agents to work in the same file together. The apps sit inside AWS Quick, Amazon&#39;s AI-native business workspace, and give users a visible cursor to track exactly what an agent is editing in real time, alongside live data connections that keep projects automatically updated.</p><p>Amazon says the tools were built with help from AI coding agents, which significantly cut development time, according to AWS marketing chief Julia White. The company argues that traditional tools like Microsoft Word were never designed for this kind of collaboration, calling existing AI features in legacy office software &#39;bolted-on&#39; rather than built-in. Users will be able to import and export standard Microsoft file formats, so switching won&#39;t mean abandoning existing documents entirely.</p><p>Quick Docs enters preview in December 2026, with Quick Sheets and Quick Slides following in January 2027. The launch comes as Microsoft&#39;s Azure cloud business has been gaining ground on AWS, making this as much a battle over enterprise AI mindshare as it is about spreadsheets and slideshows.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides" target="_blank" rel="noopener">The Verge</a> · <a href="https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html" target="_blank" rel="noopener">Tech</a> · <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQX0swc0dQdmNiYkIxR0ZGME9kUjRvTUtGMk4tSXp3QmlYU1NvekdMZEZKc1FoSERTb0xMZU1hSDBEQV9KcXp5RTFDRUE3aTRHTS1mcGNiSFVKd3piVVhyMWt3ZDhoX0tIbjBOVDdZeTYzcFNfeGxoSmlsRFJUcE1SMVlacm50VFhVT0kycDRuS3hQWmwzc2I2NzV1TndYV3gyWFNlVVNHWURVLTNXd2ptenBIdkxRb1o5ZUl5U1BLdnVCYzBzVDZR?oc=5" target="_blank" rel="noopener">GeekWire</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Agentic AI</dt><dd>Agentic AI refers to AI systems that can take multi-step actions on their own — like editing a document and leaving comments — rather than just answering a single question.</dd></div><div><dt>AI coding agent</dt><dd>An AI coding agent is a tool that can write, test and fix software code with minimal human direction, similar to a junior developer who works through a to-do list unsupervised.</dd></div><div><dt>Cloud computing</dt><dd>Cloud computing means renting computer storage and processing power over the internet from providers like AWS, instead of buying and running your own servers.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This signals growing demand for product designers and engineers who understand human-AI collaboration interfaces, not just model-building. It&#39;s a good talking point for interviews at any company exploring &#39;agentic&#39; workplace tools, since it shows how agents are being woven into everyday software rather than existing as standalone chatbots.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>AI Debt Issuance Hits $368bn, Straining Credit Market Playbooks</h3>
+    <p class="standfirst">A surge in borrowing to fund AI infrastructure is reportedly forcing credit investors to rethink how they price risk.</p>
+    <div class="body"><p>AI-related companies have issued roughly $368 billion in debt this year, according to reports, as data centre operators and chipmakers borrow heavily to fund the AI buildout. Analysts say the scale and concentration of this borrowing is unlike previous tech debt cycles, making old rules of thumb for assessing credit risk less reliable.</p><p>Commentators have pointed to concerns that if a handful of heavily indebted AI infrastructure firms stumbled, the shock could spread quickly through credit markets given how interconnected lenders, chipmakers and cloud providers have become. The comparison some are drawing is to previous episodes where rapid, concentrated borrowing eventually exposed mispriced risk across the wider financial system.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNWng1WjNOUTAxclRPYl9ycFV5LXlZSFpwNWlMWnNZQ1dvdUFqSlpYVThkdzZkWTJXWW82T3dMLTMwNnprZkM3UlRGTlA3MmdhT05qeWQ5MWR2bU16VlRvNTBYY3NIZkREVUYxZ2dkallNYkt0VkpXbk5mUWNZN1doa1RDakVTTkQ3TUlzaUxLdDl6VFhablZQMFV6REtJY0tBR3NHTWVzcGxVUWxHLXdWTg?oc=5" target="_blank" rel="noopener">Bloomberg.com</a> · <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNVXRvSFNPNDRDWTNPWC03bkxsMnRQM2dfNko2REZtTWI4YkZRLWJ4eEVMVzFyMXRKcW9Sei1JOVp4ektaOW9IRk5DZjVRTW5GRVY1d1BGczZyOWtjdkNIZkxUb2lVMUJSY2E3RDhvR3pnVGRpWkYzNWFQU1ptQlFpTnBvdUdiNDNxQkM0ODRLUngzRUtLRzh6Q3JlTFBNdw?oc=5" target="_blank" rel="noopener">Crypto Briefing</a> · <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQZThRS045NVdVWmVWTEY1YUF1ZlQzb3FldC1zaG9qMm5OYkF5MUhJOGV1YUdZYmRNa0xrc0ZRYVhsQV9RVTZEcTNBRmtHX0RtZS1WdUVEOFNBU0dBNjVRZEpoVTV6c2hmZmlTYk1lUVAxY0E4TDNUZ2Y2aFNXYm9GQ2QwRHYyMV9WWTc4NlBza0lqanl5QUtNMzZXR01KeDFBU0FVX29CQQ?oc=5" target="_blank" rel="noopener">Blaze Media</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Credit spread</dt><dd>A credit spread is the extra interest rate a borrower pays above a safe benchmark (like government debt) to compensate lenders for the risk they might not be repaid — a wider spread means investors see more risk.</dd></div><div><dt>Debt wall</dt><dd>A debt wall is a large amount of borrowed money that comes due for repayment or refinancing around the same time, which can strain a company or industry if it can&#39;t easily roll the debt over.</dd></div><div><dt>Systemic risk</dt><dd>Systemic risk is the danger that trouble at one company or in one market spreads to the whole financial system, the way one falling domino can knock over a long row of others.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Credit analysts and risk teams will be watching AI-linked debt closely, so understanding how concentrated borrowing can turn into a wider financial stability problem is useful if you&#39;re heading into a markets or risk role.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Microchip to Spin Off Data Centre Chip Unit as PMC Solutions Ahead of IPO</h3>
+    <p class="standfirst">Chipmaker Microchip plans to list its data centre business separately within 18 months while keeping majority control.</p>
+    <div class="body"><p>Microchip Technology has reportedly said it will spin off its data centre chip business into a standalone company called PMC Solutions, becoming fully independent by April, with plans to pursue an initial public offering within roughly 18 months. Microchip is expected to retain around an 80% stake in the new entity after the listing.</p><p>The move comes alongside an improved December sales outlook from Microchip, suggesting the parent company sees strong enough demand in its data centre chip business to justify giving it its own stock market identity and raising fresh capital directly from public investors.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWRTdDM2dWpHcTRpOC1oMUhZWmRuQnNIcUFneWFLWmhYSl84ZThaZzNSTHo2MTk2b25fTGZRVGR6VkR1STFNTHRDaUMyX1MxcXU0SEJ2dUM1b0ZQbTMxTmNEQVJDN2t4OHo2MUpla3E5ems5eUhCVTdOUEQweXlfeEc0b0t0UloxODBKaldCRmVraS1tOW5oRThyS1Rlano2azJ1NUZlNA?oc=5" target="_blank" rel="noopener">Seeking Alpha</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBoTHdlZjBvdG9lc2lfaE5hOXNwRVZnakhBWFJpRnBRV0NYb1FTQUdUOTE3cVptSG5jSlRjQmRXMHhBeDVyNDhZVmZhQy16Q3JqaTJ6bkEtREhpS1ZWdTcwVC1JWDBIM3FPY1BBZVNZMnA0bmNra2c?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNalFvS09TSjljdlljWXVuYjc1VVhoaVQyd0xjbm1GWkx5c1F4cjdvMWJvZlBLcEVvSXVyTFNDWE0tZjZxV1dnd1NUbEFiOExWeXBWZmU2cTRLY2txNUVkWVlTV042WUpvMzRBdGpkaUV0b1hSVTBvU2QxNm5QRkQtMGg1bTYzeWV0LVRsSTc4VGFGYVlzdFVsbmFRWlp2dWpFWlhzOFR4RQ?oc=5" target="_blank" rel="noopener">scanx.trade</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Spin-off</dt><dd>A spin-off is when a company splits part of its business into a separate, independently listed company, often so investors can value that unit on its own merits rather than lumped in with the parent.</dd></div><div><dt>IPO</dt><dd>An IPO, or initial public offering, is the process by which a private company first sells shares to the public on a stock exchange, raising money and allowing its shares to be freely traded.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Spin-offs like this are common when a fast-growing division (here, AI data centre chips) is undervalued inside a slower-growing parent company — a classic case study for anyone studying corporate finance or equity research.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Lian Group Eyes $500m London Listing for AI Data Centre Expansion</h3>
+    <p class="standfirst">The firm is reportedly targeting a London IPO in 2027 to fund its AI data centre growth.</p>
+    <div class="body"><p>Lian Group has reportedly chosen London as its preferred venue for a potential initial public offering worth around $500 million, with the listing targeted for 2027. The funds would be used to expand the company&#39;s AI data centre capacity.</p><p>The choice of London over rival exchanges such as New York is notable given recent efforts by UK regulators to attract more tech and AI-linked listings to the London Stock Exchange, which has struggled to compete with US markets for big technology IPOs in recent years.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxPNjAycDZJYmJ6SWR1cDZVZHpZQUpSOFdoVUVmM2VxVVVGdVN1TTZkMF84aURYSzl4XzRYalRmZktldUctbzhYc0lucjFiSWY2dngtYVhZMlZyNkRRWFVlMGpBNnBLVFBla1owcEF4eU1mQVdUQXM3Z0l1eTNmVkFFTzEtdmhhMjM2elRJYk9SV0R0MFR5NW0wZkRNcmJLQkM4SHRldDhVTUM2dVB4ZkY5QmVUUFprX01XQ2pBYjUtNXgxNUNlWmpONjhNWlRlVy1GcS1iSkxxRFN1QzRtdEpMaDN5YWx2OGxSckHSAe8BQVVfeXFMUE5lWkRyVlF3V045TUJMcURSaDlHd3l3MDFwLURSUVNMcEtITU1OUXlrN2J3Z1llVmptQTNHcE5hMkM1cjNTb1gzWDBMX3FOX25ha1ZVOVB5Y2MxNDJOa3VHSmRnbEtTTUtud28wX1lkUzhJelV3SnF1UldxTFk0U2FIeUVUdHpicGMxY3FNbEJQVEszQW1BUjczQmdLT3RPWFVtUS14RzNydmc4SWR5YkM5dkZXVEY5ZURUa3JQdjFoTkRLcy1HM1d1a00xZ21oR2lPa3U3ZEV1Q1gyWDV3enhJd2FOOURFX2t0Y0ZmSzA?oc=5" target="_blank" rel="noopener">ET Datacenters</a> · <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWlVNYS1JLXMteHNSdV9jTWhvMWlmU0NiQ0dhY1EyUUI1VmJFc2NQOGpEbWd6c1ZVV0RzOEwxMUVCV2o2bl9wLWpLMmtfQU1lNjFKS2hyTEhpS29uRHROcS1udXB3VFF3bTlaVTJuRDVuLW5YakxiMGE2dGJEQlJyRkE5QTJLX0otb1Rz?oc=5" target="_blank" rel="noopener">W.Media</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Listing venue</dt><dd>A listing venue is the stock exchange where a company chooses to sell its shares to the public, such as London, New York or Hong Kong — companies pick based on where they can get the best valuation and investor interest.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is part of a broader competition between exchanges to win lucrative AI infrastructure listings, which matters for anyone tracking where capital markets activity — and related jobs in investment banking — is concentrating.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Ex-Apple Chip Veterans&#39; Nuvacore Raises $200m at $2.2bn Valuation to Build New CPU</h3>
+    <p class="standfirst">The startup, backed by Arm, is developing a next-generation data centre processor.</p>
+    <div class="body"><p>Nuvacore, a chip startup founded by former Apple engineers, has reportedly raised more than $200 million in new funding at a $2.2 billion valuation. Arm is among the investors backing the round, which will fund development of a new central processing unit (CPU) aimed at data centres.</p><p>The deal reflects continued investor appetite for chip startups positioning themselves as alternatives to established players, even as valuations across the AI hardware sector climb rapidly amid the broader AI infrastructure boom.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxQSFJHc292a0ExNlJpUTBINW8wZW5lTXF4SXZiLVN4TDU2Qk1XTld3LVJKeVBEeXA1SmFsQWU2aG0xOC1lcTVrOFRDM2NkMzJpY3ZIczZadVhVZmh0cHgxM2phNVotbWlhdFk1Q0ViMmJEOUFXNEM1OGhhTjdyVDlhXzFwQlN5QVdsN1BZclZQTmpCblZIQXphUEROT2xlY294Z3loNUxFWWxxRlBYbDNzUDBoR3VrU2FQdUFyblc2clM5SGliXzdwMVJlSzlHZw?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOVFdVUDZNUUFfZG0xMHE3VU1LcXRDQnFfVVBaNDBmWE0yQ1FINVVPN1VQNG05ZWF3aEl5bWYtZzFQWTF1eVNEQ1RzQnlreVFYUHd0OWE2ZkJGNEhFbEl2RXZLMzNDUk9Nd0dGLTFfaDU1OGJHc19ranp2ZlVoRlRwQTRvaGNfX0djRnZkcm5vcTc?oc=5" target="_blank" rel="noopener">Yahoo Finance</a> · <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9KLVFTdi16THd1SzZwUEhOTXBLckhLeVlxTDhScHJBRmJKMFR5cEp6UEZYaWdhTzJYS243Y2dBWXB2ZTJqemt6OTl5XzVoT09hQmFNWXB3b183VXAyZnNPS0l3M2dLQlBPRkU4OGhuQVVwd0lZdkdySA?oc=5" target="_blank" rel="noopener">Quartz</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>CPU</dt><dd>A CPU, or central processing unit, is the main general-purpose chip in a computer or server that runs most everyday calculations, distinct from GPUs which specialise in the parallel maths used for AI.</dd></div><div><dt>Valuation</dt><dd>A valuation is what investors believe a company is worth, usually based on the price paid for a stake in its latest funding round — here, investors value Nuvacore at $2.2 billion even though it hasn&#39;t shipped a product yet.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Big valuations for pre-revenue chip startups show how much capital is chasing anything that might challenge Nvidia or Intel, a useful data point if you&#39;re discussing AI hardware investment trends in an interview.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Nebius Agrees to Acquire Eigen AI for $643m</h3>
+    <p class="standfirst">The AI infrastructure company is buying Eigen AI in a deal reportedly worth $643 million.</p>
+    <div class="body"><p>Nebius has agreed to acquire Eigen AI for approximately $643 million, according to reports. Details on Eigen AI&#39;s technology and the specific strategic rationale for the deal have not been fully disclosed.</p><p>The acquisition adds to a wave of consolidation among AI infrastructure and cloud computing firms this year, as larger players buy smaller specialists to add technology or talent quickly rather than building it in-house.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQQmJ3R1N4YXFvUmlUcGRabTRQM2w4eTZMQ3NRbWRCdEhBb2w2Q0RDNmh3NFhmc2NzS0t4anlyV0N6Sm5mWElUbUc2UjNmR0ZtQVJWUjFYMk9xa3hMaW1rWkxQMEtqWUptNlNxblNUMFBlZGxqX1FSWjNaNnF5N3lpMENXSklJNlc3c1RuRTk3dG1fbVZsZjJmLVhOa2k1cXFDbWo1MUZzX3ZBWk1mZHlpRmtkSTlTazFMSDB5X0pXSVdwcldQ?oc=5" target="_blank" rel="noopener">ad-hoc-news.de</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acquisition</dt><dd>An acquisition is when one company buys another outright, taking ownership and control, as opposed to simply investing in it as a minority shareholder.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Fast-moving acquisitions like this show how AI infrastructure firms are buying capability rather than building it from scratch, a trend worth mentioning if asked about consolidation in the AI sector during an interview.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating an LLM API Call and Counting Tokens</h2>
+  <p class="src">Based on: <a href="#story-1">Anthropic Delays Next AI Model by Six Weeks, Calls for Legal Speed Limits on AI</a></p>
+  <p style="margin:0">Anthropic&#39;s essay talks a lot about pretraining and inference — but day to day, most developers interact with models through an API. Here&#39;s a simplified, offline example of what a request and response look like, including a rough token and cost estimate.</p>
+  <pre><code>import json
+
+# Pretend this is what we send to an LLM API
+request = {
+    &#34;model&#34;: &#34;claude-next&#34;,
+    &#34;prompt&#34;: &#34;Summarise today&#39;s Anthropic news in one sentence.&#34;,
+    &#34;max_tokens&#34;: 50
+}
+
+# Fake response, as if the API had replied (no real network call made)
+fake_response = {
+    &#34;output&#34;: &#34;Anthropic delayed its next model&#39;s training by six weeks to improve safety.&#34;,
+    &#34;usage&#34;: {&#34;prompt_tokens&#34;: 14, &#34;completion_tokens&#34;: 16}
+}
+
+def estimate_cost(usage, price_per_1k_tokens=0.003):
+    total_tokens = usage[&#34;prompt_tokens&#34;] + usage[&#34;completion_tokens&#34;]
+    cost = (total_tokens / 1000) * price_per_1k_tokens
+    return total_tokens, cost
+
+print(&#34;Request sent:&#34;)
+print(json.dumps(request, indent=2))
+
+print(&#34;\nModel output:&#34;)
+print(fake_response[&#34;output&#34;])
+
+tokens_used, cost = estimate_cost(fake_response[&#34;usage&#34;])
+print(f&#34;\nTokens used: {tokens_used}&#34;)
+print(f&#34;Estimated cost: ${cost:.5f}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`request` is a dictionary describing what we&#39;d normally send to a real LLM API — the model name, the prompt text, and a limit on how many tokens the reply can contain.</li><li>`fake_response` stands in for what the API would actually send back; we hard-code it here so the script runs without needing an API key or internet access.</li><li>`usage` inside the response shows how many tokens were used for the prompt and the completion — tokens are the small chunks of text (often parts of words) that models read and generate.</li><li>`estimate_cost` adds up the tokens and multiplies by a price per 1,000 tokens, mimicking how providers actually bill you for inference.</li><li>The `print` statements show the request, the model&#39;s output, and a rough running cost — exactly the kind of numbers a developer would track when building an AI-powered app.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change `price_per_1k_tokens` to a different number (say 0.01) and see how the estimated cost changes, then try adding a second fake response with a longer `output` and recalculate the total cost across both calls.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a team meeting discussing whether to buy chips directly from an OEM or rent compute from a third-party provider for a new AI project.</p>
+    <p class="ask">Your manager says &#39;let&#39;s just use a neocloud instead of buying our own hardware&#39; — what does that actually mean?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>You&#39;ll build your own data centre using second-hand chips</span></button></li><li><button type="button" data-i="1"><b>B</b><span>You&#39;ll rent AI computing power from a company that owns and operates the hardware</span></button></li><li><button type="button" data-i="2"><b>C</b><span>You&#39;ll ask Nvidia to lease you chips directly with no middleman</span></button></li><li><button type="button" data-i="3"><b>D</b><span>You&#39;ll use a government-subsidised AI research cluster</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> A neocloud is a company that buys chips and rents out computing power to customers, so using one means renting capacity rather than owning hardware. The other options describe different, unrelated arrangements that don&#39;t match how neoclouds actually operate.</p>
+        <div class="chips"><span>Neocloud</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="2">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">As a junior analyst at a bank, you&#39;re asked to explain why credit teams are nervous about the $368 billion in AI-related debt issued this year.</p>
+    <p class="ask">What is the main financial stability concern analysts are raising?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>That AI companies are issuing too much equity instead of debt</span></button></li><li><button type="button" data-i="1"><b>B</b><span>That the debt is too small to matter to the wider financial system</span></button></li><li><button type="button" data-i="2"><b>C</b><span>That heavy, concentrated borrowing by AI infrastructure firms could spread trouble through credit markets if one borrower stumbles</span></button></li><li><button type="button" data-i="3"><b>D</b><span>That AI companies are not allowed to borrow money under current regulations</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: C.</b> The concern is about concentration and interconnection: if several highly indebted AI firms struggle at once, the shock could ripple through lenders and markets, a systemic risk. The other options either describe the opposite problem or misstate the facts.</p>
+        <div class="chips"><span>Systemic risk</span><span>Debt wall</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="2">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">In a pitch meeting, a founder claims their pre-revenue chip startup is worth $2.2 billion after a funding round, similar to Nuvacore.</p>
+    <p class="ask">What does that $2.2 billion valuation actually represent?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The company&#39;s current annual profit</span></button></li><li><button type="button" data-i="1"><b>B</b><span>A guaranteed future stock market price</span></button></li><li><button type="button" data-i="2"><b>C</b><span>What investors in the latest funding round were willing to pay for a stake in the company</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The total amount of revenue the company has earned to date</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: C.</b> A valuation reflects what investors were willing to pay for a share of the company in its most recent funding round, not a guarantee of future performance or a measure of current profit or revenue, which the company may not yet have.</p>
+        <div class="chips"><span>Valuation</span><span>Funding round</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">You&#39;re asked in an interview to explain why Anthropic delaying its model&#39;s &#39;pretraining&#39; by six weeks is actually a meaningful safety move, not just a scheduling choice.</p>
+    <p class="ask">Why does delaying pretraining matter here?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Pretraining is a minor final polishing step that barely affects the model</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Pretraining is the core, most resource-intensive phase where the model learns from data, so delaying it gives the safety and alignment teams more time before a more capable model exists</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Pretraining only affects how the model is priced to customers, not its behaviour</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Delaying pretraining has no effect on when the model can eventually be released</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Pretraining is the foundational, compute-heavy stage where a model learns from data, so pushing it back buys real time for safety and security work before a more powerful model is created. The other options understate or misrepresent what pretraining actually involves.</p>
+        <div class="chips"><span>Pretraining</span><span>Recursive self-improvement</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition<a href="#story-7">see story</a></dt><dd>An acquisition is when one company buys another outright, taking ownership and control, as opposed to simply investing in it as a minority shareholder.</dd></div><div><dt>Agentic AI<a href="#story-2">see story</a></dt><dd>Agentic AI refers to AI systems that can take multi-step actions on their own — like editing a document and leaving comments — rather than just answering a single question.</dd></div><div><dt>AI coding agent<a href="#story-2">see story</a></dt><dd>An AI coding agent is a tool that can write, test and fix software code with minimal human direction, similar to a junior developer who works through a to-do list unsupervised.</dd></div><div><dt>Cloud computing<a href="#story-2">see story</a></dt><dd>Cloud computing means renting computer storage and processing power over the internet from providers like AWS, instead of buying and running your own servers.</dd></div><div><dt>CPU<a href="#story-6">see story</a></dt><dd>A CPU, or central processing unit, is the main general-purpose chip in a computer or server that runs most everyday calculations, distinct from GPUs which specialise in the parallel maths used for AI.</dd></div><div><dt>Credit spread<a href="#story-3">see story</a></dt><dd>A credit spread is the extra interest rate a borrower pays above a safe benchmark (like government debt) to compensate lenders for the risk they might not be repaid — a wider spread means investors see more risk.</dd></div><div><dt>Debt wall<a href="#story-3">see story</a></dt><dd>A debt wall is a large amount of borrowed money that comes due for repayment or refinancing around the same time, which can strain a company or industry if it can&#39;t easily roll the debt over.</dd></div><div><dt>Export controls<a href="#story-0">see story</a></dt><dd>Export controls are government rules restricting which countries or companies can buy sensitive technology, such as advanced AI chips, for national security reasons.</dd></div><div><dt>IPO<a href="#story-4">see story</a></dt><dd>An IPO, or initial public offering, is the process by which a private company first sells shares to the public on a stock exchange, raising money and allowing its shares to be freely traded.</dd></div><div><dt>Know-your-customer (KYC)<a href="#story-0">see story</a></dt><dd>KYC is the process of verifying who you are actually selling or trading with, much like a bank checking a customer&#39;s identity before opening an account, to stop products ending up with the wrong people.</dd></div><div><dt>Listing venue<a href="#story-5">see story</a></dt><dd>A listing venue is the stock exchange where a company chooses to sell its shares to the public, such as London, New York or Hong Kong — companies pick based on where they can get the best valuation and investor interest.</dd></div><div><dt>Neocloud<a href="#story-0">see story</a></dt><dd>A neocloud is a company that buys up Nvidia chips and rents out computing power to others, rather than building AI models itself — think of it as a chip landlord rather than a chip owner.</dd></div><div><dt>Pretraining<a href="#story-1">see story</a></dt><dd>Pretraining is the first, most expensive phase of building a large language model, where it learns patterns in language by digesting huge amounts of text before any fine-tuning happens.</dd></div><div><dt>Recursive self-improvement<a href="#story-1">see story</a></dt><dd>Recursive self-improvement is the idea of an AI model helping design or train its own successor, which then helps build the next one, and so on — like a factory machine that builds a better version of itself without a human engineer involved.</dd></div><div><dt>Reinforcement learning<a href="#story-1">see story</a></dt><dd>Reinforcement learning is a training method where a model is rewarded or penalised based on its outputs, gradually learning which behaviours get a better score — similar to training a dog with treats for good behaviour.</dd></div><div><dt>Spin-off<a href="#story-4">see story</a></dt><dd>A spin-off is when a company splits part of its business into a separate, independently listed company, often so investors can value that unit on its own merits rather than lumped in with the parent.</dd></div><div><dt>Systemic risk<a href="#story-3">see story</a></dt><dd>Systemic risk is the danger that trouble at one company or in one market spreads to the whole financial system, the way one falling domino can knock over a long row of others.</dd></div><div><dt>Valuation<a href="#story-6">see story</a></dt><dd>A valuation is what investors believe a company is worth, usually based on the price paid for a stake in its latest funding round — here, investors value Nuvacore at $2.2 billion even though it hasn&#39;t shipped a product yet.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-11-30.html" aria-current="page">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li><li><a href="../archive/2026-11-03.html">2026-11-03</a></li><li><a href="../archive/2026-11-02.html">2026-11-02</a></li><li><a href="../archive/2026-11-01.html">2026-11-01</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
