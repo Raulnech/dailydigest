@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Wednesday 2 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Wednesday 2 December 2026 · 14 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Nvidia&#39;s compliance crisis just got personal: Jensen Huang is testifying to Congress about chips that allegedly reached China despite export controls.</li><li>The IMF says over $1 trillion in AI financing may be propped up by circular deals and debt, echoing bubble warnings from banks like Société Générale.</li><li>Elon Musk&#39;s $60 billion absorption of Cursor into SpaceX shows how fast AI coding tools are being folded into bigger empires.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Jensen Huang testifies to Congress as Nvidia chip smuggling scandal deepens</a></li><li><a href="#story-1">OpenAI&#39;s cash burn set to hit $45 billion in 2026, report says</a></li><li><a href="#story-2">AWS to add 2 million more Nvidia GPUs and boost its own AI chip tenfold</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">IMF flags over $1 trillion in &#39;circular&#39; AI financing</a></li><li><a href="#story-4">Société Générale to tighten lending for AI data centres</a></li><li><a href="#story-5">FCA warns agentic AI could pull Big Tech under its watch</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Customer service AI startup Decagon explores $6 billion sale</a></li><li><a href="#story-7">SpaceX rebrands Cursor as Grok Build after $60 billion acquisition</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Jensen Huang testifies to Congress as Nvidia chip smuggling scandal deepens</h3>
+    <p class="standfirst">The Nvidia boss defended selling chips to China while facing scrutiny over an alleged relationship with a suspected Chinese intelligence asset.</p>
+    <div class="body"><p>Nvidia chief executive Jensen Huang appeared before closed-door congressional hearings on 1 December, denying that he broke US export control rules — the laws restricting which countries can buy advanced American technology, including the powerful chips used to train AI systems. Huang argued that selling chips to China actually protects US interests, since blocking sales would let Chinese rivals like Huawei build their own dominant market instead.</p><p>The hearings follow weeks of turmoil. Huang briefly resigned as CEO after reports linked him to Alice Huang, a Singapore-based executive at AI infrastructure firm Megaspeed, who US officials reportedly suspect of passing information to Beijing. Megaspeed had bought $4.8 billion of Nvidia chips, and investigators are probing whether the firm illegally funnelled hardware to China — a practice known as diversion risk, where restricted technology ends up somewhere it isn&#39;t legally allowed to go. Huang was reinstated within two weeks after President Trump intervened, but reports of further affairs, including with a direct report, have continued to surface.</p><p>Nvidia is now scrambling to rebuild trust, creating new compliance and security roles reporting directly to Huang and forcing non-US cloud computing customers to use monitoring software that tracks where its chips end up. Huang still faces a public Senate hearing on 3 December, and the saga highlights a deeper tension: Nvidia&#39;s dominance in AI chips makes it central to the US-China tech rivalry, which gives one man&#39;s personal conduct unusual national security weight — a form of key man risk, where a company&#39;s fortunes hinge on a single individual.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-new-compliance-chief.html" target="_blank" rel="noopener">Tech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls</dt><dd>Rules that stop companies from selling certain advanced technology, like top-tier AI chips, to specific countries for national security reasons.</dd></div><div><dt>Diversion risk</dt><dd>The danger that goods sold to one buyer are secretly rerouted to a restricted destination, like chips sold to Singapore ending up in China.</dd></div><div><dt>Key man risk</dt><dd>The risk a business faces when it depends heavily on one individual, so that person&#39;s personal problems can destabilise the whole company.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Compliance, export-control law and AI hardware are becoming a genuine career path — expect more roles like &#39;chief compliance officer for AI chips&#39;. In interviews, you can discuss how geopolitics now directly shapes which companies can buy the compute needed to build AI.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>OpenAI&#39;s cash burn set to hit $45 billion in 2026, report says</h3>
+    <p class="standfirst">The ChatGPT maker is reportedly spending at a dramatically faster rate as it races to build more AI infrastructure.</p>
+    <div class="body"><p>OpenAI expects its cash burn — the amount of money a company spends faster than it earns — to surge to around $45 billion in 2026, according to a report from The Information cited by Reuters. The figure underlines how expensive it has become to train and run large AI models at the frontier of the industry.</p><p>OpenAI, widely seen as a leading frontier AI lab, has been signing enormous compute and data centre deals to keep pace with rivals, and much of its spending goes towards the capital expenditure needed to buy chips and build server capacity. Heavy losses are common for AI labs chasing scale, but the scale of this burn rate has fuelled debate over whether current AI valuations are sustainable.</p><p>The report adds to a growing pile of evidence that the AI industry&#39;s spending is racing ahead of its revenue, a theme also raised today by the IMF&#39;s warnings about circular financing. How OpenAI funds this gap — through fresh funding rounds, debt, or new revenue streams — will be closely watched by investors wary of an AI bubble.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNeGpoVm5HNjVMaHRfTkhPOEhleW9SbGlzaTVjUmxNS3N3aVhleFJHek5pbmh6SlZpdnJiYmd6aVdoOGhpSjRucDhENVptV0pVRF9ScXVvUmVRdnRoeFk1N3BFeEFkMDNxZVlnMHFjSEN0WG5Lb1MyTHZleVZmazR2aDBCZWpKRG1zeS13Nmc1WjN1RVFiUmkwZXFJNFFVNnQydWxpVk5yOFNRVlByVmc2Tk5yTQ?oc=5" target="_blank" rel="noopener">Reuters</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Cash burn</dt><dd>How much money a company spends beyond what it earns in a given period — if a company has $10bn in the bank and burns $45bn a year, it needs to raise more money well before the year is out.</dd></div><div><dt>Capital expenditure (capex)</dt><dd>Money spent on long-term assets like servers and buildings, as opposed to day-to-day running costs — AI firms are spending huge sums on this to build data centres.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding burn rate versus revenue is core analyst-interview material: you should be able to explain why a company can be valued at billions while still losing money every year.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>AWS to add 2 million more Nvidia GPUs and boost its own AI chip tenfold</h3>
+    <p class="standfirst">Amazon&#39;s cloud arm is doubling down on Nvidia hardware while also pushing its home-grown Trainium chips as a 2027 rival.</p>
+    <div class="body"><p>Amazon Web Services (AWS) plans to deploy an additional two million Nvidia graphics processing units (GPUs) — the specialised chips that power AI training and inference — according to reports. At the same time, AWS says its next-generation in-house chip, Trainium4, will deliver roughly ten times the performance of its predecessor.</p><p>AWS chief executive Matt Garman has said the company&#39;s custom silicon is intended to become a genuine alternative to Nvidia by 2027, reducing AWS&#39;s reliance on a single supplier. Hyperscalers like Amazon, Microsoft and Google have been racing to design their own AI chips partly to cut costs and partly to avoid being squeezed by Nvidia&#39;s pricing power.</p><p>The dual strategy — buying more Nvidia GPUs now while building a homegrown rival for later — shows how even Nvidia&#39;s biggest customers are hedging their bets. It also keeps capital expenditure on AI infrastructure climbing across the industry, a trend regulators and lenders are increasingly watching closely.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTjFkV0JlVHk5RGJrdmJrN3llSzNVSVFtbW5HdEhmMVotZ2lOS0hUX0JhVEJQMHVYenJyN3ItSmtBLVpJZGtHZHRCMUowb002UU1TcGluaVJkNzNqQzBmanlDX1BDYlZUTFE1eFlXTUxWRHNsYjU4dGlUSHdXRF9UZzNOZTdBT0g2T1pZ?oc=5" target="_blank" rel="noopener">Unite.AI</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9CYm85Y3N3ZXplZHpoV2kzRWYzWlhiZ3pNMTV5cnIzY0R2YUFwZFJzRGVfRTlpLUxVaHNxU0RNUEpwQVp4Zk5fRUdXSVZDLXN5N2V5RW4zWHg1MW9fZWpyTDFoQVVLNUo3NUhTeVE1OFMydFdCTGc?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdzJTXzhtMnBPLXQ2am5yZThJRUtWWVozNnRCS3FMakxiZTFWd1huQzJhV3NaMkNtOGlKUVRjZ243OVYtdnROdXFjY3NCbFhLbWVqUDk5R010dGxuSDEtN3dydTdtaTVsa1RFUGxVbWhETUpwUFlMS3ZUaTBfLXQtV3k0YUd2eDFRSkdZd1hVYjBNaEZlN1JwSEFHSTRxeV9LU1VhVnVfZmxBbExoQmNuc0JQb2RiUGRva0JFbFNGMmdTSUhUcFpOWg?oc=5" target="_blank" rel="noopener">Yahoo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>GPU</dt><dd>A graphics processing unit, a chip originally designed for video game graphics that turns out to be extremely good at the maths behind training and running AI models.</dd></div><div><dt>Hyperscaler</dt><dd>A massive cloud computing company, like Amazon, Microsoft or Google, that runs enormous data centres and rents out computing power to others.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Chip supply and custom silicon strategy are hot topics for anyone entering cloud computing or hardware-adjacent finance roles, and tie directly into today&#39;s story about Nvidia&#39;s compliance troubles.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>IMF flags over $1 trillion in &#39;circular&#39; AI financing</h3>
+    <p class="standfirst">The fund warns that two-thirds of this web of AI deals is backed by debt, inflating valuations built on shaky foundations.</p>
+    <div class="body"><p>The International Monetary Fund has reportedly identified more than $1 trillion in AI-related financing arrangements that form a circular funding loop — where companies invest in each other, or in customers who then buy back their products, inflating apparent demand. Around two-thirds of this financing is said to be backed by debt rather than cash.</p><p>Circular deals have become common in the AI boom: chipmakers investing in cloud providers, who buy chips from the same chipmaker, who then invests in AI labs that rent that same cloud capacity. Critics argue this can make genuine demand look stronger than it is, propping up sky-high valuations without matching real-world revenue.</p><p>The IMF&#39;s warning adds weight to fears of an AI bubble, where asset prices are driven more by hype and interlinked financing than fundamentals. Because so much of this is funded by debt, a sharp correction could create systemic risk — trouble spreading beyond individual firms into the wider financial system, echoing the IMF&#39;s traditional role as a watchdog for global financial stability.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9Rd1hoX2FJMXIzLWRrb05LY3JpSFFCSUNuVFpucEUyaTd0UFpWQk5IeE5VYm9WVm9wVEV2NVJmaEhYTUQ4ZjJab1FLQ1ZYTGo1bU96WkxQbk5LN214YjkyRG5yOHJXaTJMazF2cU5ZZEExeWt1QVE?oc=5" target="_blank" rel="noopener">BigGo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Circular funding loop</dt><dd>When money moves in a circle between related companies — for example, a chipmaker investing in a customer who then spends that money buying the chipmaker&#39;s own products — making demand look stronger than it really is.</dd></div><div><dt>Systemic risk</dt><dd>The danger that problems at one company or in one market spread widely enough to threaten the whole financial system, like dominoes falling.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is exactly the kind of structural risk that regulators, credit analysts and risk managers are paid to spot — a great story to reference if asked in an interview how you&#39;d assess whether a hot sector&#39;s growth is real.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Société Générale to tighten lending for AI data centres</h3>
+    <p class="standfirst">The French bank expects a slowdown in data centre investment and is reportedly pulling back on financing.</p>
+    <div class="body"><p>Société Générale is reportedly planning to tighten its lending standards for data centre projects, anticipating a slowdown in the breakneck pace of AI infrastructure investment. Data centres — the large facilities packed with servers that power AI training and inference — have attracted enormous sums of debt financing over the past two years.</p><p>Banks have been key lenders behind the AI building boom, but rising concerns about overcapacity, uncertain returns, and the kind of circular financing flagged by the IMF are reportedly making some lenders more cautious. Tighter lending could slow the pace at which new AI data centres get built, even as demand for computing power remains high.</p><p>If major banks pull back together, it could widen credit spreads — the extra interest lenders charge riskier borrowers — making it harder and pricier for AI infrastructure firms to refinance their debt wall, the wave of loans and bonds coming due. That would be a notable turning point after years of easy credit fuelling the AI build-out.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQRnR4V1ZzZ1RYZ3lOd3ZBcXdDVEtHZERiRjc3ZjlvaTgyTU9YMFJEcHNPaVBsM3Z4eFM2OXVBX2lGN0t2S0ZsRWtpck9BSWVRQ1laZW1SX3g4dlFPUWp1ZzRoVlA3NmllZTdxM0FPSVRtbU9QYVhJV0VHRVJUTjdRaUZFRW5pbXNDV3h4R1oyZWFPSlEwYXpYelE5YVZZaU0?oc=5" target="_blank" rel="noopener">Startup Fortune</a> · <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQRXM4cm16cHBPTm53QzZscWwybXRfdmtsS2VIRDg2UkozdzVlU1FnbUM0SzBSYnZ5YUtabjJuQ2xreUtSM1NiUTdXMjE0UmxXQVJvZ0xZMV9xbWpXM2RKNk96VHhNZE9nSjAweWdjdWQzOEgzQTFjUDRxN19YVUtGUDdRdmh1U3VPWmFteHVuMU5HZw?oc=5" target="_blank" rel="noopener">IDNFinancials</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Data centre lending</dt><dd>Loans banks provide specifically to build or expand data centres, often secured against the value of the buildings and equipment inside.</dd></div><div><dt>Credit spread</dt><dd>The extra interest rate a borrower pays above a safe benchmark rate, reflecting how risky lenders think the loan is — a wider spread means borrowing costs more.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If you&#39;re aiming for a credit or risk analyst role, this is a live example of banks reassessing exposure to a hot sector — a good talking point for showing you track how finance and tech intersect.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>FCA warns agentic AI could pull Big Tech under its watch</h3>
+    <p class="standfirst">Britain&#39;s financial regulator says autonomous AI agents acting on behalf of customers may trigger new oversight of tech firms.</p>
+    <div class="body"><p>The UK&#39;s Financial Conduct Authority (FCA) has warned that agentic AI — AI systems that can take actions autonomously, like booking payments or managing accounts, rather than just answering questions — could bring Big Tech companies within its regulatory perimeter, the boundary of firms and activities a regulator is allowed to supervise.</p><p>The regulator has reportedly published guidance distinguishing good and poor practice for AI agents acting on behalf of individuals, flagging risks around autonomous decision-making in financial services. Banks have also been warned to manage the risks from AI agents operating with limited human oversight.</p><p>The warning signals that regulators are trying to get ahead of a fast-moving technology before it causes consumer harm, rather than waiting for a crisis. As AI agents increasingly handle real financial tasks, expect more rules forcing firms to prove their systems are safe, explainable and accountable — a form of AI model risk management now extending beyond banks themselves to the tech firms building the underlying models.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFAtQWlGU3h2amRZdmJZOGtJYWpNdDBReFNfSUgzd09oR2pZZFJqZ0dBVGxpWm8ybjB5aU44aXpvT3NxNmRRd1ViejVKamhwUk40eWZ1S3p4ZmhnNkVMcWZsOVdUWDh0QkR6SjdiV0VJeERWcDBMbHdIRzVR?oc=5" target="_blank" rel="noopener">TheBanker.com</a> · <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNc29lNzBHMFJ5N3NQQlhSZzlvdlRnZ3dBTlBxZ0lHSFNPbU1xSmFTc2ZLRzZGQXpVd3dIUlBSUGtRQWl3YUxmbmNiZGx6ZGVyellRaElfZE9xN3k3VWZsQlZvcjRFS2pnWGE2MkdoWTd1My14T3NJT0xGM0lsSlhDRnRfdENESlZYTzM1X3B3?oc=5" target="_blank" rel="noopener">FStech</a> · <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQLXo2LU9OVHNlbkZ6RkwyM0Y1Um1Xa2hCSmx6MnZSbXRMVm1EN0dyVXBYSm1vcldub19MeW9GNm1raUxzLUdZLXdMX01Hc1Q4QW5ueHdLTFpEQTAwU3ZZV3hFVnZ1Zm11SVY3TTRHQTM4NnEwR0l3bWM2TE5GMmVIcnd0M2RYQmpYbExQQmNLYlJfOHhCbDN0b2NLMjRxM3M?oc=5" target="_blank" rel="noopener">Global Regulation Tomorrow</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Agentic AI</dt><dd>AI that doesn&#39;t just respond to questions but can take multi-step actions on its own, like an assistant that books a flight and pays for it without asking you each step.</dd></div><div><dt>Regulatory perimeter</dt><dd>The boundary defining which firms and activities a regulator is legally allowed to oversee — if agentic AI counts as &#39;financial activity&#39;, the companies building it fall inside that boundary.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Regulatory technology (regtech) is a growing niche for people who understand both AI and compliance — worth mentioning if you&#39;re interviewing for roles at banks or fintechs building AI-powered products.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Customer service AI startup Decagon explores $6 billion sale</h3>
+    <p class="standfirst">The enterprise AI agent company is reportedly weighing a sale at roughly double its last known valuation.</p>
+    <div class="body"><p>Decagon, a startup building AI agents for customer service, is reportedly exploring a sale at a $6 billion valuation — the estimated worth of a company, often based on recent funding rounds or deal talks rather than public trading. Decagon&#39;s technology automates customer support conversations, a popular category known as vertical AI, where a company builds AI tools tailored to one specific industry or task rather than a general-purpose chatbot.</p><p>The AI customer service space has drawn heavy investor interest as companies look to cut costs using AI agents instead of large human support teams. A $6 billion price tag would mark a significant jump for the company, reflecting how quickly valuations in applied AI startups have been rising.</p><p>Details of a potential buyer have not been confirmed. The exploration of a sale, rather than another funding round, suggests Decagon&#39;s investors may be looking for an exit as competition in enterprise AI agents intensifies.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNOHJFeHpPTnBhTWQ1c3lIV08zcENUYzBuc0NSZUxTd00wNVRseURSOFBNakMzaWJfLXhUbmlpYzlpMUFNZ196Tm01MzJJeWZmT2dnTy02NFhyQ2VNUGNxVnZDWUQ1MkZPRUkybUNsSDFVTUJfbDJCY2s0dmtMa2dRTkxCTmN2UU0wLWIteF9n?oc=5" target="_blank" rel="noopener">Wisevoter</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Valuation</dt><dd>An estimate of what a company is worth, often set by what investors are willing to pay for a stake in it during a funding round or acquisition talks.</dd></div><div><dt>Vertical AI</dt><dd>AI products built for one specific industry or job, like customer support or legal contracts, rather than general-purpose tools like ChatGPT.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Enterprise AI agents are one of the clearest areas where AI is already generating revenue, making this a good sector to study if you want a product or sales role at an AI startup.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>SpaceX rebrands Cursor as Grok Build after $60 billion acquisition</h3>
+    <p class="standfirst">Elon Musk&#39;s companies have absorbed the popular AI coding tool Cursor into a new product promising faster software development.</p>
+    <div class="body"><p>SpaceX has rebranded the AI coding assistant Cursor as Grok Build following a reported $60 billion acquisition, folding the tool into Elon Musk&#39;s wider AI ecosystem alongside his Grok chatbot. Cursor had been a popular AI coding agent, a tool that can write, edit and debug code with varying degrees of autonomy, used by developers to speed up programming tasks.</p><p>Reports suggest the rebranded product promises roughly ten times faster coding performance, though the specifics of how that improvement was achieved have not been detailed. The deal brings another major AI coding tool under Musk&#39;s umbrella of companies, which already spans SpaceX, Tesla, and xAI, the maker of Grok.</p><p>The acquisition illustrates how quickly standalone AI coding startups are being absorbed into larger tech empires, often at eye-watering valuations. For developers, it raises questions about how much independence and choice will remain in AI coding tools as a handful of large players consolidate the market.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxORkloNEVCMEotOEpQV2lxUGFQZXlkZW9IR1VHa1VvNXZ2N3JPYjdyVkUxZlNfcHAyVFNuOVVUVGRKVnhFcFRvdWItMXAwdUpnT1k5dzhTOU1TSlJKUGR6Um0wdXhVdk5MaFlobEpPd05FSVkxNmhPRUlQRHhsSnVSVVJnMXEzckZkRUk1eU1jSWxfeDJMN3UwWFhnRGJvNFFIZTQ0?oc=5" target="_blank" rel="noopener">dev.ua</a> · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOWmR6WmRRN3BkVkxUWlA3Y3daZHpoWm96a2FFeGh4c3BhUmJhdTBmVnBjUm80bkw3SGtNcndadTA3RGhaREgxdlBrdXBQa1FLdDRXdG9OZFQwRzlzOFRuVTR6a2VRYnZ3aUFTRWVHUnZDLTZSWkNWLWQyUU1UMHBvcGdSamNoeFZJQnZKbDB1dy03dHJMYnNoalhvNA?oc=5" target="_blank" rel="noopener">The American Bazaar</a> · <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNN1UwRlVkeEpCbkVSSnNmTURPWXF6UVp1S3hXMjhvWmhXMTFRcTFtVFBvbjJNcVpYRUxKNzBJVnVmTVdtUFFwcXktMXhyYmVvY1BXZWNfNlB1SnJhZUl5U3dva2JFR05Oa1hiSksxeHVPZ1lkak02Um5lX3NjaUF5WEZlU0lUU2VFaDhpZW96RHd2WVFFTDd6Vy1EZHk5TDFQay1HakJaUGZwaG1SQlZwQnlR?oc=5" target="_blank" rel="noopener">TechStory</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI coding agent</dt><dd>An AI tool that can write, fix, or improve software code, sometimes carrying out several steps on its own rather than just suggesting one line at a time.</dd></div><div><dt>Acquisition</dt><dd>When one company buys another outright, as SpaceX reportedly did with Cursor for $60 billion, taking full ownership and control.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>AI coding tools are reshaping software engineering careers — being fluent with tools like Cursor or Grok Build is becoming a practical, interview-relevant skill for junior developers.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating an export-control compliance check with a fake LLM response</h2>
+  <p class="src">Based on: <a href="#story-0">Jensen Huang testifies to Congress as Nvidia chip smuggling scandal deepens</a></p>
+  <p style="margin:0">Inspired by Nvidia&#39;s compliance troubles, here&#39;s a simplified example of how a company might use an LLM to flag risky chip shipments — using a fake response so it runs without an API key.</p>
+  <pre><code>import json
+
+# Pretend this is what an LLM API would return after we sent it a shipment description
+def fake_llm_response(shipment):
+    risky_countries = {&#34;China&#34;, &#34;Russia&#34;, &#34;North Korea&#34;}
+    flagged = shipment[&#34;destination&#34;] in risky_countries or shipment[&#34;reroute_count&#34;] &gt; 1
+    reason = &#34;High diversion risk: destination or routing looks suspicious&#34; if flagged else &#34;Low risk: shipment looks routine&#34;
+    return json.dumps({
+        &#34;flagged&#34;: flagged,
+        &#34;reason&#34;: reason,
+        &#34;tokens_used&#34;: 42
+    })
+
+shipments = [
+    {&#34;destination&#34;: &#34;Singapore&#34;, &#34;reroute_count&#34;: 2},
+    {&#34;destination&#34;: &#34;Germany&#34;, &#34;reroute_count&#34;: 0},
+]
+
+for s in shipments:
+    result = json.loads(fake_llm_response(s))
+    print(f&#34;Destination: {s[&#39;destination&#39;]} -&gt; Flagged: {result[&#39;flagged&#39;]} ({result[&#39;reason&#39;]})&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`fake_llm_response` stands in for a real API call — it returns a JSON string, just like a real LLM API would, but using simple rules instead of an actual model.</li><li>`risky_countries` is a set of destinations we&#39;d want extra scrutiny on, similar to real export control lists.</li><li>The function checks both the destination and how many times a shipment was rerouted, since multiple reroutes can indicate diversion risk, where goods are secretly redirected.</li><li>`json.loads` turns the JSON string back into a Python dictionary so we can read its fields, just as you would when parsing a real API response.</li><li>The loop prints a simple compliance verdict for each shipment, mimicking how a company might automate a first-pass risk check before human review.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Add a new shipment with destination &#39;China&#39; and reroute_count 0, then add a second risk rule that flags any shipment where the destination is missing from a list of &#39;approved_countries&#39; you define yourself.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re a junior compliance analyst and your manager asks you to explain why Nvidia&#39;s chip sales to a Singapore-based firm became a national security issue.</p>
+    <p class="ask">Which concept best explains the core concern about chips sold to Megaspeed potentially ending up in China?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Key man risk</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Diversion risk</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Credit spread</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Circular funding loop</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Diversion risk refers to goods being secretly redirected to a restricted destination, exactly the concern with chips sold to Singapore potentially reaching China. Key man risk is about over-reliance on one executive, which is a separate issue in the Huang story.</p>
+        <div class="chips"><span>Diversion risk</span><span>Export controls</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">In a team meeting, a colleague argues that the AI industry&#39;s trillion-dollar spending proves demand for AI is genuinely huge.</p>
+    <p class="ask">Based on the IMF&#39;s warning, what should you point out as a flaw in this reasoning?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Demand figures are always accurate because they come from public companies</span></button></li><li><button type="button" data-i="1"><b>B</b><span>A large share of the financing is circular and debt-backed, so some of that spending may not reflect independent real-world demand</span></button></li><li><button type="button" data-i="2"><b>C</b><span>AI companies never use debt to fund growth</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Credit spreads prove that lenders see no risk in AI lending</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The IMF specifically flagged that much of this financing is circular (companies funding each other) and heavily debt-backed, which can inflate the appearance of demand without matching real end-user revenue. The other options misstate or contradict the facts in the story.</p>
+        <div class="chips"><span>Circular funding loop</span><span>Systemic risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">A startup founder pitches you on an AI agent that automatically manages customers&#39; bank transfers without human approval, and asks if this needs regulatory sign-off.</p>
+    <p class="ask">Given the FCA&#39;s recent warning, what&#39;s the most accurate response?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>No, AI tools are never regulated because they&#39;re just software</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Possibly yes — agentic AI acting autonomously in financial services could fall within the FCA&#39;s regulatory perimeter</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Only hardware companies like Nvidia need regulatory approval</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Regulation only applies once the startup has raised a Series C round</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The FCA has explicitly warned that agentic AI making autonomous financial decisions could bring a firm under its regulatory oversight, regardless of funding stage. The other answers misunderstand how regulation works, which depends on activity, not company size or sector label.</p>
+        <div class="chips"><span>Agentic AI</span><span>Regulatory perimeter</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">An investor is deciding whether Decagon&#39;s reported $6 billion valuation makes sense compared to its last funding round.</p>
+    <p class="ask">What question should the investor ask first to sanity-check this jump in valuation?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Whether Decagon&#39;s revenue and customer growth justify the higher price, not just investor enthusiasm</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Whether Decagon has ever been acquired before</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Whether Decagon uses Nvidia GPUs</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Whether Decagon&#39;s CEO has given congressional testimony</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> A valuation should ultimately be grounded in business fundamentals like revenue growth and customer demand, not just investor excitement — especially relevant amid warnings about AI valuations being inflated. The other options are irrelevant distractors drawn from today&#39;s other stories.</p>
+        <div class="chips"><span>Valuation</span><span>Vertical AI</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition<a href="#story-7">see story</a></dt><dd>When one company buys another outright, as SpaceX reportedly did with Cursor for $60 billion, taking full ownership and control.</dd></div><div><dt>Agentic AI<a href="#story-5">see story</a></dt><dd>AI that doesn&#39;t just respond to questions but can take multi-step actions on its own, like an assistant that books a flight and pays for it without asking you each step.</dd></div><div><dt>AI coding agent<a href="#story-7">see story</a></dt><dd>An AI tool that can write, fix, or improve software code, sometimes carrying out several steps on its own rather than just suggesting one line at a time.</dd></div><div><dt>Capital expenditure (capex)<a href="#story-1">see story</a></dt><dd>Money spent on long-term assets like servers and buildings, as opposed to day-to-day running costs — AI firms are spending huge sums on this to build data centres.</dd></div><div><dt>Cash burn<a href="#story-1">see story</a></dt><dd>How much money a company spends beyond what it earns in a given period — if a company has $10bn in the bank and burns $45bn a year, it needs to raise more money well before the year is out.</dd></div><div><dt>Circular funding loop<a href="#story-3">see story</a></dt><dd>When money moves in a circle between related companies — for example, a chipmaker investing in a customer who then spends that money buying the chipmaker&#39;s own products — making demand look stronger than it really is.</dd></div><div><dt>Credit spread<a href="#story-4">see story</a></dt><dd>The extra interest rate a borrower pays above a safe benchmark rate, reflecting how risky lenders think the loan is — a wider spread means borrowing costs more.</dd></div><div><dt>Data centre lending<a href="#story-4">see story</a></dt><dd>Loans banks provide specifically to build or expand data centres, often secured against the value of the buildings and equipment inside.</dd></div><div><dt>Diversion risk<a href="#story-0">see story</a></dt><dd>The danger that goods sold to one buyer are secretly rerouted to a restricted destination, like chips sold to Singapore ending up in China.</dd></div><div><dt>Export controls<a href="#story-0">see story</a></dt><dd>Rules that stop companies from selling certain advanced technology, like top-tier AI chips, to specific countries for national security reasons.</dd></div><div><dt>GPU<a href="#story-2">see story</a></dt><dd>A graphics processing unit, a chip originally designed for video game graphics that turns out to be extremely good at the maths behind training and running AI models.</dd></div><div><dt>Hyperscaler<a href="#story-2">see story</a></dt><dd>A massive cloud computing company, like Amazon, Microsoft or Google, that runs enormous data centres and rents out computing power to others.</dd></div><div><dt>Key man risk<a href="#story-0">see story</a></dt><dd>The risk a business faces when it depends heavily on one individual, so that person&#39;s personal problems can destabilise the whole company.</dd></div><div><dt>Regulatory perimeter<a href="#story-5">see story</a></dt><dd>The boundary defining which firms and activities a regulator is legally allowed to oversee — if agentic AI counts as &#39;financial activity&#39;, the companies building it fall inside that boundary.</dd></div><div><dt>Systemic risk<a href="#story-3">see story</a></dt><dd>The danger that problems at one company or in one market spread widely enough to threaten the whole financial system, like dominoes falling.</dd></div><div><dt>Valuation<a href="#story-6">see story</a></dt><dd>An estimate of what a company is worth, often set by what investors are willing to pay for a stake in it during a funding round or acquisition talks.</dd></div><div><dt>Vertical AI<a href="#story-6">see story</a></dt><dd>AI products built for one specific industry or job, like customer support or legal contracts, rather than general-purpose tools like ChatGPT.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-02.html" aria-current="page">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li><li><a href="../archive/2026-11-03.html">2026-11-03</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
