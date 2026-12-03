@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Thursday 3 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Thursday 3 December 2026 · 16 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Jensen Huang admitted under oath that Nvidia chips had been diverted to China, a reversal from his earlier denials.</li><li>Anthropic&#39;s IPO closed up 17% at an $81.3 billion valuation, even as a widening AI debt selloff splits strong and weak borrowers.</li><li>Jeff Dean&#39;s new startup Discovery Loop raised a staggering $1.2 billion seed round, while Visa completed its BioCatch fraud-detection acquisition.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Jensen Huang admits under oath that Nvidia chips reached China</a></li><li><a href="#story-1">AWS lets Anthropic&#39;s Claude run inside customers&#39; own data centres</a></li><li><a href="#story-2">Bernie Sanders declares AI a &#39;national emergency&#39; on the Senate floor</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Anthropic shares jump 17% in debut after record $81.3 billion IPO</a></li><li><a href="#story-4">AI debt selloff splits borrowers into haves and have-nots</a></li><li><a href="#story-5">Ray Dalio warns on AI debt, says gold offers protection</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Jeff Dean&#39;s Discovery Loop raises $1.2 billion seed round</a></li><li><a href="#story-7">Visa completes acquisition of fraud-detection firm BioCatch</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Jensen Huang admits under oath that Nvidia chips reached China</h3>
+    <p class="standfirst">After nearly 12 hours of closed-door questioning, the Nvidia boss reversed his earlier denials of chip diversion, prompting fresh scrutiny of his ties to the White House.</p>
+    <div class="body"><p>Nvidia CEO Jensen Huang told members of Congress on Tuesday that he now accepts some of the company&#39;s chips were diverted to China, a striking reversal from his previous insistence that reports of chip smuggling were &#34;fake news.&#34; The admission came during more than 11 hours of closed-door testimony before the House Foreign Affairs Committee and the House Select Committee on China.</p><p>Lawmakers have long worried that powerful AI chips, which the U.S. restricts from sale to China over national security concerns, were ending up there anyway through intermediaries. One focus of the hearing was Megaspeed, a Singapore-based cloud computing firm and Nvidia customer that lawmakers suspect routed restricted chips to China, something Huang said he had no knowledge of. Huang has repeatedly argued that keeping Nvidia chips available to Chinese buyers, within legal limits, prevents homegrown Chinese rivals from filling the gap.</p><p>The hearing also touched on Huang&#39;s brief removal as CEO following an admitted affair, his reinstatement just days later, and claims that Vice President JD Vance personally pressured Nvidia&#39;s board to bring him back. Secretary of State Marco Rubio said Nvidia had promised to cooperate fully with any investigation into the diversions. Huang faces a further, public hearing before the Senate Banking Committee, where the political pressure over America&#39;s AI chip dominance looks set to intensify.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html" target="_blank" rel="noopener">Tech</a> · <a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1048495/jensen-huang-donald-trump-ai-politics" target="_blank" rel="noopener">The Verge</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls (reminder)</dt><dd>These are government rules banning the sale of certain advanced technology, like top-tier AI chips, to specific countries for security reasons. Nvidia&#39;s most powerful chips are restricted from sale to China under US export controls.</dd></div><div><dt>Diversion risk (reminder)</dt><dd>This is the danger that a product sold legally to one buyer secretly ends up with a banned buyer instead. Here, chips sold to a Singapore firm may have been rerouted to China.</dd></div><div><dt>Closed-door hearing</dt><dd>A closed-door hearing is a congressional questioning session held privately, without press or public access, often used for sensitive national security topics; the transcript may later be summarised by lawmakers, as happened here.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This affects anyone working in chip supply chains, compliance, or trade law, where demand for export-control expertise is rising fast. In an interview, you could note how this story shows the tension between commercial incentives and national security rules in the AI hardware industry.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>AWS lets Anthropic&#39;s Claude run inside customers&#39; own data centres</h3>
+    <p class="standfirst">Amazon&#39;s AI Factories service will host Claude on-premises for the first time, as AWS races Microsoft and Google for security-conscious enterprise clients.</p>
+    <div class="body"><p>Amazon Web Services and Anthropic announced at AWS&#39;s re:Invent conference that Claude will become available for the first time to run inside a customer&#39;s own data centre, rather than only in Amazon&#39;s cloud. The offering goes through AWS&#39;s AI Factories service, a fully managed system that brings AWS&#39;s cloud software, chips and databases into an organisation&#39;s own premises while the customer supplies the building and the power.</p><p>This matters because many banks, governments and defence contractors cannot legally or practically put sensitive data into a shared public cloud. AWS says a new version of its Nitro security hardware isolates each customer&#39;s workload so tightly that neither AWS nor Anthropic can see or reuse the customer&#39;s prompts, outputs or files. Alongside this, AWS and Anthropic are launching Claude Managed Agents for Bedrock, letting businesses run Claude-powered software agents entirely within their own infrastructure.</p><p>For Anthropic, the deal opens doors that a closed, proprietary model normally can&#39;t reach, since many security-sensitive enterprises have been turning to open-weight models they can run themselves rather than trust an outside AI lab. By guaranteeing data stays private, Anthropic hopes to win over customers who would otherwise never touch a cloud-hosted model, deepening its commercial relationship with Amazon in the process.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO?oc=5" target="_blank" rel="noopener">GeekWire</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>On-premises deployment</dt><dd>This means running software on a company&#39;s own physical servers rather than on an outside provider&#39;s cloud. It&#39;s like keeping your money in a safe at home instead of a bank vault you don&#39;t control.</dd></div><div><dt>Context exhaust (reminder)</dt><dd>This refers to the prompts, documents and outputs a user feeds into an AI system, which a provider could otherwise collect and reuse to improve its own models. AWS says its new security hardware stops Amazon or Anthropic from harvesting this data.</dd></div><div><dt>Open-weight model (reminder)</dt><dd>An open-weight model is one whose internal parameters are published so anyone can download and run it on their own hardware, unlike a closed model accessed only via a paid API.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This creates demand for engineers who understand both cloud infrastructure and AI deployment, especially in regulated sectors like banking and defence. In an interview, you could mention this as an example of how AI labs monetise trust and data privacy, not just raw model performance.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Bernie Sanders declares AI a &#39;national emergency&#39; on the Senate floor</h3>
+    <p class="standfirst">The senator urged Congress to pause advanced AI development and ban superintelligence, citing warnings from top AI scientists.</p>
+    <div class="body"><p>Senator Bernie Sanders used a Senate floor speech on Wednesday to call artificial intelligence a national emergency, warning that the technology is being developed &#34;without even the most basic safeguards.&#34; His remarks came the same week Nvidia&#39;s Jensen Huang faced hours of congressional questioning over chip diversion to China, keeping AI squarely in Washington&#39;s spotlight.</p><p>Sanders quoted AI pioneers Yoshua Bengio and Geoffrey Hinton, both credited with foundational work on the technology, who have warned it carries a significant chance of severely harming humanity. He also cited researchers who left major AI labs over safety concerns, and noted that AI leaders including Anthropic&#39;s Dario Amodei and OpenAI&#39;s Sam Altman and Greg Brockman recently said publicly that the industry needs to slow down. Altman and Brockman wrote this week that frontier labs should be willing to commit to never building superintelligence if it means surrendering human control.</p><p>Sanders pointed to local ballot measures as evidence of public unease, noting that of 47 AI data centre votes held this year, only one favoured development. He said he plans to work with colleagues on legislation pausing advanced AI research and banning the pursuit of superintelligence, though he did not specify how such a pause would work or whether it could succeed given AI development is a global, not just American, race.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNc0ZITV9oS3NaTVpocERhVlFyMVBncU9EWTN2NTQ5WFZfM2J2MjgwU2M5TjAtR2Y3dXVTUmZOLTV1cmM2YmVOeU1tdUhrYlZLenZ1VXpJbF9tVk9Hdy1sV0c2TUlBM0lvVXNjVFFNMkg4VzJnMUhkUE5OYVkwOC1VaWNyaVJrWkdLYVpMbkg1b1ZNWUZNWVhxaEp0WEwtT0xESGRuV0dYWHdCQdIBrwFBVV95cUxPTFBpMkttTWUyaWctUm1aRE1KckVpREJzMTJ2SmtaajRFSnVUZTY2VThVMmxoQVExQkpKR2JYcFdqd1RSR2M2Rzh4WnBrSUcyRjQzcVlzOEQ4VU85TW11bTdpektZZWVoM2hZR2ZGc0xKUkYyZzNXUnJncGZiOW1WaG05OS13NWt6XzJUU21nOW1Gb09pV3h3RS1aajQ0V29Kb2RBU0ZvQzg0aFJDMzZr?oc=5" target="_blank" rel="noopener">Al Jazeera</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AGI vs superintelligence (reminder)</dt><dd>AGI usually means AI that matches human-level ability across most tasks, while superintelligence means AI that would far exceed human intelligence. Sanders is specifically calling for a ban on pursuing the latter.</dd></div><div><dt>Frontier AI lab (reminder)</dt><dd>This term refers to companies, like OpenAI, Anthropic or Google DeepMind, that build the most advanced, largest AI models available. These labs set the pace that smaller companies try to follow.</dd></div><div><dt>Regulatory moratorium</dt><dd>A moratorium is a temporary official ban or pause on an activity. Sanders is calling for a moratorium on advanced AI development until safeguards are in place, similar to pauses sometimes used for new drugs or nuclear technology.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Policy debates like this shape future regulation that AI, fintech and compliance professionals will need to navigate, so understanding the arguments on both sides is valuable in interviews. It also links directly to today&#39;s Huang hearing story, showing how safety and security concerns are converging in Congress this week.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Anthropic shares jump 17% in debut after record $81.3 billion IPO</h3>
+    <p class="standfirst">The AI lab&#39;s stock market listing closed sharply higher on its first day of trading, marking one of the largest AI initial public offerings to date.</p>
+    <div class="body"><p>Anthropic completed its initial public offering this week at a valuation of $81.3 billion, reportedly a record for an AI company going public. Shares closed their first day of trading up 17%, suggesting strong investor demand for exposure to the company behind the Claude family of AI models.</p><p>An IPO is the process by which a private company sells shares to the public for the first time, allowing ordinary investors to buy a stake and giving the company access to a fresh pool of capital. A 17% first-day jump, often called a &#34;pop,&#34; typically means the shares were priced below what investors were willing to pay, a common but costly outcome for companies trying to raise money efficiently.</p><p>The listing lands amid intense investor appetite for AI stocks but also growing nervousness about how the industry&#39;s enormous spending is being financed, as seen in today&#39;s reporting on a widening divide in AI debt markets. Anthropic&#39;s strong debut suggests public markets remain enthusiastic about frontier AI labs, even as questions persist about the long-term economics of running and training ever-larger models.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1hQ0o5VUdFaE1aVWZsdWNzNjRYbWhLd1E3d0hMb2hReDFjZVRnLV9zTG12WnNidTZTLUpZdEJuY2k4OWlFbS1ydnF0T2ZGTHVVeUlEVk5qclItN2g2eXVBRDZiMWw2SE9wang4czcyaWR3d01IYTlFMU0wbXlEY0E?oc=5" target="_blank" rel="noopener">JournalArta</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>IPO (reminder)</dt><dd>An IPO, or initial public offering, is when a private company first sells shares to public investors on a stock exchange. It turns private ownership stakes into tradeable public shares.</dd></div><div><dt>First-day pop</dt><dd>A first-day pop is the jump in a stock&#39;s price on its opening day of trading compared with its IPO price. A 17% pop means investors paid 17% more by the end of the day than the company&#39;s shares were initially sold for.</dd></div><div><dt>Valuation (reminder)</dt><dd>Valuation is an estimate of what a whole company is worth, usually calculated as share price multiplied by the number of shares. Anthropic&#39;s $81.3 billion valuation reflects what investors collectively believe the company is worth at IPO.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding IPO pricing and pops is core knowledge for anyone eyeing roles in investment banking, equity research or venture capital. It&#39;s also a good talking point linking to the AI debt story below, since public equity enthusiasm doesn&#39;t always match the risk appetite in debt markets.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>AI debt selloff splits borrowers into haves and have-nots</h3>
+    <p class="standfirst">A sharp pullback in AI-linked debt markets is reportedly separating well-backed borrowers from weaker ones struggling to raise financing.</p>
+    <div class="body"><p>A selloff in bonds and loans linked to AI companies is reportedly widening the gap between strong borrowers, who can still raise debt cheaply, and weaker ones who are finding it harder and more expensive to borrow. Multiple outlets reported this divide emerging this week, though specific figures on the scale of the selloff were not detailed.</p><p>Much of the huge capital spending behind AI, on chips, data centres and energy, has been funded partly through debt rather than pure equity investment. When investors start worrying about whether that spending will pay off, they demand a higher interest rate, known as a wider credit spread, to compensate for the extra risk, particularly from companies seen as less financially secure.</p><p>The reported divide suggests investors are becoming more selective about which AI bets they trust with borrowed money, even as equity markets like Anthropic&#39;s IPO remain enthusiastic. If this bifurcation continues, it could squeeze smaller or less-established AI infrastructure players out of debt markets altogether, forcing them to rely more heavily on equity funding or venture capital instead.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOR3FzcWtTSmFjUzRQV2tLQ0ViU1RnSmNESnpWbndYUkd0VEhIeEtKMVJreG96WkNidFRYQndMQ3g4Y0xwcUIwSk5ncU1KX1VaMFUzbGdpZ0ppN043Y2lnWE1VcnJ0ZTZaWWRWemxYYTVxLTlDR2s3N0FPYzNCTjBlVU1qWkZ6YUItUmQ3WUhPTV9oa0ctT0JvSWEtRm40TTNlNkVqclM3dWFTU1V6ZHIxUXpydlpiUQ?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9IME9wX1g2bHVwNWZxeERMazNMbGpmM0pQaHU4eDJjdFQ5bkVDYjNTZkJ2NFJyOHhIYlFsY2JWdDBaakpZcExxSFpOeVBwLXVlZWM5ZFpud3F5eXc0ZHpmUXJiUUx5RWxZenhPTg?oc=5" target="_blank" rel="noopener">Crypto Briefing</a> · <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFByOXoxeV9mNEZIMjJuU2VTeGtJZFF5Rzd1S3NudFZiRFU2R2ZsMmk0Mllfa3BzVTJ0QnRyVFRfUVA1Sm9nY2wtUE10cjJ4TUtQVnhRY3l6UWRLdw?oc=5" target="_blank" rel="noopener">www.tokenpost.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Credit spread (reminder)</dt><dd>A credit spread is the extra interest rate a borrower must pay above a safe benchmark rate, reflecting how risky lenders think the loan is. A wider spread means investors see more risk and demand more compensation.</dd></div><div><dt>Leverage (reminder)</dt><dd>Leverage means funding spending with borrowed money rather than cash on hand. It can boost returns when things go well but magnifies losses if a company can&#39;t pay its debts.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Credit market stress in AI financing is a key early-warning sign for anyone working in fixed income, risk analysis or corporate finance. Being able to explain why a widening credit spread signals rising risk is a strong answer to interview questions about market conditions.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Ray Dalio warns on AI debt, says gold offers protection</h3>
+    <p class="standfirst">The billionaire investor reportedly flagged risks building up in AI-related borrowing and suggested gold as a hedge.</p>
+    <div class="body"><p>Billionaire investor Ray Dalio has reportedly warned about rising risks tied to debt used to finance the AI boom, and argued that gold is a sensible way for investors to protect themselves. Details beyond this warning were not confirmed in available reporting.</p><p>Dalio has long been known for arguing that heavily indebted economic booms eventually face a reckoning, and that gold historically holds its value when confidence in riskier assets, like debt-fuelled growth stories, wavers. His comments arrive the same week reports surfaced of a selloff in AI-linked debt markets splitting strong borrowers from weaker ones.</p><p>While Dalio&#39;s specific predictions were not detailed in the reporting, his warning adds a prominent voice to growing scrutiny of how the AI industry&#39;s enormous capital spending is being financed, and whether investors are adequately pricing the risk involved.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOZUhoM2JSUjlhMHk0RkR5VVJ6a3BJaG0xcFpMaXZ0b2FOc3o0UDFZdXpoQW0zNGt5eHpjdGRPSEtCS25xYVBXU0pVNk4xaGpwNkhCWFlfbm90U254ZVd6YmJKMk0yV2pGM29fSF9IdWRfMHUwNzRndllGbjJxbVptZg?oc=5" target="_blank" rel="noopener">Observer</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Safe-haven asset</dt><dd>A safe-haven asset is something investors buy when they&#39;re worried about riskier markets, because it tends to hold or increase its value during turmoil. Gold is the classic example, often rising when stocks or bonds fall.</dd></div><div><dt>AI debt (reminder)</dt><dd>This refers to the loans and bonds companies take out specifically to fund AI infrastructure like data centres and chips. If AI revenue doesn&#39;t grow as expected, repaying this debt becomes harder.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Knowing how prominent investors read debt and risk cycles helps you discuss macro trends in interviews for finance roles, and connects directly to today&#39;s story on the AI debt selloff.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Jeff Dean&#39;s Discovery Loop raises $1.2 billion seed round</h3>
+    <p class="standfirst">The startup from Google&#39;s former chief scientist secured an unusually large seed round to build AI for science and engineering.</p>
+    <div class="body"><p>Discovery Loop, a new startup co-founded by Jeff Dean, Google&#39;s former chief scientist, has raised $1.2 billion in seed funding, according to multiple reports. The round&#39;s size is extraordinary for a seed stage, the earliest formal round of startup financing, typically reserved for small amounts of capital before a company has much to show investors.</p><p>Dean spent decades at Google leading major AI research efforts before departing to start this new venture, which reports describe as aiming to build AI tools for scientific and engineering discovery. The scale of the raise reflects how much investor appetite exists for AI talent with a strong track record, even at the very earliest stage of a company&#39;s life.</p><p>The deal underscores a broader pattern in AI funding this year, where investors are willing to commit enormous sums based on a founder&#39;s reputation and vision rather than existing products or revenue. It also raises questions about how such funds will be deployed, and whether seed-stage valuations in AI are becoming detached from traditional startup financing norms.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxObGJWYjBlSW5mNlFiVmp6TG43eXlnVUdXSXdwOXM3MDhKUGs5T1RPbUthdF9SenhaR2dwVmdyN1FoNHcxMTlfRWtKV0p5bU5ieU1vM2ItYjZ1OUowdjdtc2RKTnhDUXVtMlBNR2kzdEszbnl4cFF0MUxnYkJfbTJJNjJrQWxJRVJLN0ZZemkwTE11MDhfTHI4YUpNVUpLNUU?oc=5" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPc2ZGZ3B2LWY0M3RSVTU2aUVzVmV0OE9wMXV2dnpnMkRKMXpSal9vLUxLMVBvSHJQQVJPNnJfYWJSY05LY0JtOHB1NGxwUVlFd1dzZjE3Q1Ytcmx1cnlXaW9ST0h3N1BvaklJUEFjS2pQRTZXVHZiQXplMU9ieG5HR01MNUhvVWlFNGtHZUhwQzVhZnA3d0E3YW9zMHlrT2tGWTdZODRLUHdSTkM4TFhZNDVIa0lrcHJDcE1FMGdUQkY2X3c3X3c?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQZ21lcWlVS1pUVjdVcXNwOWhuOUZWSzh0TVNUeGc2dVdVQzc3a3ZVbm85RzkyZVdxbFJrX2RYRnJJSkc5aDJ2QzRfUzBwMEdGRFVnWGcyMUJ6dHBSZzBPLVA2RlRyenY5RGhSbHhpSUVsb0JwamlqZFBLMlk0MHpJeHVQRjRfMGdBenVyLQ?oc=5" target="_blank" rel="noopener">Tech in Asia</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Seed round</dt><dd>A seed round is usually the first official round of outside investment a startup raises, often used to build an initial product and team. Seed rounds are typically in the low millions, making a $1.2 billion seed round unusually large.</dd></div><div><dt>Valuation (reminder)</dt><dd>Valuation estimates what a company is worth based on what investors are willing to pay for a stake in it. A huge seed round like this implies investors are assigning the startup an enormous valuation before it has shipped a product.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This signals how much capital is chasing elite AI research talent even pre-product, which is useful context if you&#39;re considering a career move into an AI research startup. It&#39;s a good interview talking point about how founder reputation can substitute for traditional financial metrics in early fundraising.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Visa completes acquisition of fraud-detection firm BioCatch</h3>
+    <p class="standfirst">The payments giant finalised its purchase of BioCatch to strengthen defences against financial fraud.</p>
+    <div class="body"><p>Visa has completed its acquisition of BioCatch, a company specialising in detecting fraud through behavioural analysis, according to reporting this week. The deal brings BioCatch&#39;s fraud-detection technology directly under Visa&#39;s ownership.</p><p>BioCatch is known for behavioural biometrics, a technique that analyses patterns like how someone types, swipes or moves a mouse to detect whether an account is being used by its genuine owner or a fraudster. This differs from traditional biometrics like fingerprints, instead relying on subtle behavioural signals collected continuously during use.</p><p>By folding BioCatch into its operations, Visa is expanding its fraud-prevention capabilities at a time when payment fraud, including AI-assisted scams, is a growing concern for banks and card networks. The move reflects a broader trend of payment companies acquiring specialised security and fraud-detection firms rather than building such technology entirely in-house.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQY2t5ZjMzZU13UlBpREhoSzBXMmsxcVVBT0xxSGppbUx0MWNpX2lyakY5YnF1eEdabV9ITV92M3I2Ql9KYVc0bnRLSmU4cl9yVkZFcVJIaENZVUIxN2ZJWHBnOTUyY1lOdVJlcmgxR3l2RGRBUVJveWFOeDVaYW5EWWozbWpORG5MbzQ4YXM1Y085NkZwRTZSWUM2eTFjVGZVbTZxM1ctQUNRei03YUM5bW9yeTRSazN6eWpod04yd1Q4dWw0UHJLbVhEb2U?oc=5" target="_blank" rel="noopener">The Paypers</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acquisition (reminder)</dt><dd>An acquisition is when one company buys another, taking full ownership and usually folding its technology, staff or products into its own operations.</dd></div><div><dt>Behavioural biometrics</dt><dd>Behavioural biometrics identifies people by how they act, such as typing rhythm or scrolling style, rather than by physical traits like fingerprints. For example, if an account suddenly types far faster than usual, that pattern change can flag possible fraud.</dd></div><div><dt>Fraud detection</dt><dd>Fraud detection refers to systems that spot suspicious activity, such as unusual transactions or logins, to stop financial crime before it causes losses. Many systems now use machine learning to flag patterns that look different from a customer&#39;s normal behaviour.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Payments and fraud-prevention roles are growing fast as AI-driven fraud increases, making tools like behavioural biometrics a useful topic to understand for fintech interviews. It also shows how major payment networks are buying specialised AI security startups rather than building everything themselves.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating an LLM API call with a fake Claude response</h2>
+  <p class="src">Based on: <a href="#story-1">AWS lets Anthropic&#39;s Claude run inside customers&#39; own data centres</a></p>
+  <p style="margin:0">Today&#39;s story about Claude running inside AWS data centres is a good excuse to look at how software actually talks to an LLM. Real API calls need an internet connection and an API key, so here we fake the response to show the shape of the data without needing either.</p>
+  <pre><code>import json
+
+# Pretend this came back from a real LLM API call
+fake_api_response = {
+    &#34;id&#34;: &#34;msg_01&#34;,
+    &#34;model&#34;: &#34;claude-on-prem&#34;,
+    &#34;usage&#34;: {&#34;input_tokens&#34;: 42, &#34;output_tokens&#34;: 18},
+    &#34;content&#34;: [
+        {&#34;type&#34;: &#34;text&#34;, &#34;text&#34;: &#34;Running on-premises keeps your prompts private.&#34;}
+    ]
+}
+
+def call_llm(prompt: str) -&gt; dict:
+    &#34;&#34;&#34;Pretend to send a prompt to an LLM and get JSON back.&#34;&#34;&#34;
+    print(f&#34;Sending prompt: {prompt!r}&#34;)
+    return fake_api_response
+
+response = call_llm(&#34;Why would a bank want an on-premises AI model?&#34;)
+
+reply_text = response[&#34;content&#34;][0][&#34;text&#34;]
+tokens_used = response[&#34;usage&#34;][&#34;input_tokens&#34;] + response[&#34;usage&#34;][&#34;output_tokens&#34;]
+
+print(&#34;Model replied:&#34;, reply_text)
+print(&#34;Total tokens used:&#34;, tokens_used)
+print(json.dumps(response, indent=2))</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`fake_api_response` is a Python dictionary shaped like a real LLM API response, with an id, model name, token usage and the actual text reply nested inside a list called `content`.</li><li>`call_llm` is a function that stands in for a real network request; in production this would use a library like `requests` to send the prompt to a server and get JSON back.</li><li>`response[&#34;content&#34;][0][&#34;text&#34;]` digs into the nested dictionary and list to pull out just the reply text, which is how you&#39;d extract the useful part of a real API response.</li><li>`tokens_used` adds input and output tokens together; tokens are the chunks of text (often parts of words) that LLMs are priced and measured by, so this number matters for cost tracking.</li><li>`json.dumps(response, indent=2)` prints the whole response neatly formatted, which is useful for debugging what an API actually sent back.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change the prompt text, add a second fake response with a different `output_tokens` value, and write a few lines that calculate the total cost if each token costs $0.00002.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a team meeting at a bank discussing whether to let a vendor&#39;s AI model run in the bank&#39;s own data centre instead of the vendor&#39;s cloud.</p>
+    <p class="ask">Why might the on-premises option, like AWS&#39;s AI Factories hosting Claude, appeal to a regulated bank?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It guarantees the model will never hallucinate</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It keeps sensitive prompts and data from being seen by the model provider, reducing context exhaust risk</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It makes the AI model open-weight automatically</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It removes the need for any GPUs</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> On-premises deployment with strong isolation, like AWS&#39;s Nitro hardware, stops the provider from collecting prompts or outputs as context exhaust. It doesn&#39;t eliminate hallucination risk or change whether a model&#39;s weights are open, and it still requires chips to run on.</p>
+        <div class="chips"><span>On-premises deployment</span><span>Context exhaust</span><span>Open-weight model</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">During a first-week orientation at a bank&#39;s fixed income desk, your manager points out a widening gap in yields between strong and weak AI companies&#39; bonds.</p>
+    <p class="ask">What does a wider credit spread on a weaker AI borrower&#39;s bonds signal?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Investors think the company&#39;s bonds are now completely risk-free</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Investors demand more compensation because they see higher risk of default</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The company&#39;s stock price has definitely fallen</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The bond has a shorter time to maturity</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> A wider credit spread means lenders require extra interest to compensate for perceived higher risk, exactly what&#39;s happening to weaker AI borrowers in the reported debt selloff. It says nothing directly about maturity or stock price, and it&#39;s the opposite of being risk-free.</p>
+        <div class="chips"><span>Credit spread</span><span>Leverage</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">A founder pitches you, an early-stage investor, explaining that their seed round values the company at $1 billion before they have a finished product.</p>
+    <p class="ask">Which recent news story best illustrates that very large, reputation-driven seed rounds are becoming more common in AI?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Visa&#39;s acquisition of BioCatch</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Jeff Dean&#39;s Discovery Loop raising a $1.2 billion seed round</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Anthropic&#39;s IPO pop of 17%</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Bernie Sanders&#39; Senate floor speech</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Discovery Loop&#39;s $1.2 billion seed round, driven largely by Jeff Dean&#39;s reputation rather than existing products, is the clearest example of this trend. The other stories concern an acquisition, a public listing, and a political speech, not seed-stage fundraising.</p>
+        <div class="chips"><span>Seed round</span><span>Valuation</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">In a congressional staffer briefing, you&#39;re asked to summarise why Jensen Huang&#39;s testimony was politically significant.</p>
+    <p class="ask">What made Huang&#39;s testimony notable according to lawmakers?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>He confirmed Nvidia had never sold any chips to Chinese customers</span></button></li><li><button type="button" data-i="1"><b>B</b><span>He reversed his earlier denials and admitted some chips had been diverted to China</span></button></li><li><button type="button" data-i="2"><b>C</b><span>He announced Nvidia would stop selling chips to China entirely</span></button></li><li><button type="button" data-i="3"><b>D</b><span>He revealed Nvidia&#39;s chips were immune to export controls</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Huang&#39;s admission that some chips had reached China directly contradicted his earlier denials, which lawmakers flagged as significant. He did not claim total compliance, announce a full China sales halt, or claim immunity from export rules.</p>
+        <div class="chips"><span>Diversion risk</span><span>Export controls</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition (reminder)<a href="#story-7">see story</a></dt><dd>An acquisition is when one company buys another, taking full ownership and usually folding its technology, staff or products into its own operations.</dd></div><div><dt>AGI vs superintelligence (reminder)<a href="#story-2">see story</a></dt><dd>AGI usually means AI that matches human-level ability across most tasks, while superintelligence means AI that would far exceed human intelligence. Sanders is specifically calling for a ban on pursuing the latter.</dd></div><div><dt>AI debt (reminder)<a href="#story-5">see story</a></dt><dd>This refers to the loans and bonds companies take out specifically to fund AI infrastructure like data centres and chips. If AI revenue doesn&#39;t grow as expected, repaying this debt becomes harder.</dd></div><div><dt>Behavioural biometrics<a href="#story-7">see story</a></dt><dd>Behavioural biometrics identifies people by how they act, such as typing rhythm or scrolling style, rather than by physical traits like fingerprints. For example, if an account suddenly types far faster than usual, that pattern change can flag possible fraud.</dd></div><div><dt>Closed-door hearing<a href="#story-0">see story</a></dt><dd>A closed-door hearing is a congressional questioning session held privately, without press or public access, often used for sensitive national security topics; the transcript may later be summarised by lawmakers, as happened here.</dd></div><div><dt>Context exhaust (reminder)<a href="#story-1">see story</a></dt><dd>This refers to the prompts, documents and outputs a user feeds into an AI system, which a provider could otherwise collect and reuse to improve its own models. AWS says its new security hardware stops Amazon or Anthropic from harvesting this data.</dd></div><div><dt>Credit spread (reminder)<a href="#story-4">see story</a></dt><dd>A credit spread is the extra interest rate a borrower must pay above a safe benchmark rate, reflecting how risky lenders think the loan is. A wider spread means investors see more risk and demand more compensation.</dd></div><div><dt>Diversion risk (reminder)<a href="#story-0">see story</a></dt><dd>This is the danger that a product sold legally to one buyer secretly ends up with a banned buyer instead. Here, chips sold to a Singapore firm may have been rerouted to China.</dd></div><div><dt>Export controls (reminder)<a href="#story-0">see story</a></dt><dd>These are government rules banning the sale of certain advanced technology, like top-tier AI chips, to specific countries for security reasons. Nvidia&#39;s most powerful chips are restricted from sale to China under US export controls.</dd></div><div><dt>First-day pop<a href="#story-3">see story</a></dt><dd>A first-day pop is the jump in a stock&#39;s price on its opening day of trading compared with its IPO price. A 17% pop means investors paid 17% more by the end of the day than the company&#39;s shares were initially sold for.</dd></div><div><dt>Fraud detection<a href="#story-7">see story</a></dt><dd>Fraud detection refers to systems that spot suspicious activity, such as unusual transactions or logins, to stop financial crime before it causes losses. Many systems now use machine learning to flag patterns that look different from a customer&#39;s normal behaviour.</dd></div><div><dt>Frontier AI lab (reminder)<a href="#story-2">see story</a></dt><dd>This term refers to companies, like OpenAI, Anthropic or Google DeepMind, that build the most advanced, largest AI models available. These labs set the pace that smaller companies try to follow.</dd></div><div><dt>IPO (reminder)<a href="#story-3">see story</a></dt><dd>An IPO, or initial public offering, is when a private company first sells shares to public investors on a stock exchange. It turns private ownership stakes into tradeable public shares.</dd></div><div><dt>Leverage (reminder)<a href="#story-4">see story</a></dt><dd>Leverage means funding spending with borrowed money rather than cash on hand. It can boost returns when things go well but magnifies losses if a company can&#39;t pay its debts.</dd></div><div><dt>On-premises deployment<a href="#story-1">see story</a></dt><dd>This means running software on a company&#39;s own physical servers rather than on an outside provider&#39;s cloud. It&#39;s like keeping your money in a safe at home instead of a bank vault you don&#39;t control.</dd></div><div><dt>Open-weight model (reminder)<a href="#story-1">see story</a></dt><dd>An open-weight model is one whose internal parameters are published so anyone can download and run it on their own hardware, unlike a closed model accessed only via a paid API.</dd></div><div><dt>Regulatory moratorium<a href="#story-2">see story</a></dt><dd>A moratorium is a temporary official ban or pause on an activity. Sanders is calling for a moratorium on advanced AI development until safeguards are in place, similar to pauses sometimes used for new drugs or nuclear technology.</dd></div><div><dt>Safe-haven asset<a href="#story-5">see story</a></dt><dd>A safe-haven asset is something investors buy when they&#39;re worried about riskier markets, because it tends to hold or increase its value during turmoil. Gold is the classic example, often rising when stocks or bonds fall.</dd></div><div><dt>Seed round<a href="#story-6">see story</a></dt><dd>A seed round is usually the first official round of outside investment a startup raises, often used to build an initial product and team. Seed rounds are typically in the low millions, making a $1.2 billion seed round unusually large.</dd></div><div><dt>Valuation (reminder)<a href="#story-6">see story</a></dt><dd>Valuation estimates what a company is worth based on what investors are willing to pay for a stake in it. A huge seed round like this implies investors are assigning the startup an enormous valuation before it has shipped a product.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-03.html" aria-current="page">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li><li><a href="../archive/2026-11-06.html">2026-11-06</a></li><li><a href="../archive/2026-11-05.html">2026-11-05</a></li><li><a href="../archive/2026-11-04.html">2026-11-04</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
