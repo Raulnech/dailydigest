@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Sunday 6 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Sunday 6 December 2026 · 13 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Chinese firms are reportedly spending billions to access top-tier AI chips sitting in US data centres rather than buying them outright, raising fresh questions about whether export controls actually work.</li><li>CoreWeave has arranged up to $4.5 billion in debt backed by its Meta contracts, the latest sign that AI infrastructure financing is leaning hard on hyperscaler revenue as collateral.</li><li>Model ML&#39;s $250 million raise at a $1.5 billion valuation shows investors still chasing vertical AI bets even as voices like Franklin Templeton&#39;s Jenny Johnson warn that AI debt structures are getting too complex to read clearly.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Chinese Firms Reportedly Spend Billions Renting US-Based Nvidia Chips</a></li><li><a href="#story-1">Nvidia Chips Reportedly Trained Chinese Satellite AI Tied to Iranian Strikes</a></li><li><a href="#story-2">Naver and Kakao Plan 2026 AI Agent Launches to Challenge OpenAI and Meta</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">CoreWeave Arranges Up to $4.5bn Loan Backed by Meta Contracts</a></li><li><a href="#story-4">Franklin Templeton&#39;s Jenny Johnson Flags &#39;Very Complex&#39; AI Debt</a></li><li><a href="#story-5">Stripe and HSBC Launch Tap to Pay for UK Small Businesses</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Model ML Raises $250m at $1.5bn Valuation to Automate Banking Spreadsheets</a></li><li><a href="#story-7">Capital One Quietly Acquires AI Travel Startup Outfit Labs</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Chinese Firms Reportedly Spend Billions Renting US-Based Nvidia Chips</h3>
+    <p class="standfirst">Experts say companies are paying for remote access to top-tier chips inside American data centres rather than buying them outright, a possible workaround to export bans.</p>
+    <div class="body"><p>Experts told NBC News that Chinese companies are spending billions of dollars to access some of the most powerful AI chips available, not by importing the hardware but by renting computing time on chips physically located in US data centres.</p><p>Washington has barred the direct sale of Nvidia&#39;s most advanced chips to China, aiming to slow the country&#39;s progress in training cutting-edge AI models. But renting remote access to chips that never leave US soil sits in a greyer area of the rules, and experts say it is becoming a popular route.</p><p>The report raises questions about how effective current export controls really are, and whether regulators will move to close this loophole. Expect scrutiny of cloud providers&#39; customer vetting to intensify.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPaHFvdDFWVC1WNXUwR2hxMzA1MDFJMXQ5MDUyeTk1aHMzMnc5Um1hSDR0RjFPQTZScWpRaEw2Tms0YU9VenZMZzRxcC0yRVdlc1RtVkoxcnVpMV9wMXM3bVZOaVU5Zlp6cWV6ZE0zUUNUdEJiQ1ozSGM3LTNSR3NGblFYNkI2Wjk2QUFjU3F4ZmF1bHR6MVhLY2p6V0N2QnVGM3dYMFU5TTJuYU5XWTFBNy1TYUM4MnVOWWc?oc=5" target="_blank" rel="noopener">NBC News</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls</dt><dd>Reminder: these are government rules restricting the sale of sensitive technology, like advanced chips, to certain countries for national security reasons.</dd></div><div><dt>Diversion risk</dt><dd>Reminder: this is the danger that a product sold to one buyer ends up, directly or indirectly, in the hands of a restricted party.</dd></div><div><dt>Remote computing access</dt><dd>Reminder: instead of owning hardware, a customer pays to run their software on someone else&#39;s machine over the internet, like renting a server by the hour.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Export-control compliance is becoming a genuine career track in chip and cloud companies, and analysts who understand the loopholes, not just the headline rules, stand out in interviews.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Nvidia Chips Reportedly Trained Chinese Satellite AI Tied to Iranian Strikes</h3>
+    <p class="standfirst">A report alleges hardware restricted for military use ended up powering satellite-imagery systems linked to attacks in Iran.</p>
+    <div class="body"><p>Interesting Engineering reports that Nvidia chips were used to train artificial intelligence systems for Chinese satellite programmes connected to Iranian military strikes.</p><p>Satellite AI of this kind typically processes imagery to identify targets or track movement, making it a textbook example of dual-use technology: tools built for civilian purposes that can also serve military ends. The allegation feeds into broader concerns that chip exports meant for commercial AI work are reaching sanctioned military programmes.</p><p>If confirmed, the finding would intensify pressure on both Nvidia and US regulators to tighten oversight of where their chips ultimately end up, and could prompt new restrictions on sales to intermediaries suspected of onward transfers.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPbDRCeWkyUmZWWTJBZ2VEYjI5aHc4OGRIa2dSOFFkdVZVcVhQU2dJcmtoYmFpRkJyRDMyTkVtN0FPVEs4MElnQmpBNGVIUEpCazlhdnRSb25SZUdfZ05adjJqRkhZVlJkS2oxRFNLUTE0V3NwZnMwdGc1MHVRZjNDcmszZHRqSEk?oc=5" target="_blank" rel="noopener">Interesting Engineering</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls</dt><dd>Reminder: rules that stop sensitive technology like advanced chips being sold to certain countries or buyers deemed a security risk.</dd></div><div><dt>Dual-use technology</dt><dd>Technology built for ordinary purposes, such as analysing satellite images for farming, that can also be repurposed for military targeting or surveillance.</dd></div><div><dt>Model training</dt><dd>The process of feeding an AI system large amounts of data so it learns patterns, like showing it thousands of labelled satellite photos until it can identify objects on its own.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Stories like this show why chipmakers now employ specialists to trace where hardware ends up after sale, a growing compliance and geopolitics skillset worth mentioning if you&#39;re targeting policy or risk roles.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Naver and Kakao Plan 2026 AI Agent Launches to Challenge OpenAI and Meta</h3>
+    <p class="standfirst">South Korea&#39;s biggest tech firms are racing to ship their own AI assistants before global rivals lock in users.</p>
+    <div class="body"><p>BigGo Finance reports that Naver and Kakao, South Korea&#39;s dominant internet platforms, plan to roll out AI agents this year as they compete for what the outlet calls &#34;assistant supremacy&#34; against OpenAI and Meta.</p><p>Both companies already run super-apps, single platforms bundling messaging, search, payments and shopping, which gives them a built-in audience to test new AI agents on. The fear for Naver and Kakao is that if users adopt OpenAI&#39;s or Meta&#39;s assistants first, switching costs, the hassle and lost history involved in changing tools, could lock in rivals&#39; dominance in Korea too.</p><p>The rollout will test whether local platforms can out-compete global giants on home turf by leaning on existing user relationships rather than raw model quality alone.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9YWHZ5Ul9kZXhHTE9zdEFqUm5aNEwxWUJ2ZE5IbFg4VEdINHZWVm5JMmNQOXEyb1ZoMGNQTTRWYzl2N2wxa051TTlQbll2aDJTWlFxUi16Y083TXI4T1FnTFhETXlobDV0RlF1Tm9rYVVKd0o0ckE?oc=5" target="_blank" rel="noopener">BigGo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Agentic AI</dt><dd>Reminder: AI systems that don&#39;t just answer questions but can take multi-step actions on a user&#39;s behalf, like booking a restaurant or managing a calendar.</dd></div><div><dt>Super-app</dt><dd>A single app that bundles many services, such as messaging, payments and shopping, so users rarely need to leave it.</dd></div><div><dt>Switching costs</dt><dd>The inconvenience or loss involved in changing from one product to a competitor&#39;s, such as losing saved preferences or chat history when switching AI assistants.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Product and growth roles increasingly need to understand how AI agents are used to defend existing user bases, a useful framing if you&#39;re asked in an interview how a company should respond to a new AI competitor.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>CoreWeave Arranges Up to $4.5bn Loan Backed by Meta Contracts</h3>
+    <p class="standfirst">The neocloud lender uses its hyperscaler revenue agreements as collateral to keep funding its GPU build-out.</p>
+    <div class="body"><p>TokenPost reports that CoreWeave, a company that rents out GPU computing capacity, has arranged a loan of up to $4.5 billion tied to its contracts with Meta.</p><p>CoreWeave is a neocloud, a newer type of cloud provider built specifically to supply GPUs for AI workloads rather than general computing. Because building data centres full of chips is extremely expensive, these firms often borrow heavily, and lenders increasingly want something solid backing the loan. Using signed revenue contracts with a reliable customer like Meta as collateral, an asset pledged to reduce the lender&#39;s risk if repayments falter, makes the debt more attractive to investors.</p><p>The deal is another data point in the broader debate over how much of the AI boom is being built on debt, and whether that debt is safely secured or dangerously interlinked across the industry.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE4tUE9zWS1SX1J2M19wOHE0RDR3YjBJRFE0ZjFDQkRtSkFpdjZWRjN3dnRILVQyeTNiQVdxRV96Uy1iS1p1MWZBMEtDRGJON3pkcVRVa0FPQ0s?oc=5" target="_blank" rel="noopener">TOKENPOST</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Neocloud</dt><dd>Reminder: a cloud computing company built specifically around renting out GPUs for AI work, rather than general-purpose computing like older cloud providers.</dd></div><div><dt>Collateral</dt><dd>An asset or contract pledged to a lender that they can claim if the borrower fails to repay, reducing the lender&#39;s risk.</dd></div><div><dt>Credit risk</dt><dd>The possibility that a borrower won&#39;t repay a loan in full or on time, which lenders assess before setting interest rates.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding how AI infrastructure is financed, not just how it&#39;s built, is exactly the kind of cross-disciplinary knowledge that credit analysts and fintech hires are expected to have.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Franklin Templeton&#39;s Jenny Johnson Flags &#39;Very Complex&#39; AI Debt</h3>
+    <p class="standfirst">The asset-management chief reportedly prefers shorter-term investments given how hard AI financing structures are to assess.</p>
+    <div class="body"><p>Stocktwits reports that Franklin Templeton CEO Jenny Johnson has flagged AI debt financing as &#34;very complex&#34;, and says she favours short-term investments as a result.</p><p>Much of the money funding AI data centres flows through private credit, lending arranged outside public bond markets, often via special structures that make it harder for outside investors to see the full picture of risk. Favouring short-duration debt, loans or bonds that are repaid relatively quickly, limits how exposed a fund is if conditions in the AI sector change suddenly.</p><p>The comments add to a growing chorus of caution from senior finance figures about how AI infrastructure is being funded, even as the sums being borrowed keep climbing.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiigJBVV95cUxNYmlPSW1nVnpEQWZtRzNQMS1teHQzNUY3X01IODZmdndxejB1SDdyNE5MUThsV21NdmJXbXkweGZxTEZweXY0aGY2cTdReW1DaVA0a0prTGFhODc5SDVmTTJONmxZWXEwa2JIeE9sSnJ6OVZMakhESF9pbEM4bGFHSTUzSU9fNEtweDJESFUzY19mRE55NHlWOXBlTjVrOUVHUkRXaGtXNWgxSnlfTVFndHVYeUZ6eFIwUmNhSW9EMDNpeVVoa1JhdXhZTmdDWEhucVZuWTN6djZiZVpHR3M0SDJpQl9TdzVIODN3dTRsd1JVRGV1bXBfVThHS1JDTjNwSG5KMUpMZXNqQQ?oc=5" target="_blank" rel="noopener">Stocktwits</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI debt</dt><dd>Reminder: borrowing used specifically to fund AI infrastructure like data centres and chips, often structured in complex ways that can obscure underlying risk.</dd></div><div><dt>Private credit</dt><dd>Lending arranged directly between a borrower and investors outside public bond markets, often less transparent and less regulated than traditional bank loans.</dd></div><div><dt>Duration risk</dt><dd>The risk that longer-term debt is more exposed to changes in interest rates or market conditions before it matures, compared with shorter-term debt that gets repaid sooner.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Fixed-income and credit roles increasingly require comfort discussing AI-related debt structures, so being able to explain duration risk in plain terms is a genuine interview differentiator right now.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Stripe and HSBC Launch Tap to Pay for UK Small Businesses</h3>
+    <p class="standfirst">The partnership lets small merchants accept contactless card payments using just a smartphone.</p>
+    <div class="body"><p>The Fintech Times reports that Stripe and HSBC are bringing Tap to Pay to small businesses across the UK, allowing merchants to accept contactless payments directly on a smartphone without buying separate card-reader hardware.</p><p>The feature relies on near-field communication, a short-range wireless technology that lets a phone or card exchange payment details simply by being held close together. HSBC acts as the merchant acquirer, the bank that processes card transactions on behalf of a business, while Stripe supplies the payment processing technology behind the scenes.</p><p>By removing the cost and hassle of extra hardware, the partnership lowers the barrier for very small businesses, like market stalls or mobile traders, to accept card payments for the first time.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPdkE3UnNvWXZzVjZTVW9yY0Jic19aRGUwaUIxcmMxVjg2SWNORWJEc0FoOURFZDY0ZXEwMDBzQVExa3BoWGozUmpWQWZQNk1QOE1HTHFmUkUzbXg5V0F2TmozbUQ5SVZZSkY5THRyMU9WSzBNX1ZhTnZwODd4ZHV3QmoyLWNZaTR1Ym1PTDdR?oc=5" target="_blank" rel="noopener">The Fintech Times</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Payment processing</dt><dd>Reminder: the behind-the-scenes system that moves money from a customer&#39;s card or bank account to a merchant when a purchase is made.</dd></div><div><dt>Near-field communication (NFC)</dt><dd>A short-range wireless technology that lets two devices, like a phone and a bank card, exchange data when held close together, used for contactless payments.</dd></div><div><dt>Merchant acquiring</dt><dd>The service a bank or payment company provides to businesses so they can accept and process card payments from customers.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Payments infrastructure roles sit at the intersection of fintech and retail, and knowing the difference between a payment processor and a merchant acquirer is a common early interview test.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Model ML Raises $250m at $1.5bn Valuation to Automate Banking Spreadsheets</h3>
+    <p class="standfirst">The finance AI startup wants to replace manual spreadsheet work with an AI copilot built for bankers.</p>
+    <div class="body"><p>TechCrunch, via Digg, reports that Model ML has raised $250 million at a $1.5 billion valuation, a sharp jump that signals strong investor appetite for AI tools built for specific industries.</p><p>Model ML is an example of vertical AI, software built around a large language model but tailored tightly to one industry&#39;s workflows rather than general-purpose chat. Its pitch, according to the report, is to take on the spreadsheet grind that dominates banking work, using an LLM copilot, an AI assistant embedded directly into a professional&#39;s existing tools, to automate repetitive financial modelling tasks.</p><p>The raise shows that even amid broader worries about stretched AI valuations, investors remain willing to back companies attacking specific, high-value problems inside large, slow-moving industries like finance.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiQkFVX3lxTE1YRzU4dkNfQzNXd0pEYWI0UFJjTVdsNkZzMElmbGs3a09Cd1hHZXRTc3RVejIxeElBem94emZvaElXQQ?oc=5" target="_blank" rel="noopener">Digg</a> · <a href="https://news.google.com/rss/articles/CBMiREFVX3lxTFB1cmFET0JVLTdqRF9qVEY4ZmUxOVloaG5halRabkJ2T2gxSS1qQlA0OUQ2d0YwU19nMGZ0WHRqekpRanhw?oc=5" target="_blank" rel="noopener">Digg</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Vertical AI</dt><dd>Reminder: AI products built for one specific industry or task, like legal document review or bank spreadsheet work, rather than general-purpose assistants.</dd></div><div><dt>Valuation</dt><dd>Reminder: an estimate of what a company is worth, often set by what investors are willing to pay for a stake in a funding round.</dd></div><div><dt>LLM copilot</dt><dd>An AI assistant built into a person&#39;s everyday software, like a spreadsheet or email client, that suggests or automates parts of their work using a large language model.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Vertical AI startups are a growing source of entry-level jobs in applied AI, and being able to explain why a finance-specific tool beats a general chatbot is a strong talking point in startup interviews.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Capital One Quietly Acquires AI Travel Startup Outfit Labs</h3>
+    <p class="standfirst">The bank folds a Chicago-based AI travel-planning startup into a new in-house unit, Capital One Travel Labs.</p>
+    <div class="body"><p>Skift reports that Capital One has acquired Outfit Labs, an AI travel startup, with Outfit Labs&#39; chief executive now leading the bank&#39;s newly formed Capital One Travel Labs division.</p><p>The deal looks like a classic acquihire, where a bigger company buys a startup largely to bring in its team and technology rather than scale an existing product on its own. Capital One already runs a travel booking service tied to its credit cards, and absorbing an AI travel startup suggests it wants to add agentic AI features, like automated trip planning, to that offering.</p><p>The move fits a wider pattern of banks buying small AI teams outright rather than building capabilities from scratch, as they compete to make card perks and services feel more personalised.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxOOXc3NmxFdUQ4OC05US1WZ2Z5OVpUbjhncjBKc1BvV1dQWm5aaG84T2NsREtaN2MzQ084cGtsQ0xPd0NYUWFxYmd2ZU50QlVGcmxvTGxUMzQzd3QxMm9oeXNXU1lOcHBKSmNuUVV6ZHhaVlhqRGR3eXVSTFBuMTRNcWJCcXhYc2E4TmpvbF9yczBKUDkxSnIyQzNzVDBjVVUyQ3pRZF9XNE1sQUwxU1M1RnpjaVB0WVY0cUpzT0pBRU9MZXdoR3FfNDRuWXFWSmd0TTNnbWJyOThQcmpWOWllenVtc3RaLTl5YjRzM25kYXo?oc=5" target="_blank" rel="noopener">Dealroom</a> · <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOc2ZheHlzUUtTUERDazZSLUdBdS1zUjV2OUZFZ0t3X01rNWtDTlUtY3ZVdVdEc1VUNXhjOUpGTnd5RUQxbHM5SGRELUlKVDdOLVZWQkpTTy1zQm10cklCaHczWWtSREo1Z1RNbU1nN24xc2ZVOHB0OVEzNVZIMHc5dkxpYjVGVnctLS1qUnYxYw?oc=5" target="_blank" rel="noopener">Skift</a> · <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOOV9KNDBicVc5LUhsVEtCNVpmeldmdmp0aGVWMFhNaXdiVFhvNGhOR1N2Tmo1cjUyT2txTjd4Q3cxRTU1OGVxUFNXc1AyQUFVQzZlTlJOZW1UZ1NpdmduaUFjeVZ2V3IwaVBOTmFQeHBSUTQyaUVxSjRaazc3akFHUElYbE5hX0ZvVXdqb1V4bTZ1dW5FTUxGblVWT2ZNTjU2?oc=5" target="_blank" rel="noopener">Wisevoter</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acquisition</dt><dd>Reminder: when one company buys another, taking over its assets, technology and often its staff.</dd></div><div><dt>Acquihire</dt><dd>Reminder: an acquisition made mainly to gain a company&#39;s team and expertise, rather than for its existing product or revenue.</dd></div><div><dt>Agentic AI</dt><dd>Reminder: AI that can carry out multi-step tasks on a user&#39;s behalf, such as researching and booking an entire trip rather than just answering questions about it.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Banks are increasingly buying small AI startups to bolt on new features quickly, which means startup experience, even at a tiny company, can be a fast route into a large financial institution.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Can CoreWeave Cover Its Interest Bill?</h2>
+  <p class="src">Based on: <a href="#story-3">CoreWeave Arranges Up to $4.5bn Loan Backed by Meta Contracts</a></p>
+  <p style="margin:0">CoreWeave&#39;s new loan is backed by contracts with Meta, but lenders also look at whether a company&#39;s earnings comfortably cover its interest payments. Here&#39;s a simple Python script that estimates an interest coverage ratio using made-up numbers inspired by today&#39;s story.</p>
+  <pre><code># Fake example numbers, not CoreWeave&#39;s real financials
+ebit = 500_000_000        # earnings before interest and tax
+loan_amount = 4_500_000_000
+interest_rate = 0.08      # 8% annual interest
+
+annual_interest = loan_amount * interest_rate
+coverage_ratio = ebit / annual_interest
+
+print(f&#34;Annual interest owed: ${annual_interest:,.0f}&#34;)
+print(f&#34;Interest coverage ratio: {coverage_ratio:.2f}&#34;)
+
+if coverage_ratio &lt; 1:
+    print(&#34;Warning: earnings don&#39;t cover interest payments.&#34;)
+elif coverage_ratio &lt; 2:
+    print(&#34;Thin buffer: earnings only just cover interest.&#34;)
+else:
+    print(&#34;Comfortable buffer over interest payments.&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>ebit, loan_amount and interest_rate are fake placeholder figures representing a hypothetical neocloud company&#39;s finances, not real CoreWeave data.</li><li>annual_interest multiplies the loan amount by the interest rate to find how much must be paid in interest each year.</li><li>coverage_ratio divides earnings (ebit) by that annual interest bill, giving a single number analysts use to judge financial safety.</li><li>The f-string print statements format the numbers with commas and two decimal places so they&#39;re easy to read.</li><li>The if/elif/else block translates the raw ratio into a plain-English judgement, similar to how an analyst would flag risk in a note.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change interest_rate to 0.12 to simulate a riskier loan, or lower ebit to 300_000_000 to see how a weaker earnings year changes the verdict.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re interning on a chipmaker&#39;s compliance team and discover that a customer is renting GPU time through a cloud intermediary based in a country under US export restrictions.</p>
+    <p class="ask">Which concept best describes the risk this situation creates?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Diversion risk, because the chips&#39; computing power may be reaching a restricted party despite never physically leaving the US</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Duration risk, because the rental period is too short</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Collateral risk, because the GPUs aren&#39;t pledged against a loan</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Merchant acquiring risk, because payments are involved</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> Diversion risk is about restricted technology or its benefits reaching a sanctioned party through indirect routes, exactly what renting remote chip access can enable. Duration and collateral risk relate to financing, and merchant acquiring is a payments concept, neither fits this export-control scenario.</p>
+        <div class="chips"><span>Diversion risk</span><span>Export controls</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">Your bank&#39;s analytics team is piloting a vertical AI copilot, similar to Model ML, to draft financial summaries directly inside Excel. A colleague worries the tool sometimes states incorrect figures confidently.</p>
+    <p class="ask">What&#39;s the most appropriate way to address this concern before rolling the tool out widely?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Run structured evals that test the model&#39;s outputs against known-correct answers before trusting it in client-facing work</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Ignore it, since vertical AI tools are built for finance so errors are unlikely</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Increase the model&#39;s compute budget so it thinks longer</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Encrypt the spreadsheet files so errors can&#39;t spread</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> Evals, systematic tests checking a model&#39;s outputs against correct answers, are the standard way to measure and catch unreliable AI behaviour before deployment. More compute or encryption don&#39;t address factual accuracy, and assuming vertical AI is automatically reliable ignores the real risk colleagues are raising.</p>
+        <div class="chips"><span>LLM copilot</span><span>Vertical AI</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">As a junior credit analyst, you&#39;re asked to sanity-check a neocloud company&#39;s $4.5bn loan, similar to CoreWeave&#39;s, given EBIT of $500 million and an 8% annual interest rate.</p>
+    <p class="ask">The annual interest bill works out to $360 million, giving an interest coverage ratio of about 1.39. What does this indicate?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Earnings only just cover interest payments, leaving a thin safety buffer if revenue dips</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The company earns nearly three times more than it needs to cover interest, a very safe position</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The loan cannot be assessed without knowing the collateral&#39;s exact value</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The company is already failing to cover its interest payments</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> A coverage ratio of 1.39 means earnings exceed interest obligations, but only modestly, so even a moderate revenue shortfall could cause trouble. It&#39;s neither a comfortably high ratio nor a shortfall below 1, and while collateral matters for recovery in default, it doesn&#39;t change the coverage ratio itself.</p>
+        <div class="chips"><span>Credit risk</span><span>Collateral</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">In a team meeting, your fund&#39;s head of fixed income explains why they prefer short-duration bonds when lending to AI data-centre projects, echoing comments attributed to Franklin Templeton&#39;s CEO.</p>
+    <p class="ask">Which reason best explains this preference?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Short-duration debt limits how long the fund is exposed if risks in the complex AI financing structure materialise</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Short-duration bonds always pay a higher interest rate than long-duration ones</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Short-duration debt removes all risk from the investment</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Duration has no real bearing on AI-related lending decisions</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> Preferring shorter maturities is a way to limit exposure time to an asset class seen as hard to fully assess, not a guarantee of higher yield or zero risk. The other options misstate how duration works in fixed income more generally.</p>
+        <div class="chips"><span>Duration risk</span><span>AI debt</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquihire<a href="#story-7">see story</a></dt><dd>Reminder: an acquisition made mainly to gain a company&#39;s team and expertise, rather than for its existing product or revenue.</dd></div><div><dt>Acquisition<a href="#story-7">see story</a></dt><dd>Reminder: when one company buys another, taking over its assets, technology and often its staff.</dd></div><div><dt>Agentic AI<a href="#story-7">see story</a></dt><dd>Reminder: AI that can carry out multi-step tasks on a user&#39;s behalf, such as researching and booking an entire trip rather than just answering questions about it.</dd></div><div><dt>AI debt<a href="#story-4">see story</a></dt><dd>Reminder: borrowing used specifically to fund AI infrastructure like data centres and chips, often structured in complex ways that can obscure underlying risk.</dd></div><div><dt>Collateral<a href="#story-3">see story</a></dt><dd>An asset or contract pledged to a lender that they can claim if the borrower fails to repay, reducing the lender&#39;s risk.</dd></div><div><dt>Credit risk<a href="#story-3">see story</a></dt><dd>The possibility that a borrower won&#39;t repay a loan in full or on time, which lenders assess before setting interest rates.</dd></div><div><dt>Diversion risk<a href="#story-0">see story</a></dt><dd>Reminder: this is the danger that a product sold to one buyer ends up, directly or indirectly, in the hands of a restricted party.</dd></div><div><dt>Dual-use technology<a href="#story-1">see story</a></dt><dd>Technology built for ordinary purposes, such as analysing satellite images for farming, that can also be repurposed for military targeting or surveillance.</dd></div><div><dt>Duration risk<a href="#story-4">see story</a></dt><dd>The risk that longer-term debt is more exposed to changes in interest rates or market conditions before it matures, compared with shorter-term debt that gets repaid sooner.</dd></div><div><dt>Export controls<a href="#story-1">see story</a></dt><dd>Reminder: rules that stop sensitive technology like advanced chips being sold to certain countries or buyers deemed a security risk.</dd></div><div><dt>LLM copilot<a href="#story-6">see story</a></dt><dd>An AI assistant built into a person&#39;s everyday software, like a spreadsheet or email client, that suggests or automates parts of their work using a large language model.</dd></div><div><dt>Merchant acquiring<a href="#story-5">see story</a></dt><dd>The service a bank or payment company provides to businesses so they can accept and process card payments from customers.</dd></div><div><dt>Model training<a href="#story-1">see story</a></dt><dd>The process of feeding an AI system large amounts of data so it learns patterns, like showing it thousands of labelled satellite photos until it can identify objects on its own.</dd></div><div><dt>Near-field communication (NFC)<a href="#story-5">see story</a></dt><dd>A short-range wireless technology that lets two devices, like a phone and a bank card, exchange data when held close together, used for contactless payments.</dd></div><div><dt>Neocloud<a href="#story-3">see story</a></dt><dd>Reminder: a cloud computing company built specifically around renting out GPUs for AI work, rather than general-purpose computing like older cloud providers.</dd></div><div><dt>Payment processing<a href="#story-5">see story</a></dt><dd>Reminder: the behind-the-scenes system that moves money from a customer&#39;s card or bank account to a merchant when a purchase is made.</dd></div><div><dt>Private credit<a href="#story-4">see story</a></dt><dd>Lending arranged directly between a borrower and investors outside public bond markets, often less transparent and less regulated than traditional bank loans.</dd></div><div><dt>Remote computing access<a href="#story-0">see story</a></dt><dd>Reminder: instead of owning hardware, a customer pays to run their software on someone else&#39;s machine over the internet, like renting a server by the hour.</dd></div><div><dt>Super-app<a href="#story-2">see story</a></dt><dd>A single app that bundles many services, such as messaging, payments and shopping, so users rarely need to leave it.</dd></div><div><dt>Switching costs<a href="#story-2">see story</a></dt><dd>The inconvenience or loss involved in changing from one product to a competitor&#39;s, such as losing saved preferences or chat history when switching AI assistants.</dd></div><div><dt>Valuation<a href="#story-6">see story</a></dt><dd>Reminder: an estimate of what a company is worth, often set by what investors are willing to pay for a stake in a funding round.</dd></div><div><dt>Vertical AI<a href="#story-6">see story</a></dt><dd>Reminder: AI products built for one specific industry or task, like legal document review or bank spreadsheet work, rather than general-purpose assistants.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-06.html" aria-current="page">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li><li><a href="../archive/2026-11-10.html">2026-11-10</a></li><li><a href="../archive/2026-11-09.html">2026-11-09</a></li><li><a href="../archive/2026-11-08.html">2026-11-08</a></li><li><a href="../archive/2026-11-07.html">2026-11-07</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
