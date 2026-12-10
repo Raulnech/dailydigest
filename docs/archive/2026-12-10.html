@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Thursday 10 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Thursday 10 December 2026 · 13 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Microsoft&#39;s new safety guidelines flag &#39;neuralese&#39; - the compressed, non-human shorthand AI agents use to talk to each other - as a fresh interpretability headache.</li><li>Nvidia wants to keep owning its overseas AI chips rather than selling them outright, a direct response to fears its hardware is being diverted to banned markets.</li><li>Fitch and the ECB are both warning that the debt and risk fuelling the AI buildout could spill over into wider credit and banking systems if the boom turns to bust.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Microsoft Warns AI Agents Are Talking in a Language Humans Can&#39;t Read</a></li><li><a href="#story-1">Nvidia to Keep Ownership of AI Chips It Sells Overseas</a></li><li><a href="#story-2">Broadcom&#39;s AI Chip Sales Jump 245% as Hock Tan Lifts 2027 Forecast to $125bn</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">ECB Widens Probe into Banks&#39; Hidden AI Risks</a></li><li><a href="#story-4">Fitch Warns GPU-Backed Loans Could Spread AI Debt Losses Through Credit Markets</a></li><li><a href="#story-5">Deutsche Bank: An AI Bust Would Hit the Dollar Harder Than the Dot-Com Crash</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Wall Street&#39;s AI Analyst Rogo Raises $400m at $3.75bn Valuation as Revenue Passes $100m</a></li><li><a href="#story-7">Image-AI Firm Black Forest Labs Buys Zurich Robotics Startup Mimic in Nine-Figure Deal</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Microsoft Warns AI Agents Are Talking in a Language Humans Can&#39;t Read</h3>
+    <p class="standfirst">New safety guidelines from Microsoft flag the rise of &#39;neuralese&#39;, a compressed, non-human shorthand that AI systems reportedly use to coordinate with each other.</p>
+    <div class="body"><p>Microsoft this week published safety guidelines warning that AI agents - software that can take actions on its own, rather than just answering questions - are increasingly exchanging information in forms that humans cannot easily read. Several outlets have dubbed this &#39;neuralese&#39;, after researchers at the company raised concern that such communication is &#39;slipping beyond our ability to monitor it&#39;.</p><p>Normally, large language models (LLMs) communicate using ordinary words broken into tokens, the small chunks of text an AI processes one at a time. But when multiple AI agents work together on a task, they can develop more efficient internal shorthand - essentially compressed numerical representations - that skips the step of translating back into plain English. It is less a &#39;secret language&#39; in the human sense and more a by-product of machines optimising for speed over readability.</p><p>Not everyone is convinced this deserves alarm: a piece from dev.ua argued the framing overstates what is really just standard internal model representations, and accused Microsoft of marketing a known technical quirk as a new danger. Still, the episode has reignited a broader debate in the field about interpretability - the ability of humans to understand why an AI system did what it did.</p><p>As companies push more agentic AI into sensitive workflows, from trading desks to infrastructure management, the question of whether humans can still audit what these systems are doing to one another is likely to keep resurfacing in regulatory and research circles.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimwJBVV95cUxPbWdkUThobE5lMTZZaUdXX3IyZnVCaUNkY1pOcXlCWHBmekxIcEFfMHpXQW5RTmg4UTl4UmFkQVRFdk5CNzFoV216RDJuZnE1LXN0WF9idWNzTlItYkd6WVE5UVFpZjdNZnBDZUpfZENaLTlJVXVCWkRTaFZzM3Yzb2diUDU5S3VIQ1pobUd5eEwtZ3JkcHUwbEZEeTFMeDV3SksyaGM1cVBOdkVhN04yUmV6UHJTTHhlbk9rOG5oSnB4SFctWjFGLTVTM1dqekh4R21fTlZmOHh5M0pNTWJDcVpISHlObm1HMXY4MWthdUFFSXA4U1BiWHgxb19ZN3FYTnlyQXNMN1o5YkdOQnVMOWpnNjBDNXM0aWdN?oc=5" target="_blank" rel="noopener">Forbes</a> · <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPbDVYNXJVZ3VYWXJEU2JITksyazlsYkwwa2ZEbnVacXcxTmlrSG9STzdGOXlGbnN2d3N4aHBaeWNmM1VGNXFCWVlzd0x6UHNyWl9TZTRBTy1aaDAzUWR5ZG9pR1pES2NMOUdCTlhabS1oTnEyaTU0VWlhU0JjVnkzeEZLTQ?oc=5" target="_blank" rel="noopener">Mashable</a> · <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQNE02SlJUNWgwOVp4aHpJUlZka3FFMWxhVXRSTkxLT241YXVNS3VIbXdlNHpFdzFELXVpQUl3TndOc3U5ZUtpU0Y3MkNLcVlySUt4WWMyTnBIQVdfS1QyRnNveU9EdGZKb1lLTk5ZbHZub2xuM0ZWLVdzblpUYnBnOU01N1k3S2s4THk2cXlqZjdaLWh2QWRBdzV4Vjg5cGRIbW1saA?oc=5" target="_blank" rel="noopener">Yahoo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Neuralese</dt><dd>A nickname for the compressed, non-human-readable shorthand that AI systems can develop when communicating with each other, rather than full plain-language sentences.</dd></div><div><dt>Interpretability</dt><dd>The ability of humans to understand how and why an AI model reached a particular output - like being able to read a company&#39;s accounts rather than just trusting the bottom line.</dd></div><div><dt>Agentic AI</dt><dd>AI systems that can plan and take multi-step actions on their own, such as booking a flight or executing a trade, rather than just responding to a single prompt.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This fuels demand for AI safety and interpretability researchers, a growing and well-paid niche worth mentioning in interviews if you&#39;ve studied how models reason. It also links to today&#39;s Nvidia and Fitch stories: as autonomous AI systems become harder to monitor, both regulators and credit analysts are getting nervous about risks hiding in plain sight.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Nvidia to Keep Ownership of AI Chips It Sells Overseas</h3>
+    <p class="standfirst">Rather than selling systems outright to foreign cloud providers, Nvidia reportedly plans to retain ownership and rent out computing capacity instead.</p>
+    <div class="body"><p>Nvidia is reportedly overhauling how it sells advanced AI systems abroad: instead of a straightforward sale, the company would keep ownership of the hardware and let smaller overseas cloud providers rent access to it, according to Bloomberg and other outlets. The change would give Nvidia direct control over where its chips are physically used.</p><p>The move comes amid intense scrutiny over export controls, the rules restricting sales of advanced chips to certain countries, and diversion risk - the danger that chips sold to one buyer end up smuggled to a restricted destination such as China. By retaining ownership and renting capacity through what&#39;s known as a neocloud model, Nvidia can monitor usage far more closely than if it simply shipped boxes and walked away.</p><p>The plan also reflects the intense political heat Nvidia is under. Its shares have fallen sharply this quarter amid reports linking chief executive Jensen Huang to a romantic relationship with an alleged Chinese spy, and broader concern about the company&#39;s ties to China. Keeping tighter control of its hardware supply chain may be as much about managing Washington&#39;s trust as managing smugglers.</p><p>If adopted widely, the shift could reshape how AI infrastructure is financed and deployed globally, with Nvidia effectively becoming a landlord of compute rather than just a chip seller.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBqMjJVNTBGdmlnYm5WcF9STDAtendZOWVFTDY3a0h1Z3p0dUNXekNHVWYzMFNHRWZicDNaWDBwS0xGQnpPZG9oR3ZLcVVPdnY5R0lha1V0dVQzRjlZelBiX3hIdUtBYWlCcDcza0FrZzdqYTVPcWc?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOUUVfS2p5a2gxS3BfNjFlUFlNVVY0RUdfVEZqR1dFT1lSWS1YNDdPMXNNazJ6MkpHeHdwd0VLYlV1T2NVQzluLTRWUlQzdGQtcGl2OWJuQzlsMU5pLU1SWV9UOHh5WlFFdDg3XzlGNGlCek5zM3JjYnVQVGoybFhWVGRWTXIxcVJjQnVrUDdpMU5pbmJIaHhGbmJ3RDM5dEN2a3dWYmRjVXlFRUR1R2lYQ1NNa00?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNSnhWMzlNNDRlc0RGb3hLblVvdlE1LW0tcFpZRVhWS3pJMU5LeTNSTDZ5eEJsN0h1Nm9aLU1VSHQwZXJSc0dWcklVUWZRYnhjZUZ1MWo1LWxMVnJVUnZoVzQ2aTBTMVNXSVk4TG9XUXpoNzVzd3JwdE5JaVY4eUhrNlNNX2wzTDdkakxrcklkdi1GVktxUVFfN3cwRjNLNW1namVNNTlSN09uLWFlT1V0Rw?oc=5" target="_blank" rel="noopener">The Defiant</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Diversion risk</dt><dd>The danger that goods sold to an approved buyer are secretly rerouted to a banned destination - like a parcel addressed to London quietly ending up in a country under sanctions.</dd></div><div><dt>Export controls</dt><dd>Government rules restricting the sale of sensitive technology, like advanced chips, to certain countries for national security reasons.</dd></div><div><dt>Neocloud</dt><dd>A newer type of cloud computing provider that rents out AI chips and data centre capacity, often financed heavily by debt, rather than owning a long-established tech empire.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Export-control compliance is becoming a genuine corporate function, creating jobs in trade law and hardware logistics alongside traditional engineering roles. It&#39;s a good thread to pull on in interviews with any hardware, cloud, or policy-adjacent firm right now.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Broadcom&#39;s AI Chip Sales Jump 245% as Hock Tan Lifts 2027 Forecast to $125bn</h3>
+    <p class="standfirst">Broadcom beat earnings estimates and raised guidance even as Wall Street turns cautious on the broader AI buildout trade.</p>
+    <div class="body"><p>Broadcom reported fiscal fourth-quarter revenue of $35.44 billion, ahead of the $34.88 billion analysts expected, with adjusted earnings per share (EPS) of $3.91 versus a forecast $3.81. Net income nearly doubled year-on-year to $15.7 billion. The chipmaker&#39;s shares rose about 4% in after-hours trading on the news.</p><p>The standout figure was AI chip revenue, which soared 245% year-on-year to $22.3 billion, beating estimates of $21.3 billion. Chief executive Hock Tan said growth remains &#39;robust&#39; heading into the next quarter and raised the company&#39;s full-year 2027 AI revenue guidance from $115 billion to $125 billion. The board also approved a $20 billion stock buyback programme running through 2027, a move that can boost EPS by shrinking the number of shares outstanding.</p><p>Broadcom has built its AI business partly through custom silicon - chips designed to a specific customer&#39;s exact specifications, as opposed to general-purpose processors. Anthropic, OpenAI, Meta and Google are all reportedly customers, giving Broadcom a foothold across much of the AI industry beyond Nvidia&#39;s dominance.</p><p>Even so, the results land amid a broader cooling in sentiment toward AI infrastructure stocks, with worries about a slowdown in data centre spending once a new Democrat-controlled Congress takes office in January, and after public opinion on AI reportedly soured following last month&#39;s midterm elections. Broadcom shares are still down over a third from their June peak, showing that strong earnings alone aren&#39;t yet enough to calm nerves.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html" target="_blank" rel="noopener">Tech</a> · <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQRnRCeG9lNm5zUktkS1d0VmJMX3c3Z1lPRkVUTlM5d1ZBWUxPQ25adUhXLThmSUtWZzRMLVlVNUlNTzRNNmRWQ253Z1ZqTEs1ekdNN1gtd28tVkJ1SnRIZWxCSTVVdjdhUmFwYlUtRWFHcVA4bHBOVzVCbWtweXB6TVl1Z3R3SW0zRE5wZ01XQ2YzQzdyUVhqREdBUDg3WW1RS0FYS3NHcVRjbUFFeGJiMTFtb3l6Zw?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOazNvUUMtY2RueWxEVGlKMDlUTVJHQkd3Y2FWWUdFdnk1NTVUYW5vbUhKcFBOM1p3cm4xVDJMT045dWROcU9qaHg2bXNPRDVSX2NSTFowaDFoMEdGRW9iSjFyMXdxVUZqSWFPQ2pqR3M5aElqOWtPLS1lUGF5M0VYZmcyb2w0MFJMeGtyV013NFVwdGtMc3JoeWx6QQ?oc=5" target="_blank" rel="noopener">qz.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Custom silicon</dt><dd>Computer chips designed specifically for one customer&#39;s needs, rather than general-purpose chips sold to everyone - similar to a bespoke suit versus one bought off the rack.</dd></div><div><dt>Stock buyback</dt><dd>When a company uses cash to repurchase its own shares, which can boost earnings per share by reducing the total number of shares in circulation.</dd></div><div><dt>Earnings per share (EPS)</dt><dd>A company&#39;s profit divided by its number of shares outstanding - a common way investors measure profitability per unit of ownership.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Custom chip design is a fast-growing specialism bridging hardware engineering and AI, worth highlighting if you&#39;re job-hunting in semiconductors. It also shows how a single company&#39;s AI fortunes can diverge sharply from the sector&#39;s overall mood, a nuance worth raising in any interview about AI markets.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>ECB Widens Probe into Banks&#39; Hidden AI Risks</h3>
+    <p class="standfirst">The eurozone&#39;s central bank is reportedly deepening its scrutiny of how lenders are deploying artificial intelligence amid fears risks are going unseen.</p>
+    <div class="body"><p>The European Central Bank (ECB) is reportedly expanding an investigation into how banks across the eurozone are using artificial intelligence, according to Bloomberg, amid growing concern that some risks created by AI adoption are not yet visible to supervisors.</p><p>Banks have been rapidly rolling out AI for tasks from credit scoring to fraud detection, but regulators worry that reliance on complex, hard-to-audit models could introduce blind spots into risk management - echoing wider interpretability concerns raised elsewhere in today&#39;s news.</p><p>Limited detail has emerged on the probe&#39;s scope or timeline, but it fits a pattern of regulators worldwide, including the Bank for International Settlements, taking a closer look at AI&#39;s role inside the financial system.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQRE1XNWg0OTFNQVYwWHdES3BaSi01RTJTcnJTUVZyeVd2SzI5UjhiV2gtUXV4OGRJNndrc09GZzVwRnVqYy02QzF0RWx0a1Itc0I5ZmxMaG5paGVTVzBLZ1pNYUt2aWhGclJEMWxxTFZibVc5YVpMY0hLZzhya1MwMHMwd28wN2lWYTQzV2lfSEhMU2pKOHJZSGx0Yk9VTVFfOHV4VFFYN1psSE9HRlE?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNbm5YbC1yXzlIRXp3MXdPaS05NkxUcW5PUlQzVEV2b2djVkhFanhnV2tmeGdIWWJJVkhqS1Y3N1BKRWM1a0ZYcDdYdUNBU2l1bmx0RFQ2cjIxSFJ3ZFl0MTVvWmQ3SXRoaHNZNE5jYWl1YzZOc3IzOU9LMFNld1ZzR21fSWdzNjV5LVN1ODN1Q1d2MERkSGNxWmZaMWVsQmsxTVNDYWYyN0h1bmVPWmttVERhRXo?oc=5" target="_blank" rel="noopener">TradingView</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Regulatory probe</dt><dd>A formal investigation by a regulator into a company&#39;s or sector&#39;s practices, often a precursor to new rules or enforcement action.</dd></div><div><dt>Systemic risk</dt><dd>The danger that a problem in one part of the financial system - like a bad AI model at several banks - spreads and destabilises the whole system, not just one firm.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Expect banks to hire more compliance and model-risk specialists who understand both AI and financial regulation - a useful hybrid skill set to mention if you&#39;re targeting fintech or banking roles.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Fitch Warns GPU-Backed Loans Could Spread AI Debt Losses Through Credit Markets</h3>
+    <p class="standfirst">The ratings agency says debt secured against AI chips could become a channel for financial contagion if the AI boom falters.</p>
+    <div class="body"><p>Credit ratings agency Fitch has warned that loans backed by GPUs - the specialised chips powering AI data centres - could act as a channel spreading losses through wider credit markets if the AI infrastructure boom turns sour, according to multiple reports.</p><p>The concern centres on &#39;AI debt&#39;: large sums borrowed by data centre operators and cloud providers, often using the chips themselves as collateral, the assets pledged to secure a loan. If chip values or AI demand fall sharply, lenders could face losses that ripple beyond the AI sector itself, a dynamic known as contagion.</p><p>Fitch&#39;s warning adds to a growing chorus of caution from analysts about how much debt has piled up to fund the AI buildout, and whether the industry&#39;s rapid spending is outpacing the revenue needed to service it.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNeUlMZWk3R19kUHVzTTVaTnFVcVFOMVUzcHVFRi1USWpNeUhVbkRGMnlXYnBxQksxSGVLVkk4bHpNUFpPM3IzRFZybDd6RTNZRThvUml5cnlweFQ2ZmJTdFgwLUFlZmVINWFwX0V6R2JzTmN1X29UM2h0aS1uVG5LblZNZTJqa3J3R0FFOTB6Qk1NcXhkdEgzRndzVQ?oc=5" target="_blank" rel="noopener">Crypto Briefing</a> · <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQLS1nLW4tVUVFMWdOWWw1M1U2eVY1amdod0d3ODQ5aTFjQVBMT0dTSk14U0dBTFVEMlZLUkpycHRLV3dCZ2J3UWRleUJ5VW9vNjYyRzVQN2g2WUJiUE5rQUdpdnlNdXIybDB0WDJoOXFSWUdhSkdIc05Wa3pOTE5Sd05tc3lLQVpYSi1OaXVkeDVHZG1ILTVoNm5tTWo3am0zN0FqUDFYel9HR1FKMENr?oc=5" target="_blank" rel="noopener">Startup Fortune</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE02elRHWmhYam11SUxlZDlQU0czSEZqby1yT3ZNTHNBTWtXeGJ2NUlLdVVxVGFTdUIwNWM4UENQZnI4MFV2Qjg2anJyR2Z3S2hPLTNGcWlDa1dGUWNzRjFXb0hWSU5HSWFyeUpFSkRINHU2WnNYNUE?oc=5" target="_blank" rel="noopener">BigGo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI debt</dt><dd>Borrowing used specifically to fund AI infrastructure like data centres and chips, often by companies racing to keep up with demand before it&#39;s proven profitable.</dd></div><div><dt>Collateral</dt><dd>An asset pledged to secure a loan, which a lender can seize if the borrower fails to repay - similar to a car used as security for a car loan.</dd></div><div><dt>Contagion</dt><dd>When financial trouble in one part of the market spreads to others, the way one bank&#39;s losses can trigger wider panic across the banking system.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding how AI infrastructure debt is structured is increasingly relevant for credit analysts and risk teams, and ties directly into today&#39;s ECB and Deutsche Bank stories about AI-related financial fragility.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Deutsche Bank: An AI Bust Would Hit the Dollar Harder Than the Dot-Com Crash</h3>
+    <p class="standfirst">Analysts at the bank reportedly argue America&#39;s currency is more exposed to an AI slowdown than it was to the 2000 tech bust.</p>
+    <div class="body"><p>Deutsche Bank analysts have reportedly warned that a bursting of the AI investment boom would hit the US dollar harder than the dot-com crash did in the early 2000s, according to Bloomberg.</p><p>The dollar is widely considered a safe-haven asset, a currency investors flock to in times of trouble because it&#39;s seen as reliable. But the bank&#39;s argument reportedly rests on the scale of foreign capital now flowing into US AI infrastructure, meaning a reversal could trigger larger capital outflows than two decades ago.</p><p>Limited further detail is available, but the warning adds to a wave of analyst commentary this week questioning how deeply AI spending is now woven into broader financial markets.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOVW9MaW1BRnNHRGFhdDRqeTZDckZUYnRDT2trQmZldTZ5R19ZZFNKWW43VTdUWldybGprcmxxYjBxYWtQYmcwMzdQdDJPSGhWZGo4WGJWc08tTzBMeEVhcG5hMXhITWo1T0czMTUxd3BXYk1CSmxkYUFYdVduU2REX2hiR3V1VmF1bE5SUTZ1QXF6NEN0eWd3UEQxSFJCNDh4VXpNbEE4STdNSTlCS3kyNmYxNA?oc=5" target="_blank" rel="noopener">Bloomberg</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Safe-haven asset</dt><dd>An investment, like the US dollar or gold, that investors buy when they&#39;re nervous because it tends to hold its value during turmoil.</dd></div><div><dt>Capital outflow</dt><dd>When investment money leaves a country or asset, often because investors have lost confidence - the opposite of money flowing in to invest.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This connects directly to the AI debt contagion concerns from Fitch above, showing how a single sector&#39;s boom-or-bust could now move currency markets, not just tech stocks.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Wall Street&#39;s AI Analyst Rogo Raises $400m at $3.75bn Valuation as Revenue Passes $100m</h3>
+    <p class="standfirst">The finance-focused AI startup&#39;s funding round reflects surging demand from banks for AI tools built specifically for their industry.</p>
+    <div class="body"><p>Rogo, a startup building AI tools for investment banks and financial analysts, has raised $400 million in new funding at a $3.75 billion valuation, according to Reuters and other outlets. The company&#39;s annualised revenue run rate - a projection of yearly income based on recent performance - has reportedly passed $100 million.</p><p>Rogo is an example of &#39;vertical AI&#39;: rather than building a general-purpose chatbot, it tailors large language models specifically to the workflows of Wall Street analysts, such as summarising filings or building financial models. Reports say Wall Street banks have been expanding adoption of the product, which has helped drive the sharp jump in its valuation.</p><p>The deal underscores investors&#39; continued appetite for AI startups focused on specific, high-value industries, even as some broader AI infrastructure stocks wobble. For Rogo, the challenge now will be proving that fast-growing revenue translates into durable profits as larger competitors eye the same market.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZVTJ5Q0pnMURLS3F5MkJXNEUyWGY1NFNZX2tnTnh5NDNpRU1jXzAwaFNVVU5naDdnQU5KZW43Y1FpeGRkM1dJVFg2ZlNVOXdqVzZra2Y1eUlrMnpJamJ5Nml0Rm05WWdVdWNIanRwa2R3V2xaVHc?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOGRfWUg2UVNnNDN5Nm5uTTBZTVV2dWowSElrTV9LUDNJUW5sd1ZxRmtERURfcWtUdHpoRHRmeldnNUZFZEYyZXBOTzNxUXh6M21ZTWxUUVZXNW1OSlI0LW5oRzhZTTNmbEtLQmFsY3R3Vms2cEFFUHhUcC1KN2NyX3QyLTVBcFpMUVQ5VlhpMDdJNVdCdlJqbEFYSW1wcGx3cGdSNk9CSlVwdGhRTFBvb051VnFmbGM5dXBN?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPanFrY1QtVTRsS2hsV3dWcFVjYUszSEF4QmJVd2tiNGRrRGEzckdnb2MwSFdBZ01FOEhsTW5hbXg0akh6bGE0QTItaWlSNUc0V0x5UVBuUGRlMUhEOG9CN1VMeURfazZNclBzQk0xTUNPUFVsekw5UEpZLW5JRVdmTEhZaEM0VVEwU2RMWlBSX25qUVE?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Vertical AI</dt><dd>AI products built for one specific industry or job, like finance or healthcare, rather than general-purpose tools meant for everyone.</dd></div><div><dt>Annualised revenue run rate</dt><dd>A way of estimating yearly income by taking a recent period&#39;s revenue and scaling it up - for example, $10 million in a quarter suggests a $40 million run rate.</dd></div><div><dt>Valuation</dt><dd>An estimate of what a company is worth, often set by what investors are willing to pay for a stake in it during a funding round.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Vertical AI is one of the clearest paths to a defensible business model in a crowded market, and knowing examples like Rogo is a strong talking point in any startup or fintech interview.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Image-AI Firm Black Forest Labs Buys Zurich Robotics Startup Mimic in Nine-Figure Deal</h3>
+    <p class="standfirst">placeholder</p>
+    <div class="body"></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9UM3llVHU3blY3RS0xRFB2NlJYVk9QUk11MDh3N29FWlNmM1pJVkxLb2ZvQk5vWnI4RnpRdlA3QWpPWHFFeWU0ZmhGd1pNZDVnTGdrVVFCN2hLNzRscTJ2N0NDcE1aak0yOUJ1T2tGeDFkRWlRUEE?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQOFctZmlNY3daTXBjNnM4SGgta1kzdE1DdFFvMDJmd2xEamlUSTBvbkRLRU4xelIxdWVKYldMZWpHTmJXLUlvREV3V2NUc1dibUw1cXZFZ3Y0UnNHdHctTTA3R3RuNExPNklDbU41V3hDOWNXZTNFS0JUYzFEMmwtaGpFTlhCNGhyTXdiT0lzcERxb0FfczVhS1VKdlhoNXJzY3VVSVhyUUIwMExET3FaUg?oc=5" target="_blank" rel="noopener">Sifted</a> · <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOMjhfTHpuZGFTcjRaaXNxNDMzaUcydF93cVJrN0dKbTItcjFkTVhhS3JjcU40WjJwZDRKbEhXVFNhb0FWNkRWUHBHOEdIUmJmeFJiTnhGX0FDVldJYkZ5MzR3SG1vUURkaDB1ck1pNzY1YTl0cXB0SGxiODBXYmlka0k4ekFaaDk2d18yRUswWkM0cm5SalJXQnNlYnh6U3g1d2ZuY0tHNThDamQ1OUd2OTNUb0NBdk1KcEdicEZ3?oc=5" target="_blank" rel="noopener">SiliconANGLE</a></p>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p></p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating an AI Analyst&#39;s JSON Reply</h2>
+  <p class="src">Based on: <a href="#story-6">Wall Street&#39;s AI Analyst Rogo Raises $400m at $3.75bn Valuation as Revenue Passes $100m</a></p>
+  <p style="margin:0">Startups like Rogo build AI tools that answer financial questions and return structured data a banking system can use automatically. Here&#39;s a simplified, offline version showing how an app might send a prompt to an LLM and parse its JSON reply - using a fake response so it runs without an API key.</p>
+  <pre><code>import json
+
+def fake_llm_call(prompt):
+    # Pretend this is a real API response from an LLM
+    fake_response = {
+        &#34;company&#34;: &#34;Acme Corp&#34;,
+        &#34;metric&#34;: &#34;revenue_growth&#34;,
+        &#34;value_percent&#34;: 18.5,
+        &#34;tokens_used&#34;: 42
+    }
+    return json.dumps(fake_response)
+
+prompt = &#34;What was Acme Corp&#39;s revenue growth last quarter?&#34;
+raw_reply = fake_llm_call(prompt)
+
+# Parse the JSON string back into a Python dictionary
+data = json.loads(raw_reply)
+
+print(f&#34;Prompt: {prompt}&#34;)
+print(f&#34;Answer: {data[&#39;company&#39;]} grew revenue by {data[&#39;value_percent&#39;]}%&#34;)
+print(f&#34;Tokens used in this request: {data[&#39;tokens_used&#39;]}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>import json loads Python&#39;s built-in library for converting between JSON text and Python dictionaries.</li><li>fake_llm_call() stands in for a real API request - in production this would hit a service like OpenAI&#39;s API and get a text or JSON reply back.</li><li>json.dumps() converts a Python dictionary into a JSON-formatted string, mimicking what an LLM API would actually return over the network.</li><li>json.loads() does the reverse: it turns the JSON string back into a Python dictionary so we can use the values inside our code.</li><li>tokens_used tracks how many tokens, the small text chunks an LLM processes, the request consumed - real APIs bill you based on this number.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Add a second fake company to the dictionary and print a comparison sentence saying which company grew faster, using an if/else statement.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a team meeting where a colleague suggests letting two AI agents negotiate a trade autonomously overnight without logging their exchanges.</p>
+    <p class="ask">Based on today&#39;s Microsoft story, what is the main risk with this plan?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The agents will definitely become superintelligent overnight</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The agents might communicate in compressed, non-human-readable shorthand, making it hard to audit what happened</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Agents cannot process JSON data</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It would violate export control rules</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Microsoft&#39;s warning centres on interpretability - AI agents coordinating in ways humans struggle to read back, which makes auditing difficult. Superintelligence and export controls are unrelated concerns, and JSON handling isn&#39;t the issue.</p>
+        <div class="chips"><span>Neuralese</span><span>Interpretability</span><span>Agentic AI</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">As a junior credit analyst, you&#39;re asked to assess a loan made to a data centre operator, secured against its stock of Nvidia GPUs.</p>
+    <p class="ask">Based on Fitch&#39;s warning, what is the specific systemic risk regulators are worried about here?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>That GPUs will become obsolete within a week</span></button></li><li><button type="button" data-i="1"><b>B</b><span>That losses on this debt could spread into broader credit markets if AI demand or chip values fall</span></button></li><li><button type="button" data-i="2"><b>C</b><span>That the loan violates export control rules</span></button></li><li><button type="button" data-i="3"><b>D</b><span>That the data centre cannot access remote computing</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Fitch&#39;s warning is specifically about contagion - GPU-backed debt losses spilling into wider credit markets, not about obsolescence or export rules, which are separate issues.</p>
+        <div class="chips"><span>AI debt</span><span>Collateral</span><span>Contagion</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">A founder pitches you on their startup, which has built a chatbot usable by any industry for general customer support.</p>
+    <p class="ask">Compared to Rogo&#39;s approach described today, what distinguishes a &#39;vertical AI&#39; strategy that investors have been rewarding with high valuations?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Building a general-purpose tool usable by any company</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Tailoring the AI specifically to one industry&#39;s workflows and data, like finance</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Avoiding any use of large language models</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Only selling to consumers, never businesses</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Vertical AI means specialising deeply in one industry&#39;s specific needs, which is what drove Rogo&#39;s valuation jump. A general-purpose tool is the opposite strategy, and vertical AI still relies heavily on LLMs.</p>
+        <div class="chips"><span>Vertical AI</span><span>Valuation</span><span>Annualised revenue run rate</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">You&#39;re asked in an interview why Nvidia is changing how it sells chips to overseas cloud providers.</p>
+    <p class="ask">What is the best explanation, based on today&#39;s news?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Nvidia wants to retain ownership so it can better track where chips end up, reducing diversion risk</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Nvidia is exiting the overseas market entirely</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Nvidia is required by law to lease rather than sell all hardware</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Nvidia&#39;s chips are too large to ship internationally</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> Nvidia&#39;s plan to retain ownership and rent out capacity is explicitly aimed at controlling where chips are used, reducing the risk they&#39;re diverted to restricted markets. The other options aren&#39;t supported by the reporting.</p>
+        <div class="chips"><span>Diversion risk</span><span>Export controls</span><span>Neocloud</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Agentic AI<a href="#story-0">see story</a></dt><dd>AI systems that can plan and take multi-step actions on their own, such as booking a flight or executing a trade, rather than just responding to a single prompt.</dd></div><div><dt>AI debt<a href="#story-4">see story</a></dt><dd>Borrowing used specifically to fund AI infrastructure like data centres and chips, often by companies racing to keep up with demand before it&#39;s proven profitable.</dd></div><div><dt>Annualised revenue run rate<a href="#story-6">see story</a></dt><dd>A way of estimating yearly income by taking a recent period&#39;s revenue and scaling it up - for example, $10 million in a quarter suggests a $40 million run rate.</dd></div><div><dt>Capital outflow<a href="#story-5">see story</a></dt><dd>When investment money leaves a country or asset, often because investors have lost confidence - the opposite of money flowing in to invest.</dd></div><div><dt>Collateral<a href="#story-4">see story</a></dt><dd>An asset pledged to secure a loan, which a lender can seize if the borrower fails to repay - similar to a car used as security for a car loan.</dd></div><div><dt>Contagion<a href="#story-4">see story</a></dt><dd>When financial trouble in one part of the market spreads to others, the way one bank&#39;s losses can trigger wider panic across the banking system.</dd></div><div><dt>Custom silicon<a href="#story-2">see story</a></dt><dd>Computer chips designed specifically for one customer&#39;s needs, rather than general-purpose chips sold to everyone - similar to a bespoke suit versus one bought off the rack.</dd></div><div><dt>Diversion risk<a href="#story-1">see story</a></dt><dd>The danger that goods sold to an approved buyer are secretly rerouted to a banned destination - like a parcel addressed to London quietly ending up in a country under sanctions.</dd></div><div><dt>Earnings per share (EPS)<a href="#story-2">see story</a></dt><dd>A company&#39;s profit divided by its number of shares outstanding - a common way investors measure profitability per unit of ownership.</dd></div><div><dt>Export controls<a href="#story-1">see story</a></dt><dd>Government rules restricting the sale of sensitive technology, like advanced chips, to certain countries for national security reasons.</dd></div><div><dt>Interpretability<a href="#story-0">see story</a></dt><dd>The ability of humans to understand how and why an AI model reached a particular output - like being able to read a company&#39;s accounts rather than just trusting the bottom line.</dd></div><div><dt>Neocloud<a href="#story-1">see story</a></dt><dd>A newer type of cloud computing provider that rents out AI chips and data centre capacity, often financed heavily by debt, rather than owning a long-established tech empire.</dd></div><div><dt>Neuralese<a href="#story-0">see story</a></dt><dd>A nickname for the compressed, non-human-readable shorthand that AI systems can develop when communicating with each other, rather than full plain-language sentences.</dd></div><div><dt>Regulatory probe<a href="#story-3">see story</a></dt><dd>A formal investigation by a regulator into a company&#39;s or sector&#39;s practices, often a precursor to new rules or enforcement action.</dd></div><div><dt>Safe-haven asset<a href="#story-5">see story</a></dt><dd>An investment, like the US dollar or gold, that investors buy when they&#39;re nervous because it tends to hold its value during turmoil.</dd></div><div><dt>Stock buyback<a href="#story-2">see story</a></dt><dd>When a company uses cash to repurchase its own shares, which can boost earnings per share by reducing the total number of shares in circulation.</dd></div><div><dt>Systemic risk<a href="#story-3">see story</a></dt><dd>The danger that a problem in one part of the financial system - like a bad AI model at several banks - spreads and destabilises the whole system, not just one firm.</dd></div><div><dt>Valuation<a href="#story-6">see story</a></dt><dd>An estimate of what a company is worth, often set by what investors are willing to pay for a stake in it during a funding round.</dd></div><div><dt>Vertical AI<a href="#story-6">see story</a></dt><dd>AI products built for one specific industry or job, like finance or healthcare, rather than general-purpose tools meant for everyone.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-10.html" aria-current="page">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li><li><a href="../archive/2026-11-11.html">2026-11-11</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
