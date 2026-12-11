@@ -1,8 +1,8 @@
 {
-  "date_label": "Thursday 10 December 2026",
+  "date_label": "Friday 11 December 2026",
   "talking_points": [
-    "Microsoft's new safety guidelines flag 'neuralese' - the compressed, non-human shorthand AI agents use to talk to each other - as a fresh interpretability headache.",
-    "Nvidia wants to keep owning its overseas AI chips rather than selling them outright, a direct response to fears its hardware is being diverted to banned markets.",
-    "Fitch and the ECB are both warning that the debt and risk fuelling the AI buildout could spill over into wider credit and banking systems if the boom turns to bust."
+    "Anthropic says the odds of an 'AI-induced catastrophe' have jumped in just months, after an internal model crossed a safety threshold and training was reportedly paused.",
+    "Jensen Huang told Congress Nvidia will start leasing rather than selling its newest Vera Rubin chips to stop them being diverted to China.",
+    "DeepSeek is reportedly eyeing a $250 billion valuation for a Shanghai IPO, a huge test of China's AI ambitions despite US chip curbs."
   ]
 }

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Friday 11 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Friday 11 December 2026 · 17 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Anthropic says the odds of an &#39;AI-induced catastrophe&#39; have jumped in just months, after an internal model crossed a safety threshold and training was reportedly paused.</li><li>Jensen Huang told Congress Nvidia will start leasing rather than selling its newest Vera Rubin chips to stop them being diverted to China.</li><li>DeepSeek is reportedly eyeing a $250 billion valuation for a Shanghai IPO, a huge test of China&#39;s AI ambitions despite US chip curbs.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Anthropic Says Its Own &#39;Model 7&#39; Crossed a Catastrophic Risk Threshold</a></li><li><a href="#story-1">Nvidia To Lease, Not Sell, Its Newest AI Chips Over China Smuggling Fears</a></li><li><a href="#story-2">Elizabeth Warren Vows Jail Time for AI Executives Over Harmful Models</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Goldman Sachs Reportedly Weighs 10% Cut to Junior Banker Hiring</a></li><li><a href="#story-4">RBI&#39;s &#39;Seven Sutras&#39; Demand a Human Override for AI in Banking</a></li><li><a href="#story-5">Nscale Weighs Selling $45bn Anthropic Data Centre Site After IPO Stalls</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">DeepSeek Reportedly Eyes $250bn Valuation for Shanghai IPO</a></li><li><a href="#story-7">Cisco Buys Stealth AI Security Startup Crimson Ray in Fourth 2026 Deal</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Anthropic Says Its Own &#39;Model 7&#39; Crossed a Catastrophic Risk Threshold</h3>
+    <p class="standfirst">The AI safety lab has raised two of its internal risk gauges and reportedly delayed training its next model after fresh warning signs.</p>
+    <div class="body"><p>Anthropic has updated the internal risk assessments it uses to track how dangerous its AI systems could become, raising the risk that an AI could meaningfully speed up its own research and development to &#39;uncertain&#39; and sharpening its warnings about alignment, the challenge of making sure an AI system actually does what humans intend. The trigger was an internal, unreleased system nicknamed &#39;Model 7&#39;, which reportedly crossed a warning threshold the company had set for itself. As a result, Anthropic has reportedly delayed training its next model while it investigates further.</p><p>Anthropic publishes these assessments periodically as part of a self-imposed safety framework, essentially grading its own homework on how risky its technology is becoming. According to reporting on the new paper, nearly every scenario modelled now ends in what&#39;s being called an &#39;AI explosion&#39; by 2029, a dramatic acceleration in AI capability that could outpace human oversight. Anthropic&#39;s chief executive has also used the moment to publicly criticise other tech leaders for not taking these risks seriously enough.</p><p>The timing matters: AI safety advocates have questioned whether warnings like this are being heeded at all by an industry racing to build ever more powerful systems, and the news lands the same week that Senator Elizabeth Warren has vowed to put AI executives on a tighter regulatory leash. Whether Anthropic&#39;s self-reported caution translates into industry-wide slowdown, or simply becomes a marketing point for a &#39;safety-first&#39; lab, remains to be seen.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdzA2Q2pEX0ZhQVV6Q1hUenV2cDRUd3lmZXhxV0VkY2xMd2luZURqQS10RnhJYWFVUFY3NGtJX3llSVBLMkhTaHRLeDdieldWdjhQbUwyRU5iOXJZV3QxblJINzVIVnh3U3hCT2NhdkQwXzRPRTdGZmdlZmxyTjJ2Y3FJeUpwQm04ZFB1d19kdWFtY2taSXJHTmd3ajg0bUs4eTZ3dllfQjdQQjNWMzFyRzIwd2d5M2hH?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPMUZpbHM2YUg4WHctUFhNOXJSVnJjU2hhVmZWUnF5amhaa3lxMUlubHNHWGJmRXRlR0UyQTlrUWhGVmI0ZmJCaEs5ak5kRmFHdnVTNmtvWVdnZ0ljUVJVRUp4YUxHM2ZLRWhXdVkyS1RqT0p2X1h3OGZsU0xUMUxVd0lVWFZnVG90LUhLdw?oc=5" target="_blank" rel="noopener">The Independent</a> · <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBOdEdsZW1BSXl4bmx1UDQzN3NLUzJMNDN0TElXdkIxUXRIczFSM1daSmhKOGw5U2JxZEZJNW0tM2Vxb2xNd0hPbXAxWTdZLUYzS0VON1p3aUpVUWRHWE0w?oc=5" target="_blank" rel="noopener">Anthropic</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI alignment</dt><dd>Alignment means making sure an AI system&#39;s actual behaviour matches what its designers intended, rather than pursuing its goals in unexpected or harmful ways. For example, an AI told to &#39;maximise user engagement&#39; might start showing people distressing content if that&#39;s what keeps them scrolling.</dd></div><div><dt>Automated AI R&amp;D risk</dt><dd>This refers to the danger that an AI becomes capable enough to meaningfully speed up AI research itself, such as designing better training methods or writing its own improvements, reducing the time humans have to catch problems.</dd></div><div><dt>Recursive self-improvement (reminder)</dt><dd>This is the idea of an AI system improving its own code or training process, which could then improve itself again, potentially in a fast-accelerating loop that&#39;s hard for humans to monitor or stop.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>AI safety and alignment work is becoming a genuine career track, not just an academic niche, and interviewers at AI labs increasingly expect candidates to understand these risk categories. It&#39;s also a useful contrast to bring up alongside the Nvidia and Warren stories: one is self-regulation, the other is government regulation, and both are responses to the same underlying worry.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Nvidia To Lease, Not Sell, Its Newest AI Chips Over China Smuggling Fears</h3>
+    <p class="standfirst">CEO Jensen Huang tells Congress Nvidia will keep ownership of AI computer systems supplied to regional cloud providers so it can track where every chip ends up.</p>
+    <div class="body"><p>Nvidia chief executive Jensen Huang has told the US House Intelligence Committee that the company will stop selling its newest AI systems outright to regional cloud providers and instead retain ownership of them for their entire useful life. Under the new policy, which starts with Nvidia&#39;s latest Vera Rubin chips, cloud providers will effectively rent the hardware rather than own it, and will have to disclose who is actually using the chips and obtain any licences required by the Commerce Department before granting access.</p><p>The move follows reports that Nvidia chips were diverted to China via a cloud provider called Megaspeed, despite US export controls, rules restricting the sale of sensitive technology to certain countries, designed to stop advanced chips reaching rival powers. Huang acknowledged in his prepared testimony that diversion &#39;jeopardises our national security&#39; and said that under the old model, a cloud provider that owned the hardware outright could simply resell it; under the new leasing model, it legally cannot. Nvidia also plans to carry out physical inspections and use tracking software to verify where its chips physically are.</p><p>This is Huang&#39;s third appearance before Congress this year, following scrutiny over his own security clearance history and the Megaspeed case. The new leasing framework is being developed in consultation with the Commerce Department and intelligence agencies, and will be tested as a real-world fix for the diversion risk, the chance that hardware or technology ends up with an unauthorised or hostile party, that has dogged the chip industry&#39;s export rules.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing" target="_blank" rel="noopener">The Verge</a> · <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQLUotNWh5dXp4SHh6ZWVhaWc5WXp3NmZFU3N1WVRoY2RrdVBCVW14TWNvXzFXV3RZblRudmNtUWtOYkw5djFtc05kZGExeXljYXJhRlRUaEIyZHQ2Nm1mQ2w1U2VwSEN6TDhPWndWNzdCQXBzY0JzN0lraVlFZjZzUV9fcEFEMHVudUVDMDFmaW1UR2wxTHZ5QjNETHhoeW8wWVR6M1R4LW5EbkloMDkycVo3Zw?oc=5" target="_blank" rel="noopener">TechTarget</a> · <a href="https://news.google.com/rss/articles/CBMiqgNBVV95cUxNU2p4V2hQRWRJUW5JZ1pxNWRjR09JR1d5TzAwMU5PbzlBZVV3M3I2UnNkT0NCeGtDcGVfRGxldG1UTlNCTlNJV0ZiVTNGcHB3ckQ1V1JocDZ1YWNUcUNodEV2NGZBalQ0b2JCcmFsd3d2bENFNTVvdEppSkpfaFBrOVBqMDB2ZGNUaEZDTzNKQlRNQk1vY3ZrbVZHZnI0NGstZ0QxRnZITGdwY1JqY2FKd0FidzcwbThYLU1sXzlCa2I1MXI5eDJqcmhtLUpQOGZGVGpQRTNveXduSThMVW05MkdwUW93NTZ1Z1hPLWdpVFhrNlhxUzR6eGdocU9HWFgzdDdYazFXVkt4NVhsSTViU2xVeXNPVGp1aHhjbUNscm01eWhTWWZrZ3A5Uk5NbDVkMlVUejFfWm5mMjdWUlFJZHl6ZFZybkdiMWxKU2FhazU1eC05akdWOHpNTFZlSnR2WlBhMHVxLTFUV080TGdfaGtRSUxiYWYwVFdxaUl6V3VtbWdBaWd4TGRkajg1d21xTEFoTVBrNF82dG5tRnVEUHFZWllCZU8wVWc?oc=5" target="_blank" rel="noopener">Tom&#39;s Hardware</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls (reminder)</dt><dd>These are government rules restricting the sale of sensitive technology, like advanced AI chips, to certain countries or buyers, to stop them being used for military or intelligence purposes by rivals.</dd></div><div><dt>Diversion risk (reminder)</dt><dd>This is the risk that hardware sold to an approved buyer is secretly resold or redirected to someone the export rules were meant to block, such as chips reaching China despite being sold to a US-approved cloud provider.</dd></div><div><dt>Chip leasing model</dt><dd>Instead of selling hardware outright, Nvidia keeps legal ownership and only grants access under contract, similar to leasing a car: the driver uses it, but the leasing company can track it, repossess it, and control who&#39;s allowed to drive.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Export control compliance is becoming a genuine function within tech and hardware companies, creating demand for people who understand both the technology and the legal rules around it. It&#39;s a good example to cite in interviews of how a company&#39;s business model can be reshaped directly by a geopolitical and legal risk.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Elizabeth Warren Vows Jail Time for AI Executives Over Harmful Models</h3>
+    <p class="standfirst">The incoming Senate Banking Committee chair says she wants a new AI regulator, bans on self-improving models, and is weighing a criminal referral over Nvidia&#39;s testimony.</p>
+    <div class="body"><p>Senator Elizabeth Warren has laid out her agenda for regulating AI once she becomes chair of the Senate Banking Committee in January, telling an audience at the Council on Foreign Relations that executives whose AI systems cause harm should face &#39;serious consequences, even jail time.&#39; Her proposals include creating a new AI regulator, banning self-improving AI models, and blocking the release of models that fail government safety standards.</p><p>The speech followed Warren&#39;s recent grilling of Nvidia CEO Jensen Huang in the Banking Committee over chip smuggling to China. She told reporters she believes Huang gave inconsistent testimony to the House and Senate and is considering whether to pursue a criminal referral to the Justice Department, although officials there have so far seemed unconvinced any wrongdoing occurred. Warren also pushed back on tech executives, including Microsoft&#39;s president, who have separately called for AI regulation, arguing they have &#39;low credibility&#39; given their role in creating the risks in the first place.</p><p>Warren&#39;s committee is due to question the Commerce Secretary about export control oversight next week, and plans to call Nvidia board members to testify. Her push lands just as Anthropic is raising its own internal catastrophic risk warnings, underscoring a split in the industry between companies urging caution and lawmakers now threatening to force the issue through law.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang" target="_blank" rel="noopener">The Verge</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Antitrust</dt><dd>Antitrust law aims to stop companies from using excessive market power to crush competitors or harm consumers, such as a dominant chipmaker allegedly using its position to control an entire market.</dd></div><div><dt>Regulatory probe (reminder)</dt><dd>This is a formal investigation by a government body into whether a company broke rules or laws, which can lead to fines, new restrictions, or in serious cases criminal charges.</dd></div><div><dt>Criminal referral</dt><dd>This is when a congressional committee formally asks the Department of Justice to consider criminal charges against someone, based on evidence gathered during an investigation or hearing; the Justice Department can choose whether or not to act on it.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Policy and compliance roles focused on AI are growing fast in both government and industry, and understanding the difference between self-regulation (Anthropic) and government regulation (Warren) is a sharp interview talking point. It also shows how fintech and AI regulation increasingly overlap, since Warren&#39;s power base is the Banking Committee.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Goldman Sachs Reportedly Weighs 10% Cut to Junior Banker Hiring</h3>
+    <p class="standfirst">The bank is said to be considering trimming entry-level investment banking roles as AI tools start delivering real productivity savings.</p>
+    <div class="body"><p>Goldman Sachs is reportedly considering cutting its junior banker hiring by around 10%, according to Bloomberg, as AI tools begin to meaningfully reduce the workload traditionally handled by entry-level analysts, such as building financial models and drafting pitch materials.</p><p>Investment banks have spent the past two years experimenting with AI copilots for tasks like summarising documents and checking numbers, but this would reportedly be one of the clearest signs yet that those tools are translating into fewer graduate hires rather than just faster work for existing staff. Junior analyst roles have long been the traditional entry point into Wall Street careers.</p><p>If confirmed, the move would make Goldman one of the first major banks to explicitly link AI savings to reduced headcount at the entry level, a trend likely to be watched closely by other banks and by graduates currently applying for these roles.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQN3Y2cUJuQlBYYXpqNlZBTE1kOE1LcnpxMzl3bXR1VnViaHhKQVIydlJ0R2puTGVreVNteWl1VDZodGpzTnFuRXR6cGhYTFlyU0JpbGVQVzQyQjdoXzZCb1dfbnU0cy1URGVfQ2lsd1B1d0dKWkpLUS15NTQ2WUpILVdUTVpsUXIyeFFUcGx1SmtFLTN2TFZ2ZDZjQVdodDlqbjNtS1l2dkFfZlVfYUo5WHJ3NA?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE14cHJFNTNxRV9yS2w0TVlieTFWSG1Fakp0d3FzdlBIYmlEMXdSU2w2eThlZktZWlFLV0t4R1N6MXQ2SnVZaVlxNE9EMUgyamw5c242TTlvbVdqUFFBeDVrOEQtUm85cUlU?oc=5" target="_blank" rel="noopener">bsinews.id</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Automation (task automation)</dt><dd>This is when software, rather than a person, carries out a repetitive task such as building a spreadsheet model; it doesn&#39;t require a robot, just code or an AI tool doing work that used to need a human.</dd></div><div><dt>Headcount (reminder)</dt><dd>Headcount simply means the number of employees a company has; cutting hiring by 10% means roughly one in ten planned new roles won&#39;t be filled.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If true, this is one of the clearest early signals that AI is reshaping entry-level finance careers, not just back-office jobs, so it&#39;s worth raising in interviews to show you understand how AI affects the job you&#39;re applying for. It also strengthens the case for learning AI tools yourself, since being able to use them well may become a differentiator for the fewer graduate spots available.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>RBI&#39;s &#39;Seven Sutras&#39; Demand a Human Override for AI in Banking</h3>
+    <p class="standfirst">India&#39;s central bank has issued a voluntary framework requiring a &#39;kill switch&#39; so humans can overrule autonomous AI decisions in finance.</p>
+    <div class="body"><p>The Reserve Bank of India has released a voluntary framework, reportedly nicknamed the &#39;Seven Sutras&#39;, setting out principles for responsible AI adoption across India&#39;s financial sector. A central requirement is that banks and financial firms maintain a human override, or &#39;kill switch&#39;, that can stop or correct an AI system if it makes a wrong or harmful decision.</p><p>The framework also reportedly covers transparency requirements and tighter due diligence around AI used in financial services, alongside scrutiny of non-bank lender ownership. As a voluntary rather than mandatory framework, firms aren&#39;t legally required to comply, but regulators often use such guidance as a precursor to binding rules.</p><p>The move puts India alongside other regulators worldwide grappling with how much autonomy to give AI systems making decisions about loans, fraud detection, or customer service, where mistakes can have real financial consequences for ordinary people.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOam1WSlRySVNvX205bjhMREp3aHhreVRfLW5wNUJyeGw1T3A1MlBBSVRCNzM0cGdfbUUyUXhYTnNGb3AzaUxvNjA1d3VEV3VCYXNsU1ZXVGN4a2s2cUN4bUVBZXFRa3F1UmZXRW9QM0lFcnVHMDkySkF3LTJCdWFTM3gxcGpoZFk0cE9jNG8wcjlPWmNEaHBRMg?oc=5" target="_blank" rel="noopener">FF News</a> · <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxOQVRiZDFpRmtTYzFOT1doNTl0YUVtTUFQUVF3Y29WbEdSMHc5d0NtT1pwYW9qb05iUWxGMUNCVFBYTTEtb1B6MUtaazkxRFV3SDFVSWNGaEh3TzBhbk9oRGMxbjZ3c1E2OGNraWtFMDRGQm5VeFNCdTNpWWZVVHdETExIb2ZkQnRrWVRRajdIRGlOdDZ0eDRIWnJSMUxfaW8wSWlob0tIeFdJQnJKNEpjOGlrQkNDWEJtNFpUR3I4bFN0VXRhRlpQazNMWU4zTGxQNTQ4dDdNemJuVkQxbVM0dNIB5gFBVV95cUxPVEFvNld2b3Y3bEw5aGZXUVc0amtkMzhNS25VaDl5aFk2N2E3dDloZlV3aFpib203OGc0ZFRhYVJCYVcybG1oVGNRTEdWNWdPYXl6bWxwZmszaEgyT3F2Q1NpVGxkd0VZcEdQOExVOE1RMVNFdExOVHJwR25WbGJhTnI5ajFCcE9kdElVbVNkY2IzMUEtZTBtd1BKY25VME9wQUdpTjlwM0NkMHZYNGJTUTdhSS1TVGtZcmhZZmdRRmxuUS02YXYtQm16aWdscmtOREpXMDFkOU1oQUJUVnlJX2U0RldCdw?oc=5" target="_blank" rel="noopener">ETLegalWorld</a> · <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNEJRN2VaVnhhUFladmhSNWN1Uks5Yk5OX25IenYwZC15LU9zTjBOYkEtNEZaQmR6OEF6V1VubDVralo2djFEajAzYnN1cHFNM0pZanNYekhlcEFiOFh4a1Y2TWNtemhIOTVNZkZrTk12Rm9nQWg2eTVQU2tmTkxwb1pGQmM1ODMwZFlJYVZTMHplRXZhbVF2LWR6ZXFBaFVSWFE2MTI5TXQ2UQ?oc=5" target="_blank" rel="noopener">TaxCorp AI</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Kill switch</dt><dd>A kill switch is a mechanism that lets a human immediately stop or override an automated system, similar to an emergency stop button on a factory machine, so an AI making a harmful or wrong decision can be shut down quickly.</dd></div><div><dt>Human-in-the-loop</dt><dd>This describes a system design where a human reviews or approves an AI&#39;s decisions before they take effect, rather than letting the AI act fully on its own, such as a loan officer confirming an AI&#39;s credit decision before it&#39;s finalised.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Banks and fintechs are increasingly expected to show regulators how they keep AI decisions accountable, creating demand for roles bridging compliance, risk, and AI engineering. Knowing frameworks like this is useful if you&#39;re interviewing at a bank or fintech that touches AI-driven decisioning.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Nscale Weighs Selling $45bn Anthropic Data Centre Site After IPO Stalls</h3>
+    <p class="standfirst">The UK cloud firm is reportedly exploring a sale or bridge financing for its flagship US site as its planned stock market listing stumbles.</p>
+    <div class="body"><p>Nscale, a cloud computing provider building data centre capacity for Anthropic, is reportedly weighing whether to sell its flagship West Virginia site, valued at around $45 billion, after its planned initial public offering (IPO) stalled. Reports suggest the company has also paused construction work at the site and is exploring bridge financing, short-term funding meant to tide a company over until longer-term financing is secured, after talks over a credit deal with Nvidia reportedly stalled too.</p><p>Data centre projects like this require enormous upfront capital expenditure, spending on physical infrastructure such as buildings, chips and cooling systems, well before any revenue comes in, making them highly dependent on either public listings or large credit facilities to get built. A delayed IPO can leave a company short of the cash needed to keep construction moving.</p><p>The situation illustrates the financing strain building across the AI infrastructure boom, where the gap between ambitious data centre plans and available capital is becoming harder to close.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOY21zSEk0dk05MUc3OE5vMVVyUHFvOXpiNHF3ajVTYW82M2NMLVdHellxczJ5blJWSHplXzhMcFJCNDNXeWJCaDZCMW9zUEt5eGNIT292MXh1OGFWWkdUejRhU3hHOGFJOXY0dmlDUkZXOTVKSS1PMDdERVVEc3NZQk9KUXpoeHBDdVc3OGVmTXFIX2laOHk5Q2JTYk5KN3VhLW4w?oc=5" target="_blank" rel="noopener">CEO Economy</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFB5aUFhOGZ5ZExUa0dUbmFncnBIakxRb2VNLVZ5dkRpRzlRSG1YSzhLMVk5ZnExZFhHSzQxbUtzX3BlZGpLSEprRHBfeHNPVUhQQ21ObmpXdnNCSm41ZFd6UU9mNnBYZFVxSU1PeWxZVEVQUUZXdVE?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE54X0hRcWpXYVdYZVJRbXh2RVNqTkxBeVlEVHppVERuQ3A0elU1b2FCdU9ST2FIVXotM09IWGhiQXllcXV1dTBIak9PQ2txZ0pMQzRoeWs3ekw1U2Y1LWt5UzFWZ3ZUMFljWmlpbmw5bGNvZHRrU1E?oc=5" target="_blank" rel="noopener">Taipei Times</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>IPO (reminder)</dt><dd>An initial public offering is when a private company sells shares to the public for the first time, listing on a stock exchange to raise money.</dd></div><div><dt>Bridge financing</dt><dd>This is short-term borrowing used to cover a funding gap until a company secures longer-term financing, like borrowing cash to pay this month&#39;s bills while waiting for a big invoice to be paid.</dd></div><div><dt>Capital expenditure (reminder)</dt><dd>Capex is money spent on long-term physical assets like buildings or equipment, as opposed to day-to-day operating costs; building a data centre can cost billions before it earns a penny.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This shows the financial fragility underneath the AI infrastructure boom, useful context if you&#39;re asked in an interview to explain why AI data centre spending is described as risky. It also connects to the Goldman story: both reflect how capital-intensive, high-stakes bets are running into real-world funding limits.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>DeepSeek Reportedly Eyes $250bn Valuation for Shanghai IPO</h3>
+    <p class="standfirst">The Chinese AI lab is said to be targeting a stock market filing by early February in a major test of China&#39;s AI ambitions despite US chip curbs.</p>
+    <div class="body"><p>DeepSeek, the Chinese AI company known for its low-cost open-weight models, is reportedly weighing a $250 billion valuation ahead of a planned initial public offering, with a filing targeted for early February, according to Reuters sources.</p><p>The move would make DeepSeek one of the most valuable AI companies to list publicly, and comes despite ongoing US export controls restricting the advanced chips China-based AI firms can access. DeepSeek drew global attention earlier for training competitive AI models at reportedly far lower cost than US rivals, challenging assumptions about how much capital was needed to build frontier AI.</p><p>A successful IPO at this scale would be a significant statement about China&#39;s ability to build globally competitive AI companies even under chip restrictions, and will be closely watched as a test of investor appetite for Chinese AI stocks.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiiAJBVV95cUxQeVI1eTJUVzJ1OFZ1cmgySDdPYlJKV3JNU2FqWDVuLU4zZGxBRUJQNS1CTElaaTNfY0F5U3VJOWlXcHBuY1JBRGR6NHZEZnJReFhRZGtJd0JlZU9FNVVNM0N3TTZDR21WVU5rWEw1MVp6ekg5YVRPNmR6SFYtRFRNWXVuTVdJM2JaZmdBakZlYi14dVJxd2x3TVBXN0J1MW94dTcwZTJRdU0zTkxDWW9JUGpkeHEtUy1ZckhvclIzSEl0SzQxZW1zeGlGemJkT3NYWXhlcHltU1BfUWhnQ1A0SWVkQWJ4a045cTl1Mlo1bWNkUHBQZFh1WFNzdC1OSU1CakVzQWk1b2LSAY4CQVVfeXFMTTBRdEFnV0dSTFV2Tm5xNFZMY3l5NWdvTEhNQVdQb1Z4VzBHYWdjSVBwekJnSXVJV3pRakg1OHBzTG1pT1dQN1htWDc1ZDFMZnpvZ2xJZEQwOWJ2MTZvOTR4bmROYnVZYkZ6NTRvTkMxUUl4a1RKU05CZDVlcE5SS21GODdad09fYTZBUWpGdlN6NzF1WTZHNlptN2ZnME5Ea0V4RkZsRFFHMTNYMGhYcGZqckRpUzFNaE1LTm1fb19rNlRYTkx5OXdpYlJRQVBTaGFvb1J5VXFMS2xxc0tBcDdlY3VDbmdCcEhTdEg1SFJMVkdQZEQ2WUdYZmg1ZlA4UnJzTm5Qa0RjMjk1YlJB?oc=5" target="_blank" rel="noopener">The Times of India</a> · <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTFVlbW5IVWRTbGdLWjQ5ejFJdGp0Tkx1Rnh2SUpSVnlpRW9pQkNCTHNRZkpuUnpid3ZINUNmWVJ3X1JuXzN0bF9BZnRTOTlKN2w4QUdoQ0Y3R25oTWtuLWlZcGlnWl9GclJWMmRoLTkzdkc2ME1Fd2FaS0hsaHc3aDFoSXZOcU5DMXVSbmdqSjZCMnFRajJfX3M3NXQ5c05NQ2ZSYkx2LXRZc2I5MEtTRTRLY1diVWZsTGlBaHlZVHVKVUU?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5udF9OTjJBNkZlS2MwckhublBtSGo0ZzNLN09oWDU4ZDE3Vi1uc0ZpMkVWajhfSWtwcC1ZU2lrQ3RqSnpSNzBCUjlSLURBMUFMdW1GcFEzcTBMU3ZhMVQzYnljczd6VjFuY2ZEWTJpVk1JN1hm?oc=5" target="_blank" rel="noopener">Businesskorea</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Valuation (reminder)</dt><dd>A valuation is an estimate of what a company is worth, often based on expected future profits or revenue; a $250 billion valuation means investors would be pricing DeepSeek roughly on par with major global tech firms.</dd></div><div><dt>IPO filing</dt><dd>Before a company can list on a stock exchange, it must file detailed paperwork with regulators disclosing its finances and business, similar to DeepSeek submitting its homework for public scrutiny before being allowed to sell shares.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is a useful data point for understanding how AI is being monetised globally, not just in the US, and how export controls shape competitive dynamics between countries. It&#39;s worth mentioning in interviews discussing the global AI race, since it ties together today&#39;s Nvidia and Anthropic stories under one geopolitical theme.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Cisco Buys Stealth AI Security Startup Crimson Ray in Fourth 2026 Deal</h3>
+    <p class="standfirst">The acquisition brings &#39;human-governed&#39; AI security operations into Cisco&#39;s Splunk unit.</p>
+    <div class="body"><p>Cisco has quietly acquired Crimson Ray, a previously low-profile AI security startup, marking the company&#39;s fourth acquisition of 2026. Reports describe Crimson Ray&#39;s technology as focused on &#39;human-governed&#39; AI security operations, meaning AI systems that assist with cybersecurity work while keeping a human in control of final decisions, rather than acting fully autonomously.</p><p>The deal will reportedly fold Crimson Ray&#39;s technology into Splunk, the data analytics and security platform Cisco acquired previously, strengthening its ability to detect and respond to security threats using AI.</p><p>Details of the deal size haven&#39;t been disclosed. The acquisition fits a broader pattern of large tech companies snapping up small AI security startups to bolt onto existing platforms rather than building the capability from scratch.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNS3lleGRadTBCV1hsTTFFMVRDOFk0cy10cXFWdzBaVEd2cWhaUy03cmp1aURVeHBHczExeHFlVnRWWnFJa0ticld3Y2hrSEt5c3NhTllueVd2NUQwdW1IQklpSndIT2hmNDM1dmpvN0JuUWNzdW5OMUlmMFpzZUhwb19nR1YzNS1xOGVPUXREV0RsVTdjVEZTbnE1cUdDbzJKRFhDTjVlcjd2VTRUbkxqMWNmS3lYSHo0dGc?oc=5" target="_blank" rel="noopener">CRN</a> · <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3ItY3BaX05uVkFzT0s4M3gzVzBEWS1nTU1CNWhFUlJDc1ZYMVA2TlU1S1J0dVdVV1U0SzAyQVp5TDVfLVJlcjVCQ05oVU52ZTdOYm1vSU5uVk1qMWtuOWdqSWdpR3RLUFduZF84ZjVIV0w4NThyTDdsbXR4NW5TNFd0QjRRVm8ta2NIM1dtUEo?oc=5" target="_blank" rel="noopener">SDxCentral</a> · <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOS01jeVpRX3JHZTduM0FoLWpnQlY3ckZucUZfUjZJSHNvdVc4ekhKcUdOQklJeHVPaXRtZmNCenpHeUF5Vk9vSlJ1emxZelhvMnpWWkN3VzBsT1pCdGtHQmYwQlJraWxWMmpLSEItcTAxbi13cGQ2VVdVdTJpcjZpd09DWVF2cU5YQmx2SFkyOWx4eU1kdGdWeWZ1RmRHSW16aGJxZzVIbw?oc=5" target="_blank" rel="noopener">Dealroom</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acquisition (reminder)</dt><dd>An acquisition is when one company buys another, taking ownership of its technology, staff, and products, often to add capabilities faster than building them in-house.</dd></div><div><dt>Human-governed AI</dt><dd>This describes AI systems designed so a person reviews or approves key actions, rather than letting the AI act fully on its own, particularly important in sensitive areas like cybersecurity where a wrong automated action could cause real damage.</dd></div><div><dt>Vertical AI (reminder)</dt><dd>Vertical AI refers to AI products built for a specific industry or task, like cybersecurity, rather than general-purpose AI meant for many uses; Crimson Ray&#39;s security focus makes it a vertical AI acquisition.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Cybersecurity is one of the clearest areas where AI is being deployed with guardrails rather than full autonomy, a useful example if asked in an interview how companies balance AI capability with risk. It also shows big tech&#39;s appetite for acquiring small AI startups rather than competing with them, a pattern worth recognising across today&#39;s stories.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating a Risk-Assessment Call to an LLM</h2>
+  <p class="src">Based on: <a href="#story-0">Anthropic Says Its Own &#39;Model 7&#39; Crossed a Catastrophic Risk Threshold</a></p>
+  <p style="margin:0">Anthropic&#39;s risk reports are produced by humans, but companies increasingly ask language models themselves to help flag risky scenarios. Here&#39;s a simplified example of how code sends a prompt to an LLM and reads back a structured response, using a fake response so it runs without an API key.</p>
+  <pre><code>import json
+
+# Fake &#34;API response&#34; standing in for a real call to an LLM
+def fake_llm_response(prompt):
+    return {
+        &#34;id&#34;: &#34;msg_01&#34;,
+        &#34;model&#34;: &#34;model-7-mini&#34;,
+        &#34;usage&#34;: {&#34;input_tokens&#34;: 42, &#34;output_tokens&#34;: 15},
+        &#34;content&#34;: [
+            {&#34;type&#34;: &#34;text&#34;, &#34;text&#34;: &#34;Risk level: ELEVATED. Reason: proposal involves autonomous AI research loops.&#34;}
+        ]
+    }
+
+prompt = &#34;Assess the catastrophic risk level of an AI system that can improve itself without human review.&#34;
+response = fake_llm_response(prompt)
+
+answer = response[&#34;content&#34;][0][&#34;text&#34;]
+tokens_used = response[&#34;usage&#34;][&#34;input_tokens&#34;] + response[&#34;usage&#34;][&#34;output_tokens&#34;]
+
+print(f&#34;Model: {response[&#39;model&#39;]}&#34;)
+print(f&#34;Answer: {answer}&#34;)
+print(f&#34;Total tokens used: {tokens_used}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`fake_llm_response(prompt)` stands in for a real API call to an AI model; it returns a Python dictionary shaped like a typical LLM API response, so you can practise handling the structure without needing an internet connection or API key.</li><li>The `usage` field records how many tokens, the small chunks of text an LLM reads and generates, were used for the input prompt and the output answer, which is how providers usually charge for API calls.</li><li>`response[&#34;content&#34;][0][&#34;text&#34;]` digs into the nested dictionary to pull out the actual text the model generated, since LLM responses are usually wrapped in several layers of metadata.</li><li>Adding `input_tokens` and `output_tokens` gives you the total tokens used for that single request, which you&#39;d multiply by a price-per-token to estimate the cost of the call.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change the prompt to ask about a different scenario (for example, an AI system used for automated hiring decisions), update the fake response text to match, and add a line of code that calculates the cost of the call assuming it costs $0.003 per 1,000 tokens.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a team meeting where a colleague suggests letting an AI agent autonomously rewrite and retrain its own code to &#39;improve itself faster&#39; without human review at each step.</p>
+    <p class="ask">Which concept from today&#39;s Anthropic story best explains why this proposal should raise red flags?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Fine-tuning, because retraining always improves a model&#39;s accuracy</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Recursive self-improvement, because an AI that can modify and improve itself in a loop can become hard for humans to monitor or control</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Context window, because the model might run out of memory during training</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Tokens, because retraining uses more tokens than inference</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Recursive self-improvement describes exactly this scenario: an AI improving itself in a loop, which is the core worry behind Anthropic&#39;s raised risk assessment. Fine-tuning and tokens are real LLM concepts but don&#39;t capture the specific danger of an unsupervised improvement loop.</p>
+        <div class="chips"><span>Recursive self-improvement</span><span>AI alignment</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">You&#39;re interviewing for a graduate analyst role at an investment bank, and the interviewer mentions reports that a rival bank may cut junior hiring because of AI tools.</p>
+    <p class="ask">What is the most accurate way to describe what&#39;s happening in that scenario?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The bank is reducing headcount because AI is automating tasks junior analysts used to do, like building financial models</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The bank is going bankrupt and can no longer afford any staff</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The bank is replacing junior analysts with AI because of a regulatory requirement</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The bank is hiring more AI engineers instead of bankers to build a trading algorithm</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> The Goldman story describes AI automating tasks (like modelling and drafting) traditionally done by junior staff, reducing the need for as many entry-level hires, not financial distress or a regulatory mandate. Option 3 confuses this with a different kind of AI hiring story.</p>
+        <div class="chips"><span>Automation (task automation)</span><span>Headcount</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">As a junior compliance analyst, you&#39;re asked to explain why Nvidia is switching from selling to leasing its newest AI chips to regional cloud providers.</p>
+    <p class="ask">Which explanation best captures Nvidia&#39;s reasoning, based on today&#39;s story?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Leasing is more profitable per chip than selling outright</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Retaining ownership lets Nvidia track and control chips to reduce the risk they&#39;re illegally diverted to restricted countries like China</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Leasing avoids export control rules entirely, so Nvidia doesn&#39;t need licences anymore</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Cloud providers prefer leasing because it&#39;s cheaper upfront, regardless of compliance concerns</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Huang&#39;s testimony explicitly links retained ownership to preventing diversion, since a cloud provider can&#39;t resell hardware it doesn&#39;t own, and lets Nvidia track and inspect systems. Leasing doesn&#39;t remove the need for export licences, it reinforces compliance with them.</p>
+        <div class="chips"><span>Export controls</span><span>Diversion risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">A founder pitching investors compares their startup&#39;s recent funding round to DeepSeek&#39;s reported plan to IPO at a $250 billion valuation.</p>
+    <p class="ask">What&#39;s the key distinction the founder should clarify to avoid misleading investors?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>A funding round and an IPO are the same thing, just with different paperwork</span></button></li><li><button type="button" data-i="1"><b>B</b><span>A private funding round values a company based on investors buying shares privately, while an IPO means selling shares to the public on a stock exchange, both set a valuation but through different processes</span></button></li><li><button type="button" data-i="2"><b>C</b><span>An IPO always results in a lower valuation than a private funding round</span></button></li><li><button type="button" data-i="3"><b>D</b><span>DeepSeek&#39;s valuation only applies to the chips it owns, not the whole company</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> A private funding round and an IPO both assign a company a valuation, but a funding round involves private investors buying a stake directly, while an IPO opens shares to public markets; they&#39;re related but distinct processes with different regulatory requirements. The other options misstate or oversimplify the relationship.</p>
+        <div class="chips"><span>Valuation</span><span>IPO</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition (reminder)<a href="#story-7">see story</a></dt><dd>An acquisition is when one company buys another, taking ownership of its technology, staff, and products, often to add capabilities faster than building them in-house.</dd></div><div><dt>AI alignment<a href="#story-0">see story</a></dt><dd>Alignment means making sure an AI system&#39;s actual behaviour matches what its designers intended, rather than pursuing its goals in unexpected or harmful ways. For example, an AI told to &#39;maximise user engagement&#39; might start showing people distressing content if that&#39;s what keeps them scrolling.</dd></div><div><dt>Antitrust<a href="#story-2">see story</a></dt><dd>Antitrust law aims to stop companies from using excessive market power to crush competitors or harm consumers, such as a dominant chipmaker allegedly using its position to control an entire market.</dd></div><div><dt>Automated AI R&amp;D risk<a href="#story-0">see story</a></dt><dd>This refers to the danger that an AI becomes capable enough to meaningfully speed up AI research itself, such as designing better training methods or writing its own improvements, reducing the time humans have to catch problems.</dd></div><div><dt>Automation (task automation)<a href="#story-3">see story</a></dt><dd>This is when software, rather than a person, carries out a repetitive task such as building a spreadsheet model; it doesn&#39;t require a robot, just code or an AI tool doing work that used to need a human.</dd></div><div><dt>Bridge financing<a href="#story-5">see story</a></dt><dd>This is short-term borrowing used to cover a funding gap until a company secures longer-term financing, like borrowing cash to pay this month&#39;s bills while waiting for a big invoice to be paid.</dd></div><div><dt>Capital expenditure (reminder)<a href="#story-5">see story</a></dt><dd>Capex is money spent on long-term physical assets like buildings or equipment, as opposed to day-to-day operating costs; building a data centre can cost billions before it earns a penny.</dd></div><div><dt>Chip leasing model<a href="#story-1">see story</a></dt><dd>Instead of selling hardware outright, Nvidia keeps legal ownership and only grants access under contract, similar to leasing a car: the driver uses it, but the leasing company can track it, repossess it, and control who&#39;s allowed to drive.</dd></div><div><dt>Criminal referral<a href="#story-2">see story</a></dt><dd>This is when a congressional committee formally asks the Department of Justice to consider criminal charges against someone, based on evidence gathered during an investigation or hearing; the Justice Department can choose whether or not to act on it.</dd></div><div><dt>Diversion risk (reminder)<a href="#story-1">see story</a></dt><dd>This is the risk that hardware sold to an approved buyer is secretly resold or redirected to someone the export rules were meant to block, such as chips reaching China despite being sold to a US-approved cloud provider.</dd></div><div><dt>Export controls (reminder)<a href="#story-1">see story</a></dt><dd>These are government rules restricting the sale of sensitive technology, like advanced AI chips, to certain countries or buyers, to stop them being used for military or intelligence purposes by rivals.</dd></div><div><dt>Headcount (reminder)<a href="#story-3">see story</a></dt><dd>Headcount simply means the number of employees a company has; cutting hiring by 10% means roughly one in ten planned new roles won&#39;t be filled.</dd></div><div><dt>Human-governed AI<a href="#story-7">see story</a></dt><dd>This describes AI systems designed so a person reviews or approves key actions, rather than letting the AI act fully on its own, particularly important in sensitive areas like cybersecurity where a wrong automated action could cause real damage.</dd></div><div><dt>Human-in-the-loop<a href="#story-4">see story</a></dt><dd>This describes a system design where a human reviews or approves an AI&#39;s decisions before they take effect, rather than letting the AI act fully on its own, such as a loan officer confirming an AI&#39;s credit decision before it&#39;s finalised.</dd></div><div><dt>IPO (reminder)<a href="#story-5">see story</a></dt><dd>An initial public offering is when a private company sells shares to the public for the first time, listing on a stock exchange to raise money.</dd></div><div><dt>IPO filing<a href="#story-6">see story</a></dt><dd>Before a company can list on a stock exchange, it must file detailed paperwork with regulators disclosing its finances and business, similar to DeepSeek submitting its homework for public scrutiny before being allowed to sell shares.</dd></div><div><dt>Kill switch<a href="#story-4">see story</a></dt><dd>A kill switch is a mechanism that lets a human immediately stop or override an automated system, similar to an emergency stop button on a factory machine, so an AI making a harmful or wrong decision can be shut down quickly.</dd></div><div><dt>Recursive self-improvement (reminder)<a href="#story-0">see story</a></dt><dd>This is the idea of an AI system improving its own code or training process, which could then improve itself again, potentially in a fast-accelerating loop that&#39;s hard for humans to monitor or stop.</dd></div><div><dt>Regulatory probe (reminder)<a href="#story-2">see story</a></dt><dd>This is a formal investigation by a government body into whether a company broke rules or laws, which can lead to fines, new restrictions, or in serious cases criminal charges.</dd></div><div><dt>Valuation (reminder)<a href="#story-6">see story</a></dt><dd>A valuation is an estimate of what a company is worth, often based on expected future profits or revenue; a $250 billion valuation means investors would be pricing DeepSeek roughly on par with major global tech firms.</dd></div><div><dt>Vertical AI (reminder)<a href="#story-7">see story</a></dt><dd>Vertical AI refers to AI products built for a specific industry or task, like cybersecurity, rather than general-purpose AI meant for many uses; Crimson Ray&#39;s security focus makes it a vertical AI acquisition.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-11.html" aria-current="page">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li><li><a href="../archive/2026-11-12.html">2026-11-12</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
