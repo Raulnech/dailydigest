@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Saturday 12 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Saturday 12 December 2026 · 16 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>OpenAI&#39;s GPT-6.3 Astra claims to process video and audio natively instead of converting them to text transcripts first.</li><li>Anthropic joins the Nasdaq 100 on 21 December, forcing index funds to buy in regardless of their view on the stock.</li><li>A Fed governor has named AI as the single biggest threat to financial stability, even as bank stocks slide into bear-market territory.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">OpenAI launches GPT-6.3 Astra, claims it beats rivals at a tenth of the cost</a></li><li><a href="#story-1">AI claims proofs of two famous unsolved maths conjectures</a></li><li><a href="#story-2">OpenAI, Google and Anthropic reportedly lean on the same small group of data suppliers</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Anthropic to join Nasdaq 100 on 21 December with reported $12.7bn passive inflow</a></li><li><a href="#story-4">Fed&#39;s Lisa Cook names AI as the top threat to financial stability</a></li><li><a href="#story-5">US bank stocks slide into bear-market territory amid economic fears</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Iconiq raises $5.66bn for its eighth flagship venture fund</a></li><li><a href="#story-7">Exa raises $500m Series D at $7bn valuation to build search for AI agents</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>OpenAI launches GPT-6.3 Astra, claims it beats rivals at a tenth of the cost</h3>
+    <p class="standfirst">The new flagship model processes video and audio directly rather than via transcripts, as the race with Anthropic and Google intensifies.</p>
+    <div class="body"><p>OpenAI has released GPT-6.3 Astra, its newest flagship AI model, saying it can &#39;natively&#39; understand audio and video for the first time rather than relying on tools that first convert footage into still frames and text transcripts. The company claims the model outscores Google&#39;s Gemini 4 Neon and Anthropic&#39;s Claude Fable 5.2 on the Terminal-Bench 4.1 coding benchmark, a standardised test used to compare how well models handle real software tasks, while costing a tenth as much per task as Fable. OpenAI is also raising usage limits for subscribers threefold and making the model 25% faster via its API, the system other companies use to plug the model into their own products.</p><p>The launch comes roughly a month after GPT-6.2 Astra, which reportedly landed to a lukewarm reception, underlining how quickly AI labs are now cycling through model releases to stay ahead of competitors. OpenAI says the model is better at tasks like financial modelling, legal research and engineering drawings, and can process sound as &#39;tokens&#39; - the small chunks of data models actually compute on - in the same way it handles text and images, letting it pick up tone of voice or the timing of a bounce in a video.</p><p>The release lands amid growing public calls to slow the pace of AI development, given concerns about safety testing keeping up with capability gains. For now, the bigger story is economic: if OpenAI&#39;s cost claims hold up, cheaper, faster frontier models could squeeze margins across the industry and accelerate adoption in professional sectors like banking and law.</p></div>
+    
+    <p class="src">Sources: <a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">OpenAI News</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra" target="_blank" rel="noopener">The Verge</a> · <a href="https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html" target="_blank" rel="noopener">Tech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Native multimodality</dt><dd>This means a model processes sound, images and video directly as its own type of data, rather than first converting them into text. It&#39;s like reading sheet music directly instead of having someone describe the notes to you in words first.</dd></div><div><dt>Tokens</dt><dd>Tokens are the small chunks of text, image or (now) audio/video that a model breaks input into before processing. A short English sentence might be 5-10 tokens; providers often charge per token, so fewer tokens per task means lower cost.</dd></div><div><dt>Benchmark</dt><dd>A benchmark is a standard test used to compare different AI models on the same task, similar to a school exam used to rank students. Terminal-Bench 4.1 tests coding ability specifically.</dd></div><div><dt>Frontier AI model</dt><dd>Reminder: a frontier model is one of the most capable AI systems available at a given time, pushing the current limits of what&#39;s possible, as opposed to smaller or older models.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Faster, cheaper frontier models widen the pool of companies that can afford to build AI products, creating demand for engineers who can design around model limits and costs. In an interview, being able to explain why multimodal processing (rather than bolted-on transcription) matters for cost and accuracy is a strong signal of genuine understanding.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>AI claims proofs of two famous unsolved maths conjectures</h3>
+    <p class="standfirst">Reports say OpenAI has posted claimed proofs of Schanuel&#39;s conjecture and the abc conjecture, unsettling young mathematicians about their future in the field.</p>
+    <div class="body"><p>According to Reuters and other outlets, OpenAI has posted claimed proofs of Schanuel&#39;s conjecture and the abc conjecture, two long-standing open problems in number theory that mathematicians have worked on for decades without resolution. The reports describe a shift in which AI systems are starting to tackle problems once considered the preserve of elite human mathematicians, rather than just assisting with calculation or formatting.</p><p>These are not textbook exercises: a conjecture is a mathematical statement believed to be true but not yet proven, and resolving one typically earns significant academic recognition. Proofs of this kind usually require careful human verification by specialists before the wider mathematical community accepts them as valid, a process that can take months or years.</p><p>Reuters also reports that young mathematicians are now questioning where they fit into a field where machines can apparently generate novel, high-level proofs. If verified, the claims would mark a notable leap in AI reasoning ability beyond pattern-matching into genuine mathematical discovery, though the scale of the claims means independent scrutiny will be closely watched before anyone declares victory.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOUWxRR0ZxdExNZkgyYm81X1cxRE9WZ0JTT0N1MGsyZUhNcEJiZGxSQWhYeEprU3VzaGVRX2w3SXhHSEowcFJTWDlkN09ucUFmRl9SVFBSTUVGM2pFNk9yTHBxSmllTXFCQzVyUkJVRzBQZHVwUGFUSDktSHF6ZFZ6a3RqX0VSVTMyUXVJb0w5V0dTYTJNTERXN3hkTENaTi1tLVdRM25saUJ2LW1wWFQzM3Z3?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE05WWd0UUl0QTI2dTBGSGJveWM0Zk1FcHFRekZHMGhmd3dySTJ5Z3R5eWI1dmk0bVVjYkY0c0lhRnVDeVlTNW5sZm1PYVNJT090cWVnS3VxRWZzR0ZOMFdOTi1qRGFPUQ?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTTVwcTZvaVY2b2MwSF9JNHNQR2NqZU5NMWxGN1ZWMDAzXzZxMGJCYWNvTUFNMld1SlU5by11X3VfNmQ1RmdUZERjVkVZN1lQT2Z5S0xHUjhfT1ZOSjhybFdnVWRUQ3M3eXhCWkd6OHo1M1p4TjFhZzgxa3NMSGFiZ3BVV0p2UGY1?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Conjecture</dt><dd>A conjecture is a mathematical statement that looks true based on evidence but hasn&#39;t been formally proven. Think of it like a strong hunch that still needs a watertight argument before it counts as fact.</dd></div><div><dt>Proof verification</dt><dd>This is the process where other experts carefully check every step of a claimed proof to confirm it&#39;s actually correct and doesn&#39;t contain hidden errors or gaps.</dd></div><div><dt>Automated theorem proving</dt><dd>This refers to AI systems generating logical proofs for mathematical statements on their own, rather than a human working them out step by step.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If AI can genuinely produce verified research-level proofs, it changes what &#39;doing maths&#39; looks like as a career, shifting value toward framing problems and verifying machine output rather than manual derivation. This is worth raising in any interview about AI capability limits - ask what verification process exists before trusting a claimed result.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>OpenAI, Google and Anthropic reportedly lean on the same small group of data suppliers</h3>
+    <p class="standfirst">A new study finds the leading AI labs often source their training data from an overlapping handful of providers, raising questions about competition and bottlenecks.</p>
+    <div class="body"><p>A study reported by The Decoder and MLQ.ai finds that OpenAI, Google and Anthropic - three of the biggest AI labs - rely on a surprisingly small, overlapping group of suppliers for the training data that teaches their models. Training data is the text, images and other material a model learns from before it&#39;s released, and is widely seen as one of the main ingredients separating leading models from the rest.</p><p>This challenges the assumption that each lab has a unique data advantage. If the same suppliers are feeding multiple competitors, it suggests the real bottleneck in AI development may increasingly be compute and engineering talent rather than exclusive access to data, and that data quality differences between top labs could be smaller than marketing suggests.</p><p>The finding also raises a concentration risk: if a handful of suppliers control much of the valuable training data market, they gain outsized pricing power, and any legal or quality problems with that data could ripple across every lab that uses it. Expect more scrutiny of data licensing deals and possibly new entrants trying to build differentiated data supply chains.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxPSzl2aTRTZDJya01YSlVNempsalRLX093S0VNYTVHalZ2TjlNUXJQdjJXbnBwTzBQV0FLclY0YnlfckU1UHFlcE1obldRYTUyUll4SVcxV0gteVB0MF81VmJmckxTVXZqamVPeXB6eWUycC1zQzQyc3lkcVdyeFdMNlNPWHF3eHVBeFBwdTBZaFgtVnVBQlpLZGF6d1RvelQ4R1V6MXRCYXlqNXpEVy1Odg?oc=5" target="_blank" rel="noopener">The Decoder</a> · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNSzliQ0cwcHlobmFEeFNsOE1iLWtqcDdqWXd6RUZZbVhTSmxVajAtMVA0VWxGNWx6ZGRrblpMb1h3YmxwSXJGT0tnbEhoZU1hUkp6NHFGcDNrMmZsNklUVlhzN1BVLU8wejJHWVFOS1o4MUdHNC1yOXpFUE92SVdLcldlOEU3VThlQXN5MkRHaGpCV1hjczhZRjN4TQ?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Training data</dt><dd>Reminder: training data is the large body of text, images or other content used to teach an AI model patterns before it&#39;s deployed, much like the textbooks and practice problems a student studies before an exam.</dd></div><div><dt>Data licensing</dt><dd>This is the practice of paying a data owner for the right to use their content to train an AI model, similar to how a radio station pays royalties to play a song.</dd></div><div><dt>Concentration risk</dt><dd>Reminder: this is the risk that comes from depending too heavily on a small number of sources or counterparties, so that a problem with one of them affects many others at once.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding where training data actually comes from is useful for anyone evaluating AI vendor claims or doing due diligence on an AI startup&#39;s &#39;moat&#39;. It also connects to today&#39;s maths story - questions about data provenance matter even more when models are producing novel outputs like proofs.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Anthropic to join Nasdaq 100 on 21 December with reported $12.7bn passive inflow</h3>
+    <p class="standfirst">The AI company&#39;s fast-track entry into the benchmark index means tracker funds must buy its shares regardless of their own view.</p>
+    <div class="body"><p>Anthropic is set to join the Nasdaq 100, the index of the largest non-financial companies listed on the Nasdaq exchange, on 21 December, according to multiple reports. Its inclusion is reportedly drawing around $12.7bn in buying from passive index funds, which automatically purchase shares of every company in an index they track rather than picking stocks individually.</p><p>The move follows what reports describe as a record initial public offering (IPO) for Anthropic, and marks an unusually fast path from going public to joining a major benchmark index - normally a company needs a sustained track record before qualifying. Nasdaq 100 membership also brings continued visibility among the world&#39;s biggest technology and AI names.</p><p>The scale of the passive inflow illustrates how index inclusion can move billions of dollars with no analyst making an active buy decision - the money follows the rules of the index, not anyone&#39;s judgement on valuation. For retail investors with index-tracking pension funds, this likely means indirect exposure to Anthropic whether they chose it or not.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOcnN3UzU5aFpfUHpRZEFNWGp2T1I1c2RRNFhNWUF3ZHlWRXVjSW1VLTZNZmVTUFkwYVV4OGg4YURuN0pzTXpqN3lpVTVjSGlnWW1Hdlg5OFByY3UyMy1XempjWlh6Y1JPMlFUTUlmcHRQUk9VQUh3dmxQb1ltSVQ4aEdTSmF1dTVoTnc?oc=5" target="_blank" rel="noopener">Brief IA</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE05dW1id09fRGE0TURSQTRvU3RJRGF3ZEhmaTdlMU9adEhXS3FmQ2hNZEIzaXdPSUJaRXNjX2c4a05ITGFDNmFaajhEMEtlOUVNYzVQVEVSWGYwa3EzeEFkRm5aN1VnamF0RjVZSGtrU1JkQW93bWc?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMigwJBVV95cUxOYzJqUnhpaU5sQl9PODdSckRoZTA3TndJRmE3elVSYjJRbjB4U3lzY3FiUnBtQk5SLWpXa1hQSV9TYk5PeHpQUWhpTWRXV0ZWdDBRN3RDZTR3eVYyT0plQm1EZ0JiWHUycmZKVk1ueVA3RmViQ3IxZ1E0NzBWRkRzNVI2RGxDeExnVFZWYlB5Y015Z2stdGNsaG9sZ0w4UTNpRWIxcWV3dHJqN1F6QlBQV1M1UE9neDY3Rm05a09MX2hrUEVnSkRfaWVsRUxadW9XQTg5ajhiQjlsOE1EYm1hWDRJVjFWaUp6c3RkaDlzTXdLMy1leTZxbWZKMTRFbEFReEQ40gGIAkFVX3lxTE1sZzFrVVk4VnNXWUhuVHo0QzRycUNHcUVEM192X19DTUZTcV9jQTkteFFmOVhZSDFmX0Y0V1M2bzlNZ3dBTXk2SHBiNEZkSGxTYkE0U1VRQ0xSUVFQOTNBM1g5VlhsV25aa0JzcFA4ZEZXdjF5U2swblFXdC1RRnFLa1dVQWdhNmktMTJTb09kNDJRZXVkenlzQzBLTWFMdUppcDNQeXRmZGFRUmJBMElkR0NQLTZKNW8xeDN5alREeWxhYVp4dFhoNGtoUUR1M2VoVVJRbGJ3a2pULTB4NFFKekxYNUdrU2Z0dTBWaWhQa0poVnhHVF90YzIyMUpOcHEzMU50SS1kMA?oc=5" target="_blank" rel="noopener">The Times of India</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Nasdaq 100</dt><dd>This is a stock market index tracking the 100 largest non-financial companies listed on the Nasdaq exchange, widely used as a benchmark for big tech performance.</dd></div><div><dt>Passive investing</dt><dd>This is an investment strategy where funds simply buy whatever is in an index, rather than having a manager pick individual stocks. If a company joins the index, passive funds must buy its shares automatically.</dd></div><div><dt>IPO</dt><dd>Reminder: an initial public offering is when a private company first sells shares to the public on a stock exchange, turning it into a publicly traded company.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Index inclusion events are a useful interview topic for finance roles - they show you understand how market structure, not just company fundamentals, can move share prices. It also links to today&#39;s systemic risk story: as AI firms grow large enough to enter mainstream indices, more of the financial system becomes tied to their fortunes.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Fed&#39;s Lisa Cook names AI as the top threat to financial stability</h3>
+    <p class="standfirst">A Federal Reserve governor says artificial intelligence poses the biggest risk to the financial system, while insisting the US remains resilient.</p>
+    <div class="body"><p>Federal Reserve Governor Lisa Cook has reportedly identified AI as the single largest threat to financial stability, according to Wisevoter, even as she maintained that the broader US financial system remains resilient. The comments add a senior US central banker&#39;s voice to growing concern about how deeply AI spending and valuations are now woven into markets.</p><p>Financial stability refers to the ability of the banking and financial system to keep functioning smoothly even under stress, without a shock in one part cascading into a wider crisis. Cook&#39;s remarks suggest regulators are increasingly worried about concentration risk - heavy exposure to a small number of AI-related companies and debts - rather than a single company&#39;s performance.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQcnQwdk9FSlc1aFQxZnhHQ2gwUlZWQXplU1ZVZ0NxbXZ2Q05NMkRVdGdsVkxKdlRkcUJiU3NyT19jbmtPM1BJM1FtWWVNb0hwQU5OX256NVdhRzM4MVZqbFY0cWlFbUZtVlVUd2VxLWt6enJDRHVFZ25NWVRMYWljd3VhZkdSaGs?oc=5" target="_blank" rel="noopener">Wisevoter</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Financial stability</dt><dd>This describes a financial system healthy enough to absorb shocks - like a bad loan or a market crash - without the problem spreading and causing a broader crisis.</dd></div><div><dt>Systemic risk</dt><dd>Reminder: this is the danger that the failure of one company or sector could trigger a chain reaction across the whole financial system, the way one falling domino topples the rest.</dd></div><div><dt>Concentration risk</dt><dd>Reminder: the risk of being too reliant on a small number of sources, companies or sectors, so trouble in one place has an outsized effect on the whole.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Regulators flagging AI as a stability risk signals more scrutiny is coming for banks and funds with heavy AI exposure, creating demand for risk analysts who understand both AI business models and financial contagion. It directly connects to today&#39;s bank stock sell-off story.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>US bank stocks slide into bear-market territory amid economic fears</h3>
+    <p class="standfirst">Major bank shares have fallen sharply from recent highs as investors grow nervous about the wider economy.</p>
+    <div class="body"><p>US bank stocks have reportedly entered a bear market - typically defined as a fall of 20% or more from a recent peak - as economic concerns mount, according to reports from Limapagi and Peradaban.id. The decline comes alongside growing commentary, including from the Federal Reserve, about risks building up around AI-related lending and spending.</p><p>A sustained drop across bank shares often reflects investor worry about credit quality, loan losses, or a broader economic slowdown rather than problems at any single institution. With regulators also flagging AI as a stability risk, the sell-off adds to a picture of markets growing more cautious about how exposed the financial system has become to AI-linked debt and valuations.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE10THJEMDJiM1hOTGI5X1h3RHRLcVZENXRqeGxvNnVpa2E1THBvcVpndW0zV1A3VWdVbFlqV1htYUdEcnFrNWpLZTZLSkVwUXJnOUwzVFpoWXF0UExJX0lUWjlYYzhEcVlrVVVoeTNrSQ?oc=5" target="_blank" rel="noopener">Limapagi</a> · <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFB6NDRIRUV3MXV2U0JUbkx6c3ZDdXpXVUVld1pJWXRZRktuS1oxTGZIMmNvb1o1alBnUC1LNVRuSExKbGxFa3Z5YU92MDdCVW5NNURjSVk5ZVJRalFKSDlz?oc=5" target="_blank" rel="noopener">Peradaban.id</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Bear market</dt><dd>A bear market is a sustained fall of roughly 20% or more in the price of a stock or index from its recent high, generally signalling widespread investor pessimism.</dd></div><div><dt>Drawdown</dt><dd>Reminder: a drawdown is the percentage drop from a peak value to a subsequent low, used to measure how much an investment has lost from its best point.</dd></div><div><dt>Macro risk</dt><dd>This refers to risks tied to the broader economy - like interest rates, growth or inflation - rather than risks specific to one company.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Bank stock weakness alongside AI stability warnings is a classic pairing worth citing in an interview about macro risk analysis - it shows you can connect a specific sector move to a broader structural story rather than treating it in isolation.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Iconiq raises $5.66bn for its eighth flagship venture fund</h3>
+    <p class="standfirst">The Silicon Valley investor&#39;s latest fund deepens its bets on technology and AI startups.</p>
+    <div class="body"><p>Venture firm Iconiq has raised $5.66bn for its newest flagship fund, according to Bloomberg and other reports, continuing a pattern of ever-larger raises from the firm best known for managing money for top tech executives before expanding into direct startup investing. The fund will reportedly boost Iconiq&#39;s investments across technology and artificial intelligence.</p><p>Flagship funds like this one are typically raised every few years from large institutional investors - pension funds, endowments and wealthy individuals, known as limited partners - who commit capital that the firm then deploys into startups over several years. A fund of this size signals continued confidence from big institutional money in the long-term returns of tech and AI investing, even as some public AI valuations have come under scrutiny.</p><p>More dry powder - capital raised but not yet invested - from a major investor like Iconiq means more competition for deals in hot AI sectors, likely supporting valuations for well-regarded startups even if broader market sentiment on AI cools.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOSFZ4R0VqZC05ckdfUkt2TjdkMzhBY0RhRVE3TWhvYjl2ajF3RkVYN0pmUk9xTTNFQW0yLTlNcmFfbGJxY1hGeThLTzZJei1kM0NmTjNpcnVLNnJUZXBQZ1JzdVVlR2ZUWmpBLWE3OEM3RzFINHVubUV6dmZvQjZnVEUzb2FXLXdzV2toWm1vVmxibXBhblByQUI4eERSQzhWeDUzZnhfMkFqNlNXaWpweXZ3?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdXcwSXpBSVhOYVBQQ1NPTDhfSG8wc2s5bEZtOXZBOFNHUjI0d3dnRDNKejBRU2xXTE5zZXhvejhEM0JzUnIzaTRoeWJpcFcwVVNPczZmOXl4RFMweG5UbmotLUxERFBtNFZxVTVMSE9pUXZ0Q09CZk1JOENUWFlSTXdYUDBOUGdDMHJmRUlUWG9UdUxwblFybDF2Sk4xLWpRNGdlczJkU1VBTUE?oc=5" target="_blank" rel="noopener">entARABI</a> · <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPSjRjYURHUEUwMmRXME9HeEd0RFBidk9vc3lfVHdVMVhkN3U1dVBTSm1aXy1md25YX0FuR2pGaGNqczdhNml2YzY3SmlBajZyd1Y5SDkyVlBYVk9WUGxqbDk4aEk3VEM3Tnp1emZXS0xwVzV1XzZ5bjl5a1YwN05ta1llWjRHblU5MUdUVDB5SVZ1UQ?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Venture capital fund</dt><dd>This is a pool of money raised from investors that a venture firm uses to buy stakes in early- or growth-stage private companies, hoping some will become very valuable.</dd></div><div><dt>Limited partner (LP)</dt><dd>An LP is an investor - often a pension fund or endowment - who contributes money to a venture fund but isn&#39;t involved in day-to-day investment decisions, similar to a silent partner in a business.</dd></div><div><dt>Flagship fund</dt><dd>This is the main, largest fund a venture firm raises on a regular cycle, as opposed to smaller specialised funds it might also run.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Large fund closes like this show where institutional capital still believes the growth is, which matters if you&#39;re weighing a job offer from an AI startup versus a more established company. It&#39;s also a good talking point linking to today&#39;s Exa story - bigger funds mean more capital chasing deals like Series D rounds.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Exa raises $500m Series D at $7bn valuation to build search for AI agents</h3>
+    <p class="standfirst">The startup says its product indexes the web for autonomous AI agents rather than human searchers.</p>
+    <div class="body"><p>Search startup Exa has raised a $500m Series D funding round at a $7bn valuation, according to Wowtale, to build what it describes as a search engine designed for AI agents - software systems that can act autonomously to complete tasks - rather than for people typing queries into a browser.</p><p>A Series D round is a late-stage venture funding round, typically raised by companies with an established product and real revenue, seeking large sums to scale further rather than prove an initial concept. The jump to a $7bn valuation reflects investor appetite for infrastructure that supports the growing ecosystem of AI agents, which need reliable ways to retrieve accurate, up-to-date information from the web to do their jobs well.</p><p>The raise fits a broader trend of &#39;vertical AI&#39; infrastructure companies - those built to serve a specific layer of the AI stack, in this case retrieval - attracting large rounds as agent-based products proliferate across the industry. With big venture firms like Iconiq raising fresh billions the same week, competition for similarly positioned AI infrastructure deals looks set to intensify.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE5Gd0otUnU1ZHQ2WXJoNldFMjc3eE5uenFwbndUNUJJS1p2a2FOUjFWNWRwNm9aSU9XWUdJVlUtd1FMYk84SGRTSnFHRzNTcE1RTGlN?oc=5" target="_blank" rel="noopener">Wowtale</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Series D</dt><dd>This is a later round of venture funding, usually for companies that already have a proven product and are raising large sums to scale operations rather than develop something entirely new.</dd></div><div><dt>Valuation</dt><dd>Reminder: this is the estimated worth of a company, here $7bn, usually calculated as the price investors paid for their stake multiplied up to the whole company&#39;s share count.</dd></div><div><dt>AI agent</dt><dd>Reminder: an AI agent is a system that can take multi-step actions on its own toward a goal - like searching the web, comparing results and summarising findings - rather than just answering a single question.</dd></div><div><dt>Vertical AI</dt><dd>Reminder: this describes AI products built for a specific function or industry niche, like search for agents, rather than general-purpose AI tools.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Investment in &#39;picks and shovels&#39; infrastructure for AI agents, like search tailored to machines rather than humans, is a growing job market for engineers interested in retrieval and search systems. Mentioning Exa&#39;s approach is a good way to show interview awareness of how the agent ecosystem actually gets built, not just the headline chatbots.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Comparing cost-per-task across AI models</h2>
+  <p class="src">Based on: <a href="#story-0">OpenAI launches GPT-6.3 Astra, claims it beats rivals at a tenth of the cost</a></p>
+  <p style="margin:0">OpenAI claims GPT-6.3 Astra beats rivals at a tenth of the cost per task. Here&#39;s a simplified way to compute and compare cost-per-task from fake benchmark data, the kind of calculation a product team might do before picking a model.</p>
+  <pre><code># Fake benchmark results, standing in for a real API response
+results = {
+    &#34;GPT-6.3 Astra&#34;: {&#34;score&#34;: 0.91, &#34;tokens_per_task&#34;: 1200, &#34;price_per_1k_tokens&#34;: 0.01},
+    &#34;Claude Fable 5.2&#34;: {&#34;score&#34;: 0.88, &#34;tokens_per_task&#34;: 1500, &#34;price_per_1k_tokens&#34;: 0.08},
+    &#34;Gemini 4 Neon&#34;: {&#34;score&#34;: 0.89, &#34;tokens_per_task&#34;: 1300, &#34;price_per_1k_tokens&#34;: 0.03},
+}
+
+def cost_per_task(tokens, price_per_1k):
+    return (tokens / 1000) * price_per_1k
+
+print(f&#34;{&#39;Model&#39;:&lt;18}{&#39;Score&#39;:&lt;8}{&#39;Cost/task&#39;:&lt;10}&#34;)
+for model, data in results.items():
+    cost = cost_per_task(data[&#34;tokens_per_task&#34;], data[&#34;price_per_1k_tokens&#34;])
+    print(f&#34;{model:&lt;18}{data[&#39;score&#39;]:&lt;8}${cost:.3f}&#34;)
+
+best_value = min(results, key=lambda m: cost_per_task(results[m][&#34;tokens_per_task&#34;], results[m][&#34;price_per_1k_tokens&#34;]))
+print(f&#34;\nCheapest per task: {best_value}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>The results dictionary stands in for a real API response - each model maps to its benchmark score, tokens used per task, and price per 1,000 tokens.</li><li>cost_per_task() divides tokens by 1000 and multiplies by the price, since providers usually charge per 1,000 tokens rather than per single token.</li><li>The for loop walks through each model, calculates its cost, and prints a simple table comparing score against price.</li><li>min() with a key function finds the model with the lowest cost per task, mimicking how a team might choose a model on cost grounds alone.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Add a fourth model to the dictionary with your own made-up score and pricing, then modify the code to find the model with the best score-per-dollar (score divided by cost) rather than just the cheapest.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">In a technical interview, you&#39;re asked to explain why OpenAI says GPT-6.3 Astra can analyse video &#39;natively&#39; rather than using the older approach of extracting still frames and transcribing audio separately.</p>
+    <p class="ask">What&#39;s the best explanation of the advantage of native multimodal processing?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It means the model memorises the video file permanently so it never needs to see it again</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It lets the model process sound and motion directly as tokens, picking up details like tone of voice or timing that a transcript or still frame would miss</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It means the model runs entirely on the user&#39;s own computer instead of in the cloud</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It allows the model to skip training entirely and use the video as its only knowledge source</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Native multimodality means the model works with audio and video directly instead of converting them into text transcripts or still images first, which preserves information like tone and timing. The other options describe unrelated concepts like local inference or training data sourcing, not what &#39;native&#39; processing refers to here.</p>
+        <div class="chips"><span>Native multimodality</span><span>Tokens</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">Your team is deciding whether to trust a vendor&#39;s claim that their AI model has uniquely superior training data compared to every competitor.</p>
+    <p class="ask">Given today&#39;s report that OpenAI, Google and Anthropic reportedly rely on overlapping data suppliers, what&#39;s the most sensible response?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Accept the vendor&#39;s claim immediately since bigger labs always have better data</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Ask the vendor to specify exactly how their data sourcing differs from competitors, since overlapping suppliers across top labs suggest data exclusivity claims deserve scrutiny</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Ignore the claim entirely since training data no longer matters for model quality</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Assume the vendor is lying and refuse to work with them</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Given evidence that leading labs often share data suppliers, a claim of unique data advantage deserves scrutiny and specifics rather than blind acceptance or blind rejection. Training data still matters, so dismissing it entirely is also wrong.</p>
+        <div class="chips"><span>Training data</span><span>Concentration risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">It&#39;s your first week as an analyst at a bank, and a colleague mentions Anthropic is joining the Nasdaq 100 on 21 December, asking why that alone might move the stock price regardless of the company&#39;s actual earnings that week.</p>
+    <p class="ask">What&#39;s the most accurate explanation for the expected price impact?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Nasdaq 100 inclusion means the company&#39;s revenue instantly increases</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Passive index funds tracking the Nasdaq 100 must buy the stock to match the index, creating buying pressure unrelated to any view on the company&#39;s fundamentals</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The company&#39;s debt is automatically forgiven when it joins a major index</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Index inclusion legally requires all existing shareholders to sell their shares</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Passive funds mechanically buy whatever is in the index they track, so inclusion alone creates demand regardless of any analyst&#39;s opinion on value. The other options describe effects index inclusion does not have, like changing revenue or debt.</p>
+        <div class="chips"><span>Nasdaq 100</span><span>Passive investing</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">In a startup pitch meeting, a founder claims their $7bn valuation is justified purely because they raised a large Series D round.</p>
+    <p class="ask">What follow-up question best tests whether that valuation claim holds up?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Ask how many employees the company has, since headcount always determines valuation</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Ask what revenue, growth rate and market size support that valuation, since a funding round size alone doesn&#39;t prove the company is actually worth that much</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Ask only about the founder&#39;s personal background and ignore the numbers</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Assume the valuation must be fair since investors wouldn&#39;t pay more than a company is worth</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> A valuation reflects what investors agreed to pay for a stake, not an independently verified measure of worth, so probing the underlying revenue and growth metrics is the right way to test it. Headcount and investor trust alone don&#39;t validate a valuation.</p>
+        <div class="chips"><span>Valuation</span><span>Series D</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>AI agent<a href="#story-7">see story</a></dt><dd>Reminder: an AI agent is a system that can take multi-step actions on its own toward a goal - like searching the web, comparing results and summarising findings - rather than just answering a single question.</dd></div><div><dt>Automated theorem proving<a href="#story-1">see story</a></dt><dd>This refers to AI systems generating logical proofs for mathematical statements on their own, rather than a human working them out step by step.</dd></div><div><dt>Bear market<a href="#story-5">see story</a></dt><dd>A bear market is a sustained fall of roughly 20% or more in the price of a stock or index from its recent high, generally signalling widespread investor pessimism.</dd></div><div><dt>Benchmark<a href="#story-0">see story</a></dt><dd>A benchmark is a standard test used to compare different AI models on the same task, similar to a school exam used to rank students. Terminal-Bench 4.1 tests coding ability specifically.</dd></div><div><dt>Concentration risk<a href="#story-4">see story</a></dt><dd>Reminder: the risk of being too reliant on a small number of sources, companies or sectors, so trouble in one place has an outsized effect on the whole.</dd></div><div><dt>Conjecture<a href="#story-1">see story</a></dt><dd>A conjecture is a mathematical statement that looks true based on evidence but hasn&#39;t been formally proven. Think of it like a strong hunch that still needs a watertight argument before it counts as fact.</dd></div><div><dt>Data licensing<a href="#story-2">see story</a></dt><dd>This is the practice of paying a data owner for the right to use their content to train an AI model, similar to how a radio station pays royalties to play a song.</dd></div><div><dt>Drawdown<a href="#story-5">see story</a></dt><dd>Reminder: a drawdown is the percentage drop from a peak value to a subsequent low, used to measure how much an investment has lost from its best point.</dd></div><div><dt>Financial stability<a href="#story-4">see story</a></dt><dd>This describes a financial system healthy enough to absorb shocks - like a bad loan or a market crash - without the problem spreading and causing a broader crisis.</dd></div><div><dt>Flagship fund<a href="#story-6">see story</a></dt><dd>This is the main, largest fund a venture firm raises on a regular cycle, as opposed to smaller specialised funds it might also run.</dd></div><div><dt>Frontier AI model<a href="#story-0">see story</a></dt><dd>Reminder: a frontier model is one of the most capable AI systems available at a given time, pushing the current limits of what&#39;s possible, as opposed to smaller or older models.</dd></div><div><dt>IPO<a href="#story-3">see story</a></dt><dd>Reminder: an initial public offering is when a private company first sells shares to the public on a stock exchange, turning it into a publicly traded company.</dd></div><div><dt>Limited partner (LP)<a href="#story-6">see story</a></dt><dd>An LP is an investor - often a pension fund or endowment - who contributes money to a venture fund but isn&#39;t involved in day-to-day investment decisions, similar to a silent partner in a business.</dd></div><div><dt>Macro risk<a href="#story-5">see story</a></dt><dd>This refers to risks tied to the broader economy - like interest rates, growth or inflation - rather than risks specific to one company.</dd></div><div><dt>Nasdaq 100<a href="#story-3">see story</a></dt><dd>This is a stock market index tracking the 100 largest non-financial companies listed on the Nasdaq exchange, widely used as a benchmark for big tech performance.</dd></div><div><dt>Native multimodality<a href="#story-0">see story</a></dt><dd>This means a model processes sound, images and video directly as its own type of data, rather than first converting them into text. It&#39;s like reading sheet music directly instead of having someone describe the notes to you in words first.</dd></div><div><dt>Passive investing<a href="#story-3">see story</a></dt><dd>This is an investment strategy where funds simply buy whatever is in an index, rather than having a manager pick individual stocks. If a company joins the index, passive funds must buy its shares automatically.</dd></div><div><dt>Proof verification<a href="#story-1">see story</a></dt><dd>This is the process where other experts carefully check every step of a claimed proof to confirm it&#39;s actually correct and doesn&#39;t contain hidden errors or gaps.</dd></div><div><dt>Series D<a href="#story-7">see story</a></dt><dd>This is a later round of venture funding, usually for companies that already have a proven product and are raising large sums to scale operations rather than develop something entirely new.</dd></div><div><dt>Systemic risk<a href="#story-4">see story</a></dt><dd>Reminder: this is the danger that the failure of one company or sector could trigger a chain reaction across the whole financial system, the way one falling domino topples the rest.</dd></div><div><dt>Tokens<a href="#story-0">see story</a></dt><dd>Tokens are the small chunks of text, image or (now) audio/video that a model breaks input into before processing. A short English sentence might be 5-10 tokens; providers often charge per token, so fewer tokens per task means lower cost.</dd></div><div><dt>Training data<a href="#story-2">see story</a></dt><dd>Reminder: training data is the large body of text, images or other content used to teach an AI model patterns before it&#39;s deployed, much like the textbooks and practice problems a student studies before an exam.</dd></div><div><dt>Valuation<a href="#story-7">see story</a></dt><dd>Reminder: this is the estimated worth of a company, here $7bn, usually calculated as the price investors paid for their stake multiplied up to the whole company&#39;s share count.</dd></div><div><dt>Venture capital fund<a href="#story-6">see story</a></dt><dd>This is a pool of money raised from investors that a venture firm uses to buy stakes in early- or growth-stage private companies, hoping some will become very valuable.</dd></div><div><dt>Vertical AI<a href="#story-7">see story</a></dt><dd>Reminder: this describes AI products built for a specific function or industry niche, like search for agents, rather than general-purpose AI tools.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-12.html" aria-current="page">2026-12-12</a></li><li><a href="../archive/2026-12-11.html">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li><li><a href="../archive/2026-11-14.html">2026-11-14</a></li><li><a href="../archive/2026-11-13.html">2026-11-13</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
