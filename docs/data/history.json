@@ -1,57 +1,5 @@
 [
   {
-    "date": "2026-12-06",
-    "headlines": [
-      "Chinese Firms Reportedly Spend Billions Renting US-Based Nvidia Chips",
-      "Nvidia Chips Reportedly Trained Chinese Satellite AI Tied to Iranian Strikes",
-      "Naver and Kakao Plan 2026 AI Agent Launches to Challenge OpenAI and Meta",
-      "CoreWeave Arranges Up to $4.5bn Loan Backed by Meta Contracts",
-      "Franklin Templeton's Jenny Johnson Flags 'Very Complex' AI Debt",
-      "Stripe and HSBC Launch Tap to Pay for UK Small Businesses",
-      "Model ML Raises $250m at $1.5bn Valuation to Automate Banking Spreadsheets",
-      "Capital One Quietly Acquires AI Travel Startup Outfit Labs"
-    ],
-    "concepts": [
-      "Export controls",
-      "Diversion risk",
-      "Remote computing access",
-      "Export controls",
-      "Dual-use technology",
-      "Model training",
-      "Agentic AI",
-      "Super-app",
-      "Switching costs",
-      "Neocloud",
-      "Collateral",
-      "Credit risk",
-      "AI debt",
-      "Private credit",
-      "Duration risk",
-      "Payment processing",
-      "Near-field communication (NFC)",
-      "Merchant acquiring",
-      "Vertical AI",
-      "Valuation",
-      "LLM copilot",
-      "Acquisition",
-      "Acquihire",
-      "Agentic AI"
-    ],
-    "links": [
-      "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaHFvdDFWVC1WNXUwR2hxMzA1MDFJMXQ5MDUyeTk1aHMzMnc5Um1hSDR0RjFPQTZScWpRaEw2Tms0YU9VenZMZzRxcC0yRVdlc1RtVkoxcnVpMV9wMXM3bVZOaVU5Zlp6cWV6ZE0zUUNUdEJiQ1ozSGM3LTNSR3NGblFYNkI2Wjk2QUFjU3F4ZmF1bHR6MVhLY2p6V0N2QnVGM3dYMFU5TTJuYU5XWTFBNy1TYUM4MnVOWWc?oc=5",
-      "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbDRCeWkyUmZWWTJBZ2VEYjI5aHc4OGRIa2dSOFFkdVZVcVhQU2dJcmtoYmFpRkJyRDMyTkVtN0FPVEs4MElnQmpBNGVIUEpCazlhdnRSb25SZUdfZ05adjJqRkhZVlJkS2oxRFNLUTE0V3NwZnMwdGc1MHVRZjNDcmszZHRqSEk?oc=5",
-      "https://news.google.com/rss/articles/CBMidkFVX3lxTE9YWHZ5Ul9kZXhHTE9zdEFqUm5aNEwxWUJ2ZE5IbFg4VEdINHZWVm5JMmNQOXEyb1ZoMGNQTTRWYzl2N2wxa051TTlQbll2aDJTWlFxUi16Y083TXI4T1FnTFhETXlobDV0RlF1Tm9rYVVKd0o0ckE?oc=5",
-      "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4tUE9zWS1SX1J2M19wOHE0RDR3YjBJRFE0ZjFDQkRtSkFpdjZWRjN3dnRILVQyeTNiQVdxRV96Uy1iS1p1MWZBMEtDRGJON3pkcVRVa0FPQ0s?oc=5",
-      "https://news.google.com/rss/articles/CBMiigJBVV95cUxNYmlPSW1nVnpEQWZtRzNQMS1teHQzNUY3X01IODZmdndxejB1SDdyNE5MUThsV21NdmJXbXkweGZxTEZweXY0aGY2cTdReW1DaVA0a0prTGFhODc5SDVmTTJONmxZWXEwa2JIeE9sSnJ6OVZMakhESF9pbEM4bGFHSTUzSU9fNEtweDJESFUzY19mRE55NHlWOXBlTjVrOUVHUkRXaGtXNWgxSnlfTVFndHVYeUZ6eFIwUmNhSW9EMDNpeVVoa1JhdXhZTmdDWEhucVZuWTN6djZiZVpHR3M0SDJpQl9TdzVIODN3dTRsd1JVRGV1bXBfVThHS1JDTjNwSG5KMUpMZXNqQQ?oc=5",
-      "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdkE3UnNvWXZzVjZTVW9yY0Jic19aRGUwaUIxcmMxVjg2SWNORWJEc0FoOURFZDY0ZXEwMDBzQVExa3BoWGozUmpWQWZQNk1QOE1HTHFmUkUzbXg5V0F2TmozbUQ5SVZZSkY5THRyMU9WSzBNX1ZhTnZwODd4ZHV3QmoyLWNZaTR1Ym1PTDdR?oc=5",
-      "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1YRzU4dkNfQzNXd0pEYWI0UFJjTVdsNkZzMElmbGs3a09Cd1hHZXRTc3RVejIxeElBem94emZvaElXQQ?oc=5",
-      "https://news.google.com/rss/articles/CBMiREFVX3lxTFB1cmFET0JVLTdqRF9qVEY4ZmUxOVloaG5halRabkJ2T2gxSS1qQlA0OUQ2d0YwU19nMGZ0WHRqekpRanhw?oc=5",
-      "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOOXc3NmxFdUQ4OC05US1WZ2Z5OVpUbjhncjBKc1BvV1dQWm5aaG84T2NsREtaN2MzQ084cGtsQ0xPd0NYUWFxYmd2ZU50QlVGcmxvTGxUMzQzd3QxMm9oeXNXU1lOcHBKSmNuUVV6ZHhaVlhqRGR3eXVSTFBuMTRNcWJCcXhYc2E4TmpvbF9yczBKUDkxSnIyQzNzVDBjVVUyQ3pRZF9XNE1sQUwxU1M1RnpjaVB0WVY0cUpzT0pBRU9MZXdoR3FfNDRuWXFWSmd0TTNnbWJyOThQcmpWOWllenVtc3RaLTl5YjRzM25kYXo?oc=5",
-      "https://news.google.com/rss/articles/CBMijwFBVV95cUxOc2ZheHlzUUtTUERDazZSLUdBdS1zUjV2OUZFZ0t3X01rNWtDTlUtY3ZVdVdEc1VUNXhjOUpGTnd5RUQxbHM5SGRELUlKVDdOLVZWQkpTTy1zQm10cklCaHczWWtSREo1Z1RNbU1nN24xc2ZVOHB0OVEzNVZIMHc5dkxpYjVGVnctLS1qUnYxYw?oc=5",
-      "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOV9KNDBicVc5LUhsVEtCNVpmeldmdmp0aGVWMFhNaXdiVFhvNGhOR1N2Tmo1cjUyT2txTjd4Q3cxRTU1OGVxUFNXc1AyQUFVQzZlTlJOZW1UZ1NpdmduaUFjeVZ2V3IwaVBOTmFQeHBSUTQyaUVxSjRaazc3akFHUElYbE5hX0ZvVXdqb1V4bTZ1dW5FTUxGblVWT2ZNTjU2?oc=5"
-    ]
-  },
-  {
     "date": "2026-12-07",
     "headlines": [
       "NSA reportedly weighs clamping down on AI-powered cryptography research",
@@ -498,6 +446,66 @@
       "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdXcwSXpBSVhOYVBQQ1NPTDhfSG8wc2s5bEZtOXZBOFNHUjI0d3dnRDNKejBRU2xXTE5zZXhvejhEM0JzUnIzaTRoeWJpcFcwVVNPczZmOXl4RFMweG5UbmotLUxERFBtNFZxVTVMSE9pUXZ0Q09CZk1JOENUWFlSTXdYUDBOUGdDMHJmRUlUWG9UdUxwblFybDF2Sk4xLWpRNGdlczJkU1VBTUE?oc=5",
       "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSjRjYURHUEUwMmRXME9HeEd0RFBidk9vc3lfVHdVMVhkN3U1dVBTSm1aXy1md25YX0FuR2pGaGNqczdhNml2YzY3SmlBajZyd1Y5SDkyVlBYVk9WUGxqbDk4aEk3VEM3Tnp1emZXS0xwVzV1XzZ5bjl5a1YwN05ta1llWjRHblU5MUdUVDB5SVZ1UQ?oc=5",
       "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5Gd0otUnU1ZHQ2WXJoNldFMjc3eE5uenFwbndUNUJJS1p2a2FOUjFWNWRwNm9aSU9XWUdJVlUtd1FMYk84SGRTSnFHRzNTcE1RTGlN?oc=5"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "headlines": [
+      "OpenAI Reportedly Missed November Revenue Targets by Up to 42%",
+      "OpenAI IPO Odds Swing Wildly as Prediction Markets React to Anthropic Listing",
+      "Nvidia and Microsoft Reportedly Rally Big Tech Against Open-Weight AI Crackdown",
+      "Zscaler Files Merger Notice as CrowdStrike Deal Reportedly Valued Near $44bn",
+      "Fintech Data Firm Plaid Reportedly Hires Banks for IPO Targeting $15bn-Plus Valuation",
+      "Oracle Set to Report Earnings With $664bn Backlog and $125bn of Debt",
+      "Google Reportedly Pauses Work With $20bn Data-Labelling Startup Mercor Amid China Row",
+      "Samsung Weighs $200m Stake in Korean AI Chip Designer Rebellions"
+    ],
+    "concepts": [
+      "Annualised revenue run rate",
+      "Enterprise customer",
+      "Month-over-month growth",
+      "Prediction market",
+      "Perpetual futures contract",
+      "IPO",
+      "Open-weight model",
+      "Lobbying",
+      "Export controls",
+      "Merger",
+      "Antitrust review",
+      "Cybersecurity spending",
+      "Open banking",
+      "Underwriting bank",
+      "Valuation",
+      "Backlog",
+      "AI debt",
+      "Capital expenditure",
+      "Data labelling",
+      "Model distillation",
+      "Diversion risk",
+      "NPU (neural processing unit)",
+      "Custom silicon",
+      "Strategic investment"
+    ],
+    "links": [
+      "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbkl1ZnNVZWRQNDYzRV9veHdwQ3laVFVqRXBHYkR4YzlocUNuUVhSemhMdkllVUZkejFRRG53ODhCU2FlaDVsbmlKN0R0eG1KLXJfcjROTTh4c3cxUTZsNVhIS3NHRkR3YlZ0TVVvVUxTMkl2RU9Hc2dDeEpiaTNrT25KRkFJTlgy?oc=5",
+      "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaHVKc0NiaHJJdzhBSGNiVnB0TDZrbVJNeVBUZTlIdGNHN05qUVdidEhpNFg4T3VDcnN5VUQ3a2FDdnVUc3ZPbmE5WmFaSjhTdTJ6ZnFEOHZSMHJXbUk4R0RqNkdSOXdPUkJHNFJPdWZ1LUsyUDdlMmVFYmhuOGd6U0xQUFFWNDBiTFRjQ3k1WnRzX3g3UW1KWUJVNWNMaU1TZl9BUjh5VUMwYkFNUE92MTV2Yw?oc=5",
+      "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRkNaazhLU3FoUXdyUFNoZzVTb004MGlndm1sQ0dJcUF4cjlxMGcybVMtVGx4T2d5cnVfVG54Vl91Q2Y5djhPQkY3dDc1c21mNHJHSlFXOFljaC1JOEhYdGtNdVRIOE42RmZDZmRCY0Y1bWJOTVI5Z0VpbWRtVERVeU9JN0trWThpQkFrOU1R?oc=5",
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE1DSmljYUI2VWpNTk1wZWNqZkgxU3BrZW1JeFlhLXE0eGZ0RFhBalA4TEhHeWliTUJZQkhmQWhEcGJQMFJFckcyMTJaMnRLdnl4Mk4xX1g2SjhITjFtdTBoMDhYa2tlbU5LM2N0N0xUSWZkRnlKaUtidUNWcHFiYzQ?oc=5",
+      "https://news.google.com/rss/articles/CBMijgFBVV95cUxQR2tpYVJXYURQMjR3cUxJcmw2MjhWaUtWZnl1Ukc1Tkp6M0NxSnphekdvdUc3bWRJZnhxRXBLTnRLTTgwMVFsZFpzZkkyU2JaZ3ZXVnpDaE00VHlWMElGNFE3VzZ3ZjJLNVFEQ0FHSkcxbF90Nk9LMENHejdIcUd6bzNWR29kQXI2czB0d0VR?oc=5",
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxOOUp4WUVmYnp2bmQ0Zk1FZjBkM0dEdjd1ekZpcGlmUFBoSV9vYUJnUUtXeU9NNmltbGNvV28tTlZWX295U2NORjc4R04wS2FGaWR3Qk56cDZraFR2UHhhcEtvMnh2NndZLTRGZnpydUVqa0l5TU1vbFRySjd5YmNvU1JRNEJrdVk0WHkzVQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiowFBVV95cUxQd0ViOUhtWkZyMVltbVVRcnBHMUlhbXYyM0IxZWxLU2xITFdIOURvSzFJd25UOVMtTTFlbmRDVjNFUWRoSHU5cmw0Y3RDUHA2VTFsRDRTNHRnN0NwRmtaQy1tYkRDTlh4dzBTQnhxN0FhdFQxX2tBQ05aNzVWRTNzTVNETDFSMC1VT3EyQ1VtWmZVVG95WDlMdjY1amRENjJmcjBv?oc=5",
+      "https://news.google.com/rss/articles/CBMihgFBVV95cUxOS1hRb1ZKNTlwNEhKaVhJOXJnU0VwdEg5UTlUbjBqeUJSekR3eTBRTFQ0bEJ1bWpiTTJ0cXZKVkxoQ3R1UElTRFZSTkc1X1ZIZzEwYU10UFp5cVJOSE5rU0l1eS0yVTlWUDdpTWR0MDRoZmpkblJTTHV0Ym5JenhEcktvVHpKQQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiO0FVX3lxTE15YmFzdS1uSFd3TlhNeE5URDZ3RTFZdW5jXzAtWUtDTXVaV3g5bnFSQklLQmZzSE91UXEw?oc=5",
+      "https://news.google.com/rss/articles/CBMijwFBVV95cUxOU0IzdHB1ZFl2NnhzaWdrWGZmSmlxWVFhOEF1WXhTbWxWak1zLWpDa0NvLWVvX3pkc0VnM3hHMHdsOHMxWjBfR04ybmdpU3RMZjlTYlBfQmRkWGxTRktwaWhEZGlESkR3RW9SM2FBeVBBQm0ybTl3b19NOWh4Z2hyMDV5SXJ4YTVSbFRaX2c0dw?oc=5",
+      "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9uT2pMeWprdW1XRmFZLXJtUmlYaVN3T0l0V3NzeVRMLXo1WUdEaW9pdGRiMjJ5V0xTRjBJ?oc=5",
+      "https://news.google.com/rss/articles/CBMimAFBVV95cUxPS0VpeFVqbDJXbFduYnB0anB1U0lBMUFpdkF2ZkFZRUVSczZKdUtqems3dzFnUldCdlp4Rm9tWFN4SFBySnh4UVZrT1RqZDdNTVhaSGtiREtIWWVOQVNTLTc1aEE1em5PekpRNHRWNmYtem9aalpWc2p0RHdYOEJDdkFVZ1IyeGVVNURjM1NweWVvRHRYYjhFeA?oc=5",
+      "https://news.google.com/rss/articles/CBMiO0FVX3lxTE8zRGgzTkdwX1BTcy12M25sNGpTdVljcDU2bURWY2c1SVF0b2ptRERiYWJ3M1JxaGVGaFRj?oc=5",
+      "https://news.google.com/rss/articles/CBMieEFVX3lxTFBzRnZzb1ZUNUxYWGpHZkZlYmZ6UkV5RmZnU2U1R2xUdThtT0NTdjRldDBxQ2NWV2xGcE1qYThEYTloVThKN1dra0J4d3d3akNCaldqT0sxMUdwRjhCM2tkckt0UmhVVFFTd0xvUXlZZjUtWnBhcDVqRA?oc=5",
+      "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOVQtaHBXcW5DWC1yVUJCM21KYjV6bVNiWTRtd0I0VzBhU2FESDN2bHF3WC1pcmNZNHlkMXM4QVo2dFg2ZTlMckdWU2c4SUxURVJZZEpRSUlSY0FrZWJudmxqd1J3QXQxc2FLdU14c2lDMDU3V1d1azQxX1NtMU9QSXUySmdzby1yWktnUXd6b1N5VjhEVzRCaXlENnpiSWtIRVE?oc=5",
+      "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ObmRiZWFuelRIU2lVOENMU3JCS2pIR05OODE1MVFXZ3lGUE0yTks1SXQ1ajlINGdCRW12VjhjYllFZjhoS3lUNVlJeld5eTUzY1FUS0YtNFBocTNYRXc3elNsOGMxbFhzZ2xYcElvUEtkUWs1cVE?oc=5",
+      "https://news.google.com/rss/articles/CBMidkFVX3lxTE5sWl9IcDdCWVEzRTE0THVzZ1hiTVFwZUNQaHcxOU1PZWVwM1phMkg4Z2c0eHRyWEtaVnRUWm9Gc2xHVHZkYWR2d3g4OEdTa0htNDR2RERoWFBOR0NaQkx3SFZIQ2owSnpjY2tsdXNsdzNQOE1Ucmc?oc=5"
     ]
   }
 ]
