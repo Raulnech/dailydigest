@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Monday 14 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Monday 14 December 2026 · 15 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>ASML has become the unlikely centre of a US-China chip standoff, with the Dutch PM flying to Miami to lobby Trump directly.</li><li>Meta&#39;s internal &#39;Project Vellum&#39; documents show how far AI labs will go to legally hoover up training data, even if it means pulping millions of books.</li><li>Geoffrey Hinton&#39;s warning that AI could &#39;take down&#39; major banks adds a new, uncomfortable angle to the usual AI-in-finance conversation.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Dutch PM to Lobby Trump Over Bill That Could Cut ASML Off From China</a></li><li><a href="#story-1">Meta&#39;s &#39;Project Vellum&#39; Planned to Scan Up to 20 Million Books for AI Training</a></li><li><a href="#story-2">DeepSeek Trains New Model Upgrade on Both Nvidia and Huawei Chips</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Geoffrey Hinton Warns AI Could Trigger Collapse of Major Banks</a></li><li><a href="#story-4">BIS Proposes New Oversight Rules for Hedge Funds in Bond Markets</a></li><li><a href="#story-5">Apollo&#39;s Athene Discloses Cyberattack Exposing Customer Data</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Amazon to Acquire AI Video Startup Decart in $7.5 Billion Deal</a></li><li><a href="#story-7">Database Startup ClickHouse Raises $500 Million Ahead of 2028 IPO Target</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Dutch PM to Lobby Trump Over Bill That Could Cut ASML Off From China</h3>
+    <p class="standfirst">The Netherlands will use this week&#39;s G20 summit to challenge a US export bill that threatens a fifth of ASML&#39;s China sales.</p>
+    <div class="body"><p>The Dutch government is taking its fight over semiconductor export controls straight to the top. Prime Minister Rob Jetten says he will personally raise concerns with US President Donald Trump at the G20 summit in Doral, Florida this week, after trade minister Sjoerd Sjoerdsma spent last week lobbying officials in Washington. The target is the Multilateral Alignment of Technology Controls on Hardware Act, or MATCH Act, a bill designed to tighten export controls — government restrictions on selling sensitive technology abroad — on equipment that could help China build advanced AI chips.</p><p>ASML makes the lithography machines, vast devices that use light to etch microscopic circuit patterns onto silicon wafers, that are essential to manufacturing the most advanced chips, including those Nvidia relies on. ASML&#39;s cutting-edge machines are already banned from sale to China, but the MATCH Act would go further, restricting sales and servicing of its older models too. That matters because ASML expects China to account for around a fifth of its total sales this year, and the bill could also force other US allies to tighten their own export rules as a condition of access to American technology.</p><p>The House blocked an initial attempt to advance the bill last week, but the House Rules Committee is due to revisit it on Monday, keeping the pressure on. Supporters, including Democratic leader Chuck Schumer, argue the curbs are needed to stop China building its own chip industry. Critics, including analysts at Morningstar, warn tighter restrictions could instead accelerate China&#39;s push to develop domestic alternatives, even if they initially lag ASML&#39;s technology.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html" target="_blank" rel="noopener">Tech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls</dt><dd>These are government rules restricting the sale of sensitive technology, like advanced chipmaking equipment, to certain countries for national security reasons.</dd></div><div><dt>Dual-use technology</dt><dd>Reminder: this is technology, like AI chips or the machines that make them, that can serve both civilian and military purposes, which is why governments regulate its export.</dd></div><div><dt>Lobbying</dt><dd>This is when governments, companies or interest groups try to persuade lawmakers to shape legislation in their favour, such as the Netherlands pressing US officials over the MATCH Act.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Chip supply chains are now a live geopolitical battleground, and understanding export controls is useful shorthand in interviews about AI hardware, semiconductor stocks or China risk.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Meta&#39;s &#39;Project Vellum&#39; Planned to Scan Up to 20 Million Books for AI Training</h3>
+    <p class="standfirst">Court documents reveal Meta considered buying and destroying millions of print books to train its AI models while avoiding piracy claims.</p>
+    <div class="body"><p>Internal documents disclosed in a copyright lawsuit against Meta describe an operation called Project Vellum, which at one point aimed to purchase and scan up to 20 million physical books within months, according to a Politico report. The scanning process can destroy the books, as industrial scanners often require cutting off the spine to feed pages through quickly. One internal slide reportedly framed the logic bluntly: training on pirated books is not okay, but buying a book and scanning it is fine.</p><p>The documents emerged from lawsuits in which publishers and authors accuse Meta of training its Muse Spark AI models on pirated book copies as well as unlicensed scans. They point to a court ruling in the Anthropic case that found buying books to train AI counts as fair use, while using pirated copies does not. Meta staff reportedly discussed spending as much as $80 million on a million books in two weeks, and worried the buying spree was straining the global supply of industrial scanners. Amazon and Elon Musk&#39;s xAI have reportedly run similar book-scanning operations.</p><p>Meta says courts have already found this practice to be fair use and points to its open-source AI models as evidence of the technology&#39;s broader benefits. The underlying lawsuits are ongoing, and the scale of Project Vellum, if confirmed, would mark one of the largest known efforts by an AI company to physically convert print books into training data.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning" target="_blank" rel="noopener">The Verge</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Training data</dt><dd>This is the text, images or other content an AI model learns patterns from; feeding a model millions of books is one way to teach it grammar, facts and writing style.</dd></div><div><dt>Fair use</dt><dd>A US legal doctrine allowing limited use of copyrighted material without permission in some circumstances; courts have debated whether scanning purchased books to train AI qualifies.</dd></div><div><dt>Copyright settlement</dt><dd>Reminder: this is a legal agreement, often involving payment, that resolves a copyright dispute without a full trial; Meta&#39;s book-scanning lawsuits could eventually end this way.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Data sourcing disputes like this shape how much it costs AI companies to train models and could set legal precedents that affect every firm building LLMs, so it&#39;s a good topic to raise when discussing AI business risk.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>DeepSeek Trains New Model Upgrade on Both Nvidia and Huawei Chips</h3>
+    <p class="standfirst">The Chinese AI lab&#39;s latest release reportedly mixes US and domestic hardware, a sign of its effort to reduce reliance on restricted Nvidia chips.</p>
+    <div class="body"><p>DeepSeek has released an upgraded AI model that it says was trained using a combination of Nvidia and Huawei chips, according to multiple reports. The move highlights how Chinese AI labs are trying to diversify their hardware supply as US export controls limit access to Nvidia&#39;s most advanced processors.</p><p>Huawei has been developing its own AI chips as a domestic alternative, though they are generally seen as less powerful than Nvidia&#39;s top offerings. Training a single model across two different chip architectures is technically demanding, and DeepSeek&#39;s willingness to do so suggests growing confidence in China&#39;s homegrown silicon even as it continues using what Nvidia hardware it can access.</p><p>Further details on the model&#39;s performance and benchmarks were not immediately available.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPb0ZYLVhHQ25JSUw2NVA4d2xUcjZUVjJpd05BRWtEbXdrWWpoQnFtM2UyMTJhZHYzaHh2eGZKcW1zdTJXemJsZ2NfRXliZGpyT09QUlJOQnRXSldZQnVPTlptWkI3dHZZeEo0UExrdktURUlLNUxhLU1TMS1BbXhpOEg5QVo3bkxnM1JNc0tRcjdCMWEzVWlWZElBSmtOdUoxdFZYZGJWeWxHaTI0dmg0?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdTB3X0lJaVY4TkFqd1ozaUdMTmRzeUcxaVNOeWxqSWZYekhVN3d5TFdkUzVqNHJPSkxWZGNJcFY3LVh5b2ZFUWItNjgxUVZlSzB3c1hfMEVTLWlhRHdEd2ZhQlFfcjNEZmNxRjRvQW0yek5EbHBjSXBaQW1ZU1BJUDJVcVRGTFBRdEZxWk04QWM3enFmbEdTMF9NbVdsZnNoWWRqTmlaM3FLZnZzV0FEX2ljUDBUcUNV0gG4AUFVX3lxTE81ZDdVcFAxZExUcUFOc2dJLTE0cHZFMGo5X0lRZ1hjN1lZMURNWXlPV25sd0hrSGI5M25wVU9hUTVMY0RyYnc3cDNfRk4tQ2s2SFhLbEI4NWdQREFDaGdZMnZWSWFvRjVaYWZpdFdTQnFmMlpvcmxzZVFXWDhmMllNS3NBTWJvT3BOTFZuZUJIY3R0SGl2Z3RVSWFEeWR2d25uUDVuTHFQUWZIU283TkZuaGdFMGQ4X3U?oc=5" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOclRmTlpUOS00aHNGam1tSkk3Qm5YYzFRcU9weW51TGtscXNXQ2dmWndiNXVUTU10dmhoYkNIZ3F1dzRGZk84eFIyQTJJajAwUUIwdVBzai1qR19vclRwSFhKb25aSWNSVFBmc2Vjb004RTV4UDBMWXYxTzVWUlZUa1MxX2ExYkFjVjdzTkw2TXZqVjg0VEc5bXpzSUdBOTFtNEZqS284cXphNno0eHFJSHRCdGZ6NDZVRm5nUnVXZ05tZERBMncxYXJ1M3M?oc=5" target="_blank" rel="noopener">TradingView</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Custom silicon</dt><dd>This refers to chips designed for a specific purpose, like Huawei&#39;s AI processors, rather than general-purpose hardware bought off the shelf.</dd></div><div><dt>Export controls</dt><dd>Reminder: US rules restrict sales of advanced chips like Nvidia&#39;s top models to China, pushing Chinese firms to mix in domestic alternatives such as Huawei&#39;s.</dd></div><div><dt>Open-weight model</dt><dd>Reminder: this is an AI model whose internal parameters are published for anyone to download and run, unlike closed models accessible only via an API.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>It signals that export controls are reshaping how AI models get built behind the scenes, which matters for anyone tracking chip demand, sanctions effectiveness, or the global AI race.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Geoffrey Hinton Warns AI Could Trigger Collapse of Major Banks</h3>
+    <p class="standfirst">The Nobel-winning &#39;godfather of AI&#39; says there&#39;s a good chance leading banks could be brought down as the technology disrupts jobs and finance.</p>
+    <div class="body"><p>Geoffrey Hinton, the computer scientist often called the godfather of AI for his pioneering work on neural networks, has warned there is a good chance major banks could be taken down as AI reshapes the economy, according to reports. His comments add to a growing list of warnings from AI pioneers about the technology&#39;s potential to destabilise established institutions, not just through direct cyberattacks but through broader economic disruption such as mass job losses.</p><p>Hinton has previously raised concerns about AI&#39;s risks to employment and society, and his latest remarks link those worries directly to financial stability. Banks are particularly exposed to shifts in employment and consumer behaviour, since job losses can increase loan defaults and strain balance sheets.</p><p>No further detail on timing or mechanism was given in available reports, but the comments are likely to fuel debate among regulators and bankers already grappling with how to price AI-related risk into their models.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPZjRyWlRURENraVcybFQtSlZZRDFtNEREZmt1NkhBNHQ3cFFZc1VNb1ZaRFdpaHRLUnhwMU00T1IwTmJmZW05b2ZrME9iTkRwa2dHQTBtdVZ0bHZGcFllNmZNUDNtOEVtNWM0cjY2MU5vajNGbkNId2M4aTBqWkR4bHZMd0ExVGJ3empCdUtNT0hhQ3dkcVhuSExMaw?oc=5" target="_blank" rel="noopener">Futurism</a> · <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNYnRNQ0dxY1F2ZEpLdlVkS2hvdDlPQkUzaHhwMjdVSVpYZXMzLUVWZnJkOEZWRFRiSnI0bWxwaE1kR0Faa2lxa0VqQlZJMDhIaXZMX1RiM3Azai16aW01WjhqU1IzRHE0OHFrdmF3dFRPTnUtM2lPbG54SVpPMmoxMmhVMmV3MDhlYnI4U0pRTVNtaFVmZFVnSkpta1ItelhkcnRFTjh4QmlqeHJLa3p2ZUxDYm5hdXRwX1E1M0puUU95MF96Y0RF0gHHAUFVX3lxTE44M2ZkWm00N3VkVGlFUldCd2ZGcXJjVU9BQWx5aURuSnlMNlZVQXZhTzM0WGVTbUx6ZVU5SVIzY2tDcU9WWWhFWVpPQnVrWi1PeE5Kem94OVBUUTlGZmVjcFdsTlZtdUFJbjdXd3Vtdl9zWTZxWktqRkgteW9weEZIMi1HcldFS0FYRklabWhsRVJzaGpCeVVxeUs4ZUI3b3lZbkRtOU5BeUZuVVFSWEgtVkswVEtYMUVELVRNbENKeU55YnJEM2c?oc=5" target="_blank" rel="noopener">South China Morning Post</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Systemic risk</dt><dd>Reminder: this is the risk that the failure of one bank or institution triggers a chain reaction across the wider financial system, the way one falling domino can knock over many others.</dd></div><div><dt>Automation (task automation)</dt><dd>Reminder: this is when software or AI takes over tasks previously done by humans; widespread job automation could reduce incomes and increase loan defaults, stressing banks.</dd></div><div><dt>Credit risk</dt><dd>This is the chance that a borrower fails to repay a loan; if AI causes mass unemployment, more borrowers could default, raising credit risk across a bank&#39;s loan book.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Pairing AI hype with financial stability warnings is a useful interview talking point, showing you can connect technology trends to real economic consequences rather than treating AI as purely an IT story.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>BIS Proposes New Oversight Rules for Hedge Funds in Bond Markets</h3>
+    <p class="standfirst">The Bank for International Settlements wants tighter monitoring of leveraged funds after volatility exposed risks in government bond trading.</p>
+    <div class="body"><p>The Bank for International Settlements, a global body often described as the central bank for central banks, has proposed a new oversight framework aimed at hedge funds active in bond markets. Hedge funds are private investment funds that often use borrowed money, or leverage, to amplify returns, which can also amplify losses during periods of market stress.</p><p>Regulators have grown increasingly concerned that highly leveraged hedge fund trading strategies in government bond markets could worsen volatility, since large, rapid unwinds of positions can ripple through prices that underpin borrowing costs worldwide. The proposal reflects a broader post-pandemic push by watchdogs to better understand risks building up outside traditional banks.</p><p>Details on the specific rules and timeline for adoption were limited in available reporting, but the move signals that bond market plumbing is becoming a bigger regulatory priority.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxQaXo3RTVsVFBfOWVwNS1Hb3lITzlMUG05NXRBTmhuUWpSUmtPdUU3aEhsYjRvYnNDUjI1LU85WWs0LXBCc1VUR21kTGZFQkFuS0Vzc0pmb3dCT1dtMy0wV254YjlMU3Z6UWxTNHFiRmxZMkM1dEVieVB1OElsa0I5UEtqeTJDR0ZkTmExQXJZempxMXh1bzNlY3ZwTXhZUQ?oc=5" target="_blank" rel="noopener">China Labour Bulletin</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Bank for International Settlements (BIS)</dt><dd>Reminder: often called the central bank for central banks, the BIS coordinates global financial regulation and research among national central banks.</dd></div><div><dt>Hedge fund</dt><dd>A private investment fund, often using borrowed money and complex strategies, that aims for high returns but can also take on significant risk.</dd></div><div><dt>Concentration risk</dt><dd>Reminder: this is the danger of too much exposure sitting with too few players; large hedge fund positions in bond markets can create concentration risk if they all move the same way at once.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding how non-bank players like hedge funds are regulated is core knowledge for anyone entering fixed income, risk management or macro trading roles.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Apollo&#39;s Athene Discloses Cyberattack Exposing Customer Data</h3>
+    <p class="standfirst">The insurance arm of private equity giant Apollo says hackers accessed personal data in a breach now under review.</p>
+    <div class="body"><p>Athene, the retirement and annuity insurance business owned by private equity firm Apollo, has disclosed a cyberattack that exposed personal customer data, according to reports. Details on the scale of the breach and which data types were affected were limited in available reporting.</p><p>The disclosure adds Athene to a growing list of financial firms targeted by cyberattacks in recent years, as hackers increasingly focus on insurers and asset managers holding large troves of sensitive customer information. Such breaches can trigger regulatory scrutiny and compensation costs on top of reputational damage.</p><p>Further details on the attackers, the response, and any regulatory follow-up were not immediately available.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPUENEVTZ2UlEzNzYwT3ZFcHRqMFNlVzgybmFxdmM1Y0pQVTB6OFRUWV9EeVdGZjQyNW1rcGFGRmRIOTJtWXZGZzBOLVRkMHRmNDJ2ZEdfb2FMNFFXQ1VfUjBKUDBORG1OSGJQOFNsVThCMTFWd1NSTXl4TWNsTmdZVkJFWmhVMnZaRlE3MFY2VkVTMS0wdUpYajhmTXQybGhmTVpFbnMxNlR6bmM3X1hwMmNHRUtJc3RidU5xNDN3?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Cybersecurity spending</dt><dd>Reminder: this is money companies invest in protecting systems and data from hackers; breaches like this often push firms to increase that spending afterwards.</dd></div><div><dt>Data breach</dt><dd>This is an incident where sensitive information, such as names or financial details, is accessed by unauthorised parties, often exposing customers to fraud risk.</dd></div><div><dt>Regulatory probe</dt><dd>Reminder: this is a formal investigation by a regulator into a company&#39;s conduct, which breaches like Athene&#39;s can trigger if customer harm is suspected.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Cybersecurity failures at financial firms are a recurring theme for risk and compliance careers, and knowing how breaches affect regulatory and reputational risk is useful context for finance interviews.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Amazon to Acquire AI Video Startup Decart in $7.5 Billion Deal</h3>
+    <p class="standfirst">Amazon is buying Decart&#39;s software and engineering talent in one of this year&#39;s largest AI acquisitions.</p>
+    <div class="body"><p>Amazon has agreed to acquire Decart, an AI startup, in a deal reportedly worth $7.5 billion, according to reports. The acquisition would bring Decart&#39;s software and its engineering team into Amazon, which has been steadily expanding its AI capabilities to compete with rivals like Google and Microsoft.</p><p>Details on Decart&#39;s specific product focus were limited in available reporting, but large tech companies have increasingly used acquisitions to quickly gain specialised AI talent and technology rather than building it from scratch internally, a strategy sometimes nicknamed an acqui-hire when the main prize is the people rather than the product.</p><p>If completed, the deal would be one of the bigger AI acquisitions of the year, underscoring how much big tech is willing to pay for AI expertise even amid wider market caution about AI spending.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1uWXU1eGdWRmFSLWtKSk9ZSFhFYXdXYTNkQnY1bkcySEMwMlpDdGpvcjktclFudTFNWFp2MER3S3VTY3YyZWJuaDE2cnczaDVHRGhGa3ZJR2VZMDhTLVVJN1dMaXg?oc=5" target="_blank" rel="noopener">radionepalonline.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acquisition</dt><dd>Reminder: this is when one company buys another, often to gain its technology, customers or staff quickly rather than building those things from scratch.</dd></div><div><dt>Valuation</dt><dd>Reminder: this is the estimated worth of a company, often based on its revenue, growth and future potential, which determines the price paid in a deal like this one.</dd></div><div><dt>Vertical AI</dt><dd>Reminder: this describes AI products built for a specific industry or use case, such as video generation, rather than general-purpose tools.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Big tech snapping up AI startups for their talent shows how competitive the AI hiring market is, which is worth mentioning if you&#39;re asked in an interview why you&#39;re interested in working at a smaller AI company.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Database Startup ClickHouse Raises $500 Million Ahead of 2028 IPO Target</h3>
+    <p class="standfirst">The open-source analytics company has raised fresh funding as it prepares a public listing in two years, riding demand from AI data workloads.</p>
+    <div class="body"><p>ClickHouse, the company behind a popular open-source database used for fast data analytics, has raised $500 million in a new funding round, according to reports. The company is reportedly targeting an initial public offering, or IPO, in 2028, when it would sell shares to the public for the first time on a stock exchange.</p><p>ClickHouse&#39;s database technology is widely used for handling large volumes of data quickly, a capability that has become more valuable as companies build AI systems requiring fast access to vast datasets. The fresh capital gives the company runway to grow before attempting a public listing, a process that typically involves years of preparation to meet financial reporting and governance standards expected of listed companies.</p><p>The raise adds to a wave of large funding rounds for data infrastructure companies, as investors bet that the AI boom will keep driving demand for tools that store, process and serve data at scale.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOaDI4ci0tcExIMXVDUGg3Mi1BRzlpUF91aENwYUlzZk5lOHQ1TGgwenhrZllEcmJkYnV2SFo3NnhHZ0lxa0NLQXRwY0psR1RfSWVSSWs4WFZNanY0eUVodlNuamhRdno1cHpjbl9XOUFDVTlnQVNzMEhqa2x4cDJXNnUzb3RIUzc5Ty1FcUNJZ3dCN0ZRSFlUNw?oc=5" target="_blank" rel="noopener">Bloomberg</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Funding round</dt><dd>Reminder: this is when a company raises money from investors in exchange for equity, with later rounds, like this $500 million raise, usually at higher valuations than earlier ones.</dd></div><div><dt>IPO</dt><dd>Reminder: short for initial public offering, this is when a private company sells shares to the public for the first time and starts trading on a stock exchange.</dd></div><div><dt>Valuation</dt><dd>Reminder: this is the estimated worth of a company, used to decide how much equity investors get in exchange for their funding.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Data infrastructure companies like ClickHouse often benefit quietly from AI hype even without building LLMs themselves, which is a useful point to make if asked how to invest in or work in AI beyond the big model makers.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Counting Tokens and Estimating Cost for an LLM Call</h2>
+  <p class="src">Based on: <a href="#story-2">DeepSeek Trains New Model Upgrade on Both Nvidia and Huawei Chips</a></p>
+  <p style="margin:0">DeepSeek&#39;s new model runs on a mix of Nvidia and Huawei chips, but every LLM, wherever it runs, charges based on tokens, the small chunks of text it reads and generates. Here&#39;s a simple simulation of calling an LLM API and estimating the cost, using a fake response so it runs without any API key.</p>
+  <pre><code>import json
+
+def fake_llm_api_call(prompt):
+    # Pretend this came back from a real API
+    return {
+        &#34;model&#34;: &#34;deepseek-upgrade&#34;,
+        &#34;prompt_tokens&#34;: len(prompt.split()) + 2,
+        &#34;completion&#34;: &#34;DeepSeek trained its new model on a mix of chips.&#34;,
+        &#34;completion_tokens&#34;: 10
+    }
+
+def estimate_cost(prompt_tokens, completion_tokens, price_per_1k=0.002):
+    total_tokens = prompt_tokens + completion_tokens
+    cost = (total_tokens / 1000) * price_per_1k
+    return total_tokens, cost
+
+prompt = &#34;Summarise today&#39;s DeepSeek chip news in one sentence.&#34;
+response = fake_llm_api_call(prompt)
+
+total_tokens, cost = estimate_cost(
+    response[&#34;prompt_tokens&#34;],
+    response[&#34;completion_tokens&#34;]
+)
+
+print(json.dumps(response, indent=2))
+print(f&#34;Total tokens used: {total_tokens}&#34;)
+print(f&#34;Estimated cost: ${cost:.5f}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`fake_llm_api_call` stands in for a real API request, returning a dictionary shaped like a typical LLM response, including a token count for the prompt and the generated completion.</li><li>`len(prompt.split()) + 2` is a rough stand-in for a tokeniser, which splits text into tokens (words or word-pieces); real tokenisers are more precise but this gives a similar order of magnitude.</li><li>`estimate_cost` adds prompt and completion tokens together, then multiplies by a price per 1,000 tokens, mirroring how providers like OpenAI or DeepSeek actually bill for usage.</li><li>The final print statements show the raw response as JSON, plus the total tokens and estimated dollar cost, which is exactly the kind of output a billing dashboard would surface.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change price_per_1k to 0.0005 to simulate a cheaper open-weight model, or lengthen the prompt string and see how the estimated cost increases as token count grows.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a strategy meeting at a chip-adjacent fintech company, and someone asks why a Dutch lithography maker matters to a US-China AI story.</p>
+    <p class="ask">Which concept best explains why ASML is central to the dispute over the MATCH Act?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>ASML owns a near-monopoly on the advanced lithography machines needed to manufacture cutting-edge chips like Nvidia&#39;s</span></button></li><li><button type="button" data-i="1"><b>B</b><span>ASML is a cryptocurrency exchange facing a regulatory probe</span></button></li><li><button type="button" data-i="2"><b>C</b><span>ASML licenses training data to AI labs</span></button></li><li><button type="button" data-i="3"><b>D</b><span>ASML operates hyperscaler data centres in China</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> ASML&#39;s lithography machines are essential, hard-to-replace equipment for manufacturing advanced chips, which is exactly why export controls on its technology carry so much weight. It has nothing to do with crypto, training data, or running data centres.</p>
+        <div class="chips"><span>Export controls</span><span>Dual-use technology</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">As a junior analyst at an insurer, your manager asks you to flag why a watchdog proposing hedge fund oversight in bond markets might matter to your firm.</p>
+    <p class="ask">What is the main reason regulators worry about highly leveraged hedge funds in bond markets?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Hedge funds only trade equities, so bond market rules don&#39;t apply to them</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Leveraged positions can unwind rapidly and ripple through prices that affect borrowing costs across the economy</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Hedge funds are legally required to hold the same assets as banks</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Bond markets are too small for hedge fund activity to matter</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Leverage amplifies both gains and losses, so when heavily leveraged funds are forced to sell quickly, it can destabilise bond prices that underpin borrowing costs everywhere, which is the systemic risk regulators are targeting. The other options misstate what hedge funds do or the size of bond markets.</p>
+        <div class="chips"><span>Hedge fund</span><span>Systemic risk</span><span>Concentration risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">A founder pitching you says their AI video startup just got acquired for billions and asks you to explain to a non-technical friend why big tech pays so much for small AI teams.</p>
+    <p class="ask">Which explanation best captures why acquisitions like Amazon buying Decart happen?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Big tech companies only acquire startups to shut down competitors permanently</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Acquiring a startup&#39;s software and talent can be faster than building equivalent AI capability from scratch internally</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Acquisitions are required by law once a startup reaches a certain valuation</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Startups are acquired mainly to avoid paying for cybersecurity spending</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Acquisitions are often about speed: buying proven technology and skilled engineers can be quicker than building the same capability in-house, which is why big tech pays a premium for the right team. The other options invent legal requirements or motives not supported by the story.</p>
+        <div class="chips"><span>Acquisition</span><span>Valuation</span><span>Vertical AI</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">A teammate is building a chatbot and worries the API bill will spiral out of control once it launches.</p>
+    <p class="ask">Based on how LLM billing typically works, what should your teammate track most closely to control costs?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The number of tokens used per prompt and completion, since providers usually charge per token</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The number of employees on the team</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The company&#39;s stock buyback programme</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The size of the company&#39;s capital expenditure budget</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> LLM providers typically bill based on the number of tokens processed in the prompt and generated in the response, so tracking token usage directly controls cost, as shown in the code example. Employee count, buybacks and capex are unrelated to per-call API pricing.</p>
+        <div class="chips"><span>Tokens</span><span>Inference</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition<a href="#story-6">see story</a></dt><dd>Reminder: this is when one company buys another, often to gain its technology, customers or staff quickly rather than building those things from scratch.</dd></div><div><dt>Automation (task automation)<a href="#story-3">see story</a></dt><dd>Reminder: this is when software or AI takes over tasks previously done by humans; widespread job automation could reduce incomes and increase loan defaults, stressing banks.</dd></div><div><dt>Bank for International Settlements (BIS)<a href="#story-4">see story</a></dt><dd>Reminder: often called the central bank for central banks, the BIS coordinates global financial regulation and research among national central banks.</dd></div><div><dt>Concentration risk<a href="#story-4">see story</a></dt><dd>Reminder: this is the danger of too much exposure sitting with too few players; large hedge fund positions in bond markets can create concentration risk if they all move the same way at once.</dd></div><div><dt>Copyright settlement<a href="#story-1">see story</a></dt><dd>Reminder: this is a legal agreement, often involving payment, that resolves a copyright dispute without a full trial; Meta&#39;s book-scanning lawsuits could eventually end this way.</dd></div><div><dt>Credit risk<a href="#story-3">see story</a></dt><dd>This is the chance that a borrower fails to repay a loan; if AI causes mass unemployment, more borrowers could default, raising credit risk across a bank&#39;s loan book.</dd></div><div><dt>Custom silicon<a href="#story-2">see story</a></dt><dd>This refers to chips designed for a specific purpose, like Huawei&#39;s AI processors, rather than general-purpose hardware bought off the shelf.</dd></div><div><dt>Cybersecurity spending<a href="#story-5">see story</a></dt><dd>Reminder: this is money companies invest in protecting systems and data from hackers; breaches like this often push firms to increase that spending afterwards.</dd></div><div><dt>Data breach<a href="#story-5">see story</a></dt><dd>This is an incident where sensitive information, such as names or financial details, is accessed by unauthorised parties, often exposing customers to fraud risk.</dd></div><div><dt>Dual-use technology<a href="#story-0">see story</a></dt><dd>Reminder: this is technology, like AI chips or the machines that make them, that can serve both civilian and military purposes, which is why governments regulate its export.</dd></div><div><dt>Export controls<a href="#story-2">see story</a></dt><dd>Reminder: US rules restrict sales of advanced chips like Nvidia&#39;s top models to China, pushing Chinese firms to mix in domestic alternatives such as Huawei&#39;s.</dd></div><div><dt>Fair use<a href="#story-1">see story</a></dt><dd>A US legal doctrine allowing limited use of copyrighted material without permission in some circumstances; courts have debated whether scanning purchased books to train AI qualifies.</dd></div><div><dt>Funding round<a href="#story-7">see story</a></dt><dd>Reminder: this is when a company raises money from investors in exchange for equity, with later rounds, like this $500 million raise, usually at higher valuations than earlier ones.</dd></div><div><dt>Hedge fund<a href="#story-4">see story</a></dt><dd>A private investment fund, often using borrowed money and complex strategies, that aims for high returns but can also take on significant risk.</dd></div><div><dt>IPO<a href="#story-7">see story</a></dt><dd>Reminder: short for initial public offering, this is when a private company sells shares to the public for the first time and starts trading on a stock exchange.</dd></div><div><dt>Lobbying<a href="#story-0">see story</a></dt><dd>This is when governments, companies or interest groups try to persuade lawmakers to shape legislation in their favour, such as the Netherlands pressing US officials over the MATCH Act.</dd></div><div><dt>Open-weight model<a href="#story-2">see story</a></dt><dd>Reminder: this is an AI model whose internal parameters are published for anyone to download and run, unlike closed models accessible only via an API.</dd></div><div><dt>Regulatory probe<a href="#story-5">see story</a></dt><dd>Reminder: this is a formal investigation by a regulator into a company&#39;s conduct, which breaches like Athene&#39;s can trigger if customer harm is suspected.</dd></div><div><dt>Systemic risk<a href="#story-3">see story</a></dt><dd>Reminder: this is the risk that the failure of one bank or institution triggers a chain reaction across the wider financial system, the way one falling domino can knock over many others.</dd></div><div><dt>Training data<a href="#story-1">see story</a></dt><dd>This is the text, images or other content an AI model learns patterns from; feeding a model millions of books is one way to teach it grammar, facts and writing style.</dd></div><div><dt>Valuation<a href="#story-7">see story</a></dt><dd>Reminder: this is the estimated worth of a company, used to decide how much equity investors get in exchange for their funding.</dd></div><div><dt>Vertical AI<a href="#story-6">see story</a></dt><dd>Reminder: this describes AI products built for a specific industry or use case, such as video generation, rather than general-purpose tools.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-14.html" aria-current="page">2026-12-14</a></li><li><a href="../archive/2026-12-13.html">2026-12-13</a></li><li><a href="../archive/2026-12-12.html">2026-12-12</a></li><li><a href="../archive/2026-12-11.html">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li><li><a href="../archive/2026-11-15.html">2026-11-15</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
