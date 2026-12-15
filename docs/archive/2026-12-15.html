@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Tuesday 15 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Tuesday 15 December 2026 · 17 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Perplexity&#39;s enterprise pivot just landed it a $35 billion valuation with Nvidia as a backer.</li><li>OpenAI&#39;s new Skydive feature lets ChatGPT control your Mac nearly 20 times faster than before.</li><li>Fintech Plaid is reportedly eyeing a 2027 IPO at a $15 billion valuation, a sign open banking is maturing.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Perplexity hits $35bn valuation as Nvidia joins funding round</a></li><li><a href="#story-1">Meta reportedly dismantles books to train AI, while Irish chip startup raises €9.74m</a></li><li><a href="#story-2">OpenAI&#39;s Skydive lets ChatGPT control your Mac up to 26 times faster</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Plaid reportedly targets early 2027 IPO at $15bn valuation</a></li><li><a href="#story-4">TeraWulf plans $5.25bn debt sale at 8.6% to build Anthropic&#39;s Kentucky data centre</a></li><li><a href="#story-5">CoreWeave secures $4.35bn credit facility for GPU cluster expansion</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Salesforce reportedly in talks to buy AI security startup Noma for up to $1.7bn</a></li><li><a href="#story-7">CrowdStrike reportedly nears $350-400m deal for Israeli startup Novee</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Perplexity hits $35bn valuation as Nvidia joins funding round</h3>
+    <p class="standfirst">The search-and-answer startup&#39;s shift from consumer chatbot to enterprise AI agent provider is paying off, with enterprise work now driving nearly half its revenue.</p>
+    <div class="body"><p>Perplexity has closed a new funding round valuing the company at $35 billion, up from the $20 billion it was worth just three months ago, according to a LinkedIn post from chief executive Aravind Srinivas. He said the round included &#34;substantial backing&#34; from chipmaker Nvidia, though he did not disclose how much money was raised in total.</p><p>The jump reflects a broader pivot inside the company. Perplexity started out as a conversational search engine competing with Google, but Srinivas revealed that enterprise customers now account for 48% of revenue, including 52 of the Fortune 100 companies. The company says it has processed more than one quadrillion tokens this year — tokens being the small chunks of text, roughly a word or part of a word, that large language models read and generate one at a time. Even more strikingly, 74% of that usage reportedly comes from agent tasks, where the AI doesn&#39;t just answer questions but carries out multi-step work on a user&#39;s behalf.</p><p>The news lands at an awkward moment for consumer-facing AI products, where interest in AI-powered web browsers has cooled and the underlying economics of free chatbot use remain difficult. Perplexity&#39;s results suggest that enterprise buyers, who pay for reliability and integration rather than novelty, are where the real money currently sits. Investors including Nvidia appear to be betting that this shift from search gimmick to workplace agent platform has further to run.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNd19ZZmpDMnVZeXU5c1VYdW5wNWtvSFBEZ2Nuc2Y3MXRZaGlBdThxOEZjTW9xR2FYenRoaHd5YjBvcFpxaXlkUDVSdlVrVXRyZ1Z0NFk2SURDVFgxUnhOZlk3SDVCVEVtdElGTHFDZWlCMjloN2JZbU1ldUtuNGNzcEprM25fbDYtTjlVOFJQRkRoNUtjc095OEE2eUJVcE1LbVNjZG1XVEhneTNDZ21GTk5R?oc=5" target="_blank" rel="noopener">Bloomberg</a> · <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE13VmhWQzM0SkJpMVBLZVVsODRqY1EtVGhJNFNFVUI3UUVNcVVGY0RRLTBSTXpOSHJDNUZHcXZxNklhX1Zsc1BCVEk5dDQ0YXlQNkhsMEExdF9IT212?oc=5" target="_blank" rel="noopener">Tbreak UAE</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Tokens</dt><dd>Tokens are the small pieces of text, often a word or part of one, that an AI language model processes and generates one at a time. Processing a quadrillion tokens means handling an enormous volume of reading and writing requests.</dd></div><div><dt>Agentic AI (reminder)</dt><dd>Agentic AI refers to systems that don&#39;t just respond to a single question but carry out multi-step tasks on their own, such as booking something or researching and compiling a report.</dd></div><div><dt>Valuation (reminder)</dt><dd>A company&#39;s valuation is what investors say it&#39;s worth, usually based on the price paid for a small slice of its shares in a funding round, multiplied up to the whole company.</dd></div><div><dt>Enterprise customer</dt><dd>An enterprise customer is a large business client, as opposed to an individual consumer, that typically pays more and signs longer contracts.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is a clear data point that enterprise AI agents, not consumer chatbots, are where revenue and investor confidence are concentrating right now — useful context if you&#39;re deciding which part of the AI industry to build skills in.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Meta reportedly dismantles books to train AI, while Irish chip startup raises €9.74m</h3>
+    <p class="standfirst">Two very different signs of how far companies will go to fuel the AI boom: one scanning physical books, the other cutting power losses to AI chips.</p>
+    <div class="body"><p>Meta is reportedly physically destroying books — cutting the bindings to scan pages — in order to feed more text into its AI training pipeline, according to The Register. The move underlines how hungry large AI labs remain for fresh, high-quality training data, the text and other material used to teach a model language and knowledge, even as questions swirl around whether companies have the right to use copyrighted books this way.</p><p>Separately, Cork-based startup PulpoSemi has raised €9.74 million to tackle a less glamorous but increasingly costly problem: power losses in delivering electricity to AI processors. As AI data centres pack in more powerful chips, even small inefficiencies in power delivery add up to large wasted energy bills and heat that must be cooled away.</p><p>Both stories point to the same underlying pressure: the AI industry&#39;s voracious appetite for data and electricity is creating opportunities, and legal risk, up and down the supply chain. Expect continued scrutiny of how AI companies source training material, alongside growing investment in the unglamorous infrastructure, like power delivery, that keeps AI data centres running.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxObXFZenZ6TV9hQmIydVlCRWNnajdyZnRrQUUwV1ZSSFMtYWVHNERJdjRDVW9HZnJBdTY3N3BlOUFmaWlBVXVXVXZ5ZVdfRUVxekFSa2lwM29ESF9YWFptY2pqVFRNUFVnZ2xRWHN4QlZieWJ2V2FibllOT3hTaGFUaFp0ZDR5b09oZ3E3d1VMUS16OEZQZElTUjU5YkhmUFc5enlpWjI1OWVES2xuMjB0NmtXRGI3bmxIdmNpZDI0dXg2c3FzY3V6V3otaENxN1YtcXAzb2ZjNGRXaU83bFIzZ3RB?oc=5" target="_blank" rel="noopener">The Register</a> · <a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxQbHJSbHd6R3NGU0VvaDBTU1R0ZXdlVzVzOXFqNUh0ZVpOSnQ5MzFDS2R6U1p5N0ZtTDdhMTRUS1VaTF9tbm1QVURWeW1aQWJVWEtZb1dhbmh0dEZ3M3FDOXFMTjduUHZCZllSeWtsM0RvbUtraFlqVWZtUklzc1RYWkxRWTBneWlyVWtGX1FnaTctbjNiXzJucFlKdzdTMnphcDVld2pfTzJ2WUg1X3ppUk43aHkyTF9QQ0pRVGlpLUM3MW9OdXdCU0VtNllMMHE4Qmo4WE1TZ295TVpJ?oc=5" target="_blank" rel="noopener">EU-Startups</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Training data</dt><dd>Training data is the large collection of text, images or other material an AI model learns from before it is deployed. More and better training data generally makes a model more capable.</dd></div><div><dt>Data licensing (reminder)</dt><dd>Data licensing is when a company pays to legally use someone else&#39;s content, such as books or articles, to train its AI models, rather than risk a copyright dispute.</dd></div><div><dt>Funding round (reminder)</dt><dd>A funding round is when a startup sells a portion of itself to investors in exchange for cash to grow the business.</dd></div><div><dt>Data centre cooling (reminder)</dt><dd>AI chips generate huge amounts of heat, so data centres need cooling and efficient power delivery systems to avoid wasting energy or damaging equipment.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If you&#39;re into either AI policy or hardware engineering, both strands here — copyright disputes over training data and power efficiency in data centres — are growing career niches as the industry scales.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>OpenAI&#39;s Skydive lets ChatGPT control your Mac up to 26 times faster</h3>
+    <p class="standfirst">A new desktop feature streams live video and audio to ChatGPT so it can click, type and navigate apps almost as fast as you can talk.</p>
+    <div class="body"><p>OpenAI has launched Skydive, a new way to control a Mac computer by speaking or typing instructions to ChatGPT, which then clicks, types and navigates through apps in real time. Built on OpenAI&#39;s GPT-6.1 Terra model, the company says Skydive responds 17 times faster than its existing computer-use feature on the default setting, and 26 times faster on a premium &#34;Fastest&#34; tier.</p><p>Unlike earlier versions of AI computer control, which worked by repeatedly taking screenshots and sending them to the model, Skydive streams a continuous live video feed of the screen along with audio, so the model can see and react as things happen rather than in a slow loop. On a benchmark called OSWorld 2.1, which tests how well AI completes real desktop tasks, Skydive finished jobs in around two minutes that took its predecessor eleven minutes — and that a human takes, on average, 1.6 hours to complete. The feature is rolling out to ChatGPT Pro and Business Premium users on macOS, though not yet in the EU, UK or Switzerland.</p><p>The launch is a significant step for agentic AI, where a model doesn&#39;t just chat but actually operates software on a user&#39;s behalf. OpenAI says it rebuilt its safety systems specifically for Skydive given how much autonomy it hands the model, including an on-screen stop button and keyboard shortcuts to halt it instantly. As these computer-using agents get faster and more capable, questions about reliability, accidental actions and user oversight will only grow more pressing.</p></div>
+    
+    <p class="src">Sources: <a href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">OpenAI News</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" target="_blank" rel="noopener">The Verge</a> · <a href="https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html" target="_blank" rel="noopener">Tech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Agentic AI (reminder)</dt><dd>Agentic AI describes a model that takes actions in the world, such as clicking buttons or editing files, rather than just producing text answers.</dd></div><div><dt>Inference</dt><dd>Inference is the process of an already-trained AI model actually generating a response or taking an action, as opposed to the earlier training process where it learned from data. Faster inference means quicker responses.</dd></div><div><dt>Benchmark (reminder)</dt><dd>A benchmark is a standard test used to measure and compare how well different AI models perform at a specific task, like completing desktop computer jobs.</dd></div><div><dt>Human-in-the-loop (reminder)</dt><dd>Human-in-the-loop means a person can watch, pause or override an AI system while it works, rather than letting it run completely unsupervised.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Computer-using AI agents are becoming a real product category, which creates demand for people who can design safety guardrails, evaluate agent reliability, and build the plumbing connecting models to software — skills worth highlighting in interviews for AI product or QA roles.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Plaid reportedly targets early 2027 IPO at $15bn valuation</h3>
+    <p class="standfirst">The open banking data firm is said to be preparing a stock market listing roughly three years after shelving earlier IPO plans.</p>
+    <div class="body"><p>Fintech company Plaid is targeting an initial public offering, or IPO, in early 2027 at a valuation of around $15 billion, according to the Wall Street Journal as reported by Finextra. Plaid provides the technology that lets apps like budgeting tools or lenders securely connect to a user&#39;s bank account data, a model known as open banking.</p><p>Plaid has previously been valued far higher during the pandemic-era funding boom, and had been expected to go public before market conditions and the broader tech downturn pushed those plans back. A 2027 listing would make it one of the more closely watched fintech IPOs in recent years, testing investor appetite for data-infrastructure companies that sit behind the scenes of consumer finance apps rather than facing consumers directly.</p><p>If the IPO proceeds as reported, it would also serve as a bellwether for other fintech firms weighing public listings, many of which have stayed private for years amid volatile markets. The timeline leaves plenty of room for change, but the target date suggests Plaid&#39;s leadership believes conditions are improving for fintech debuts.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.finextra.com/newsarticle/48897/plaid-eyes-early-2027-ipo---wsj?utm_medium=rssfinextra&amp;utm_source=finextrafeed" target="_blank" rel="noopener">Finextra Research Headlines</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>IPO (reminder)</dt><dd>An IPO, or initial public offering, is when a private company sells shares to the public for the first time, allowing it to raise money and letting its shares trade on a stock exchange.</dd></div><div><dt>Open banking (reminder)</dt><dd>Open banking is a system that lets third-party apps securely access your bank account data, with your permission, to offer services like budgeting or loan approval.</dd></div><div><dt>Valuation (reminder)</dt><dd>A valuation is the estimated worth of a company, often set by what investors are willing to pay for a stake in it.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Fintech IPOs are a useful barometer of investor confidence in financial technology broadly, and Plaid&#39;s open banking infrastructure sits underneath many apps you may already use — a good talking point if you&#39;re interviewing at a fintech or bank.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>TeraWulf plans $5.25bn debt sale at 8.6% to build Anthropic&#39;s Kentucky data centre</h3>
+    <p class="standfirst">The former crypto miner turned AI infrastructure provider is raising expensive debt to fund a 401-megawatt campus for the AI lab.</p>
+    <div class="body"><p>TeraWulf, a company that pivoted from crypto mining to hosting AI computing infrastructure, is reportedly planning to raise $5.25 billion through a debt offering carrying an 8.6% interest rate, to fund a 401-megawatt data centre campus in Kentucky for AI lab Anthropic.</p><p>An 8.6% interest rate is notably high compared with typical investment-grade corporate borrowing, reflecting the riskier, less-established nature of companies in this so-called neocloud space — firms that build and rent out AI computing capacity rather than running established cloud businesses like Amazon or Microsoft. The scale of the raise, over $5 billion for a single campus, illustrates just how capital-intensive building AI infrastructure has become.</p><p>The deal adds to a growing pile of debt being issued across the industry to fund data centre construction, sometimes dubbed AI debt by analysts tracking whether this borrowing spree could create financial strain if AI revenues don&#39;t materialise as expected. For Anthropic, securing dedicated computing capacity at this scale underscores how central raw computing power has become to competing in the frontier AI race.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBlT0tqV01fcUlIaUFocEwxWW1GdV9BX2lXRnYwMXJkMHRfNU11WmhGbHI0aVM2VWZLdUhHRDNZU0k5MVNXV0RNTHRrbFM2a096ZzB3ckdpWC15MDJmSnhaV1Bxa0hkVW1KaFozQUV3SnlGbk9BWWRLNEp2U3g4Zw?oc=5" target="_blank" rel="noopener">Blockspace Media</a> · <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPWjlvTGUzellURDJaNlFnNF9xSEN3LWZ3bkpQNnIzcHJuTFZqZ3dqQWl4Y0NrTEJUT1ZoMnI5TjZ2U05UdDVJUm04OHp0cHBnek4zcUFpSUJ4NUsySXpaY3l0M1plRDNMaXU3bEoxWklTRDNDOTFCeDNPeW1takZ6aFZXNU9DbEN4TVotYXVsY1IwN2huUi13VDI5c1RsQXFRSEJGVTFyX0VsNkkwQkZOQmcyVDdORzdPRF94RGdTSlJ4THZTOXpxMGV4ZlNQdw?oc=5" target="_blank" rel="noopener">Business Upturn</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Neocloud (reminder)</dt><dd>A neocloud is a newer company that builds data centres and rents out computing power specifically for AI workloads, rather than offering the full range of services traditional cloud giants do.</dd></div><div><dt>Junk bond (reminder)</dt><dd>A junk bond is a bond, or loan, issued by a company seen as higher risk, which must pay a higher interest rate to attract lenders — an 8.6% rate here signals investors see real risk in this deal.</dd></div><div><dt>AI debt (reminder)</dt><dd>AI debt refers to the rapidly growing borrowing that companies are taking on to fund AI data centres and chips, which some analysts worry could cause problems if AI revenue growth slows.</dd></div><div><dt>Capital expenditure (reminder)</dt><dd>Capital expenditure is money a company spends on long-term physical assets, like buildings or computing hardware, rather than day-to-day running costs.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Watching how AI infrastructure gets financed — through expensive debt rather than just equity — is key to understanding whether the AI boom&#39;s spending is sustainable, a theme likely to come up in any finance interview touching on AI this year.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>CoreWeave secures $4.35bn credit facility for GPU cluster expansion</h3>
+    <p class="standfirst">The AI cloud provider adds another large debt facility to fund the graphics chips underpinning its rental computing business.</p>
+    <div class="body"><p>CoreWeave, a company that rents out computing power built on Nvidia graphics processing units, or GPUs, has signed a $4.35 billion credit facility to fund further buildout of its GPU clusters, according to MLQ.ai. A credit facility is essentially a pre-arranged loan a company can draw down as needed, rather than a one-off bond sale.</p><p>CoreWeave has become one of the most prominent names in the neocloud space, companies specialising in renting AI computing capacity, and has repeatedly turned to debt markets to finance the expensive hardware its business depends on. GPU clusters, groups of these chips wired together to train and run AI models, cost enormous sums to acquire and operate, and demand from AI labs for that capacity has kept growing.</p><p>The size of the facility highlights how reliant the AI buildout has become on borrowed money rather than just equity investment, adding to broader concerns among some analysts about whether this debt-fuelled expansion carries risks if demand for AI computing cools.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM05JZENTSHo4YW82M3d3Uk90RVdqWHh4c3pkZlJ5M0Q1Z0ltN3JvbjdTUnhyT19XNmE0TXREWEpVSFRKS2pRRzNVNzl0WXZ5QTd2Z05tMm5DZnZBXzZFbWxLNmlwcVV4b2NxQi1kak9OZUdCYVNDY1NGanZQN0tSSlM0ZnVGMnZIcWlmTjNEaDktVWZSX21OVGpZNUwzaFRGMkt3bGNMbmxmekxxOWxIQllWWXBUTU9L?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Custom silicon (reminder)</dt><dd>Custom silicon refers to chips designed specifically for a company&#39;s own needs, as opposed to off-the-shelf processors; CoreWeave largely relies on Nvidia&#39;s standard GPUs rather than its own custom chips.</dd></div><div><dt>Capital expenditure (reminder)</dt><dd>Capital expenditure is spending on long-term assets like GPU hardware and data centres, which companies in this sector are funding heavily through debt.</dd></div><div><dt>Collateral</dt><dd>Collateral is an asset, such as GPU hardware, pledged to a lender as security for a loan; if the borrower can&#39;t repay, the lender can seize the collateral instead.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>These financing deals show how the AI boom runs on debt as much as hype, which matters if you&#39;re analysing credit risk or just trying to judge how stable the sector really is.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Salesforce reportedly in talks to buy AI security startup Noma for up to $1.7bn</h3>
+    <p class="standfirst">The enterprise software giant is said to be eyeing a deal that would bolster its defences around AI systems used by businesses.</p>
+    <div class="body"><p>Salesforce has reportedly been in talks to acquire Noma, an AI security startup, in a deal valued at up to $1.7 billion, according to Israeli outlet Calcalist. Noma focuses on securing AI systems, a fast-growing niche as businesses deploy more AI tools and agents that need protecting from misuse or attack.</p><p>If confirmed, the acquisition would be Salesforce&#39;s latest move to build out AI-specific capabilities by buying smaller, specialised startups rather than building everything in-house. As companies hand more decision-making and data access to AI agents, securing those systems against manipulation or data leaks has become its own specialised field, distinct from traditional cybersecurity.</p><p>No final terms have been confirmed publicly, and the reported price range suggests negotiations may still be ongoing. The deal, if it closes, would be a sign that large software vendors see AI security as valuable enough to acquire rather than build from scratch.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiREFVX3lxTE9uRllRcEhCUExySUpMQ3VGUzkwVW5uLXE2clU4RWJMSlZLYTFLU1E0dmlmUF9JOUtQemw4TzJueXhydUxU?oc=5" target="_blank" rel="noopener">Digg</a> · <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxORFhrZWE2S056NXNtbHlFcU93ZFJ5UVFubjVWT3VMUENPb2JMNms3dTYwYThyWWJ3NldqbkhNT3hCSDQ5SUFna0c3R0ltSHZBMlNpcVhYM0FVRXZjRXRJanpOX0tpZjRsRE44UEdhQ3JIajJtQ1Y4RU12WXRoVXpLdFNGWXctOVhucUVBWTJYUFRlTGpDZlNCa2dmY3BncWVlOVhxZnVMUEdNcUJBUklLNlU1SzVNeHBzMlYw?oc=5" target="_blank" rel="noopener">AD HOC NEWS</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acquisition (reminder)</dt><dd>An acquisition is when one company buys another outright, taking ownership of its technology, team and customers.</dd></div><div><dt>Vertical AI (reminder)</dt><dd>Vertical AI refers to AI products built for a specific industry or narrow use case, such as securing AI systems specifically, rather than general-purpose tools.</dd></div><div><dt>Cybersecurity spending (reminder)</dt><dd>Cybersecurity spending is money businesses invest in protecting their systems and data from attacks, a budget line that&#39;s growing as AI creates new types of vulnerabilities.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>AI security is emerging as a distinct specialism within cybersecurity, worth knowing about if you&#39;re aiming for a security or trust-and-safety role at a software company.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>CrowdStrike reportedly nears $350-400m deal for Israeli startup Novee</h3>
+    <p class="standfirst">The cybersecurity firm is said to be close to acquiring an 18-month-old startup as the AI security land grab continues.</p>
+    <div class="body"><p>Cybersecurity company CrowdStrike is reportedly on the verge of acquiring Novee, an 18-month-old Israeli startup, in a deal worth between $350 million and $400 million, according to Israeli outlet CTech. The reports suggest the acquisition is still being finalised.</p><p>The deal would be notable for the youth of the target company — just 18 months old — reflecting how quickly startups in the AI security space can attract serious acquisition interest if they build something large security vendors want. It follows a broader pattern of established cybersecurity firms snapping up smaller AI-focused startups rather than building equivalent capabilities internally.</p><p>Coming on the same day as reports of Salesforce&#39;s own talks to buy AI security startup Noma, the Novee deal underlines how competitive the race has become among big software and security companies to own tools that protect AI systems, rather than just the traditional computer networks they used to focus on.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOMGx4NVNnNjN2aGowSUlIM2hXTEVsRW42TGI3c29JUmJldUNjWTBsTHdGeHB0c1l6c1BOSlFIcm9mSkFDZG4waklyMDJzVTVMTEhWbmZrWWw0eEFlU3J6NDJqWGVUV0JIN0UtSU5yRFBXR0tZYUwyTzh4b2dyV3NJUWo1Q2k5UHQxYmhtS0RacVI?oc=5" target="_blank" rel="noopener">Tech in Asia</a> · <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1pelQzUlI0cy1jcDctVkc0dFZBeFpNbVVBOTNHTVlJdVY0Nk5aTWxOQWdlc21lSmJ0ZHlZNktqZUEtM2RLV2VpYURfOVZNdWlfVTBUTVRJUFpVUjk4a2doXzE4bzM2azg?oc=5" target="_blank" rel="noopener">CTech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acquisition (reminder)</dt><dd>An acquisition is when a larger company buys a smaller one, often to gain its technology or talent quickly rather than developing it from scratch.</dd></div><div><dt>Valuation (reminder)</dt><dd>A startup&#39;s valuation, often set during an acquisition price, reflects what buyers believe its technology and customer base are worth, even if it has only existed for a short time.</dd></div><div><dt>Cybersecurity spending (reminder)</dt><dd>Cybersecurity spending is the money companies and governments put towards defending systems from attack, a budget that&#39;s expanding quickly as AI tools open new attack surfaces.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Two AI security acquisitions reported on the same day shows large tech firms racing to buy specialised capability rather than build it, a trend worth mentioning if you&#39;re asked in an interview how AI is reshaping the cybersecurity market.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating a Skydive-style agent response</h2>
+  <p class="src">Based on: <a href="#story-2">OpenAI&#39;s Skydive lets ChatGPT control your Mac up to 26 times faster</a></p>
+  <p style="margin:0">OpenAI&#39;s Skydive feature works by having a model look at a screen and decide what action to take next. We can&#39;t call a real AI model here without an API key, so let&#39;s fake the JSON response an agent system might receive and show how code would act on it.</p>
+  <pre><code>import json
+
+# Pretend this is the JSON response from an AI agent model
+fake_response = &#39;&#39;&#39;
+{
+  &#34;task&#34;: &#34;Open budget spreadsheet and update Q4 total&#34;,
+  &#34;actions&#34;: [
+    {&#34;type&#34;: &#34;click&#34;, &#34;target&#34;: &#34;Finder icon&#34;},
+    {&#34;type&#34;: &#34;open&#34;, &#34;target&#34;: &#34;Budget2026.xlsx&#34;},
+    {&#34;type&#34;: &#34;type&#34;, &#34;target&#34;: &#34;cell B12&#34;, &#34;text&#34;: &#34;=SUM(B2:B11)&#34;}
+  ],
+  &#34;tokens_used&#34;: 342,
+  &#34;confidence&#34;: 0.91
+}
+&#39;&#39;&#39;
+
+data = json.loads(fake_response)
+
+print(f&#34;Task: {data[&#39;task&#39;]}&#34;)
+print(f&#34;Model confidence: {data[&#39;confidence&#39;] * 100:.0f}%&#34;)
+print(f&#34;Tokens used: {data[&#39;tokens_used&#39;]}&#34;)
+print(&#34;\nSteps the agent will take:&#34;)
+
+for i, action in enumerate(data[&#34;actions&#34;], start=1):
+    print(f&#34;  {i}. {action[&#39;type&#39;]} -&gt; {action[&#39;target&#39;]}&#34;)
+
+if data[&#34;confidence&#34;] &lt; 0.7:
+    print(&#34;\nConfidence too low — a human should review before proceeding.&#34;)
+else:
+    print(&#34;\nConfidence high enough — proceeding automatically.&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>import json loads Python&#39;s built-in library for reading and writing JSON, the text format most AI APIs use to send structured data.</li><li>fake_response is a Python string written to look exactly like what a real AI agent API might return, including a task, a list of actions, token usage and a confidence score.</li><li>json.loads(fake_response) converts that JSON text into a Python dictionary called data, so we can access its fields using keys like data[&#39;task&#39;].</li><li>The for loop walks through each action in the list and prints it with a step number, exactly how an agent system would display or execute a plan.</li><li>The final if statement shows a simple human-in-the-loop check: if the model&#39;s confidence is below 0.7, the code flags that a person should review the plan before it runs.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Change the confidence value to 0.5 and re-run the code to see the low-confidence warning trigger. Then try adding a fourth action to the list, such as {&#39;type&#39;: &#39;save&#39;, &#39;target&#39;: &#39;Budget2026.xlsx&#39;}, and check it appears correctly in the printed steps.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a product meeting where your team is deciding whether to let a new AI agent process customer refunds automatically.</p>
+    <p class="ask">Based on how Skydive&#39;s safety stack was described, what feature should your team prioritise before letting the agent act without review?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>A faster inference speed so refunds process more quickly</span></button></li><li><button type="button" data-i="1"><b>B</b><span>A kill switch or stop mechanism and human-in-the-loop oversight for uncertain cases</span></button></li><li><button type="button" data-i="2"><b>C</b><span>A larger context window so it can read more customer emails at once</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Switching to an open-weight model to cut costs</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> OpenAI built Skydive with an instant stop button and oversight precisely because agentic systems that take real actions carry more risk than ones that just answer questions. Speed and context window size are useful but don&#39;t address the safety risk of autonomous action; model licensing type is unrelated to oversight.</p>
+        <div class="chips"><span>Agentic AI</span><span>Human-in-the-loop</span><span>Kill switch</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">As a junior analyst at a bank, you&#39;re asked to explain why TeraWulf&#39;s new debt offering carries an 8.6% interest rate instead of something closer to 4-5%.</p>
+    <p class="ask">What&#39;s the most likely explanation for the higher rate?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>TeraWulf is a hyperscaler with very low risk, so rates are always higher for big deals</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Lenders see the neocloud/data-centre financing space as higher risk, so they demand a higher interest rate to compensate, similar to a junk bond</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Interest rates have nothing to do with risk and are set randomly by regulators</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The high rate reflects that Anthropic itself is going bankrupt</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Higher interest rates on debt typically compensate lenders for higher perceived risk, which is common in the newer, less-established neocloud sector building AI data centres. TeraWulf is not a hyperscaler, and nothing in the story suggests Anthropic&#39;s financial health is in question.</p>
+        <div class="chips"><span>Junk bond</span><span>Neocloud</span><span>AI debt</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">A founder is pitching you, a prospective investor, on their startup&#39;s $15 billion IPO target, citing Plaid as a comparable example.</p>
+    <p class="ask">Which question best tests whether the comparison actually makes sense?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Does your company also plan to list on a stock exchange sometime next decade?</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Does your company also provide open banking infrastructure that many other apps rely on, like Plaid does?</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Did Nvidia also invest in your company?</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Is your company also a neocloud provider?</span></button></li><li><button type="button" data-i="4"><b>E</b><span></span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Plaid&#39;s valuation and IPO plans are tied to its specific role as open banking infrastructure used by many apps; a meaningful comparison depends on whether the startup plays a similar foundational role, not just on sharing a vague timeline. Nvidia&#39;s investment and neocloud status are unrelated business models.</p>
+        <div class="chips"><span>Open banking</span><span>Valuation</span><span>IPO</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">During an interview, you&#39;re asked to explain why Salesforce and CrowdStrike are both reportedly acquiring small AI security startups rather than building similar tools in-house.</p>
+    <p class="ask">What&#39;s the best explanation to give?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Acquisitions are always cheaper than hiring engineers</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Buying an existing, proven vertical AI security product lets large companies gain capability and customers faster than building from scratch, especially in a fast-moving niche</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Large companies are legally required to acquire AI startups</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It&#39;s purely about increasing their stock buyback programmes</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Acquiring a vertical AI startup is a common way to quickly gain specialised technology and talent in a fast-evolving niche like AI security, rather than taking years to build it internally. The other options either aren&#39;t generally true or are unrelated to the acquisition rationale described.</p>
+        <div class="chips"><span>Acquisition</span><span>Vertical AI</span><span>Cybersecurity spending</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition (reminder)<a href="#story-7">see story</a></dt><dd>An acquisition is when a larger company buys a smaller one, often to gain its technology or talent quickly rather than developing it from scratch.</dd></div><div><dt>Agentic AI (reminder)<a href="#story-2">see story</a></dt><dd>Agentic AI describes a model that takes actions in the world, such as clicking buttons or editing files, rather than just producing text answers.</dd></div><div><dt>AI debt (reminder)<a href="#story-4">see story</a></dt><dd>AI debt refers to the rapidly growing borrowing that companies are taking on to fund AI data centres and chips, which some analysts worry could cause problems if AI revenue growth slows.</dd></div><div><dt>Benchmark (reminder)<a href="#story-2">see story</a></dt><dd>A benchmark is a standard test used to measure and compare how well different AI models perform at a specific task, like completing desktop computer jobs.</dd></div><div><dt>Capital expenditure (reminder)<a href="#story-5">see story</a></dt><dd>Capital expenditure is spending on long-term assets like GPU hardware and data centres, which companies in this sector are funding heavily through debt.</dd></div><div><dt>Collateral<a href="#story-5">see story</a></dt><dd>Collateral is an asset, such as GPU hardware, pledged to a lender as security for a loan; if the borrower can&#39;t repay, the lender can seize the collateral instead.</dd></div><div><dt>Custom silicon (reminder)<a href="#story-5">see story</a></dt><dd>Custom silicon refers to chips designed specifically for a company&#39;s own needs, as opposed to off-the-shelf processors; CoreWeave largely relies on Nvidia&#39;s standard GPUs rather than its own custom chips.</dd></div><div><dt>Cybersecurity spending (reminder)<a href="#story-7">see story</a></dt><dd>Cybersecurity spending is the money companies and governments put towards defending systems from attack, a budget that&#39;s expanding quickly as AI tools open new attack surfaces.</dd></div><div><dt>Data centre cooling (reminder)<a href="#story-1">see story</a></dt><dd>AI chips generate huge amounts of heat, so data centres need cooling and efficient power delivery systems to avoid wasting energy or damaging equipment.</dd></div><div><dt>Data licensing (reminder)<a href="#story-1">see story</a></dt><dd>Data licensing is when a company pays to legally use someone else&#39;s content, such as books or articles, to train its AI models, rather than risk a copyright dispute.</dd></div><div><dt>Enterprise customer<a href="#story-0">see story</a></dt><dd>An enterprise customer is a large business client, as opposed to an individual consumer, that typically pays more and signs longer contracts.</dd></div><div><dt>Funding round (reminder)<a href="#story-1">see story</a></dt><dd>A funding round is when a startup sells a portion of itself to investors in exchange for cash to grow the business.</dd></div><div><dt>Human-in-the-loop (reminder)<a href="#story-2">see story</a></dt><dd>Human-in-the-loop means a person can watch, pause or override an AI system while it works, rather than letting it run completely unsupervised.</dd></div><div><dt>Inference<a href="#story-2">see story</a></dt><dd>Inference is the process of an already-trained AI model actually generating a response or taking an action, as opposed to the earlier training process where it learned from data. Faster inference means quicker responses.</dd></div><div><dt>IPO (reminder)<a href="#story-3">see story</a></dt><dd>An IPO, or initial public offering, is when a private company sells shares to the public for the first time, allowing it to raise money and letting its shares trade on a stock exchange.</dd></div><div><dt>Junk bond (reminder)<a href="#story-4">see story</a></dt><dd>A junk bond is a bond, or loan, issued by a company seen as higher risk, which must pay a higher interest rate to attract lenders — an 8.6% rate here signals investors see real risk in this deal.</dd></div><div><dt>Neocloud (reminder)<a href="#story-4">see story</a></dt><dd>A neocloud is a newer company that builds data centres and rents out computing power specifically for AI workloads, rather than offering the full range of services traditional cloud giants do.</dd></div><div><dt>Open banking (reminder)<a href="#story-3">see story</a></dt><dd>Open banking is a system that lets third-party apps securely access your bank account data, with your permission, to offer services like budgeting or loan approval.</dd></div><div><dt>Tokens<a href="#story-0">see story</a></dt><dd>Tokens are the small pieces of text, often a word or part of one, that an AI language model processes and generates one at a time. Processing a quadrillion tokens means handling an enormous volume of reading and writing requests.</dd></div><div><dt>Training data<a href="#story-1">see story</a></dt><dd>Training data is the large collection of text, images or other material an AI model learns from before it is deployed. More and better training data generally makes a model more capable.</dd></div><div><dt>Valuation (reminder)<a href="#story-7">see story</a></dt><dd>A startup&#39;s valuation, often set during an acquisition price, reflects what buyers believe its technology and customer base are worth, even if it has only existed for a short time.</dd></div><div><dt>Vertical AI (reminder)<a href="#story-6">see story</a></dt><dd>Vertical AI refers to AI products built for a specific industry or narrow use case, such as securing AI systems specifically, rather than general-purpose tools.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-15.html" aria-current="page">2026-12-15</a></li><li><a href="../archive/2026-12-14.html">2026-12-14</a></li><li><a href="../archive/2026-12-13.html">2026-12-13</a></li><li><a href="../archive/2026-12-12.html">2026-12-12</a></li><li><a href="../archive/2026-12-11.html">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li><li><a href="../archive/2026-11-16.html">2026-11-16</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
