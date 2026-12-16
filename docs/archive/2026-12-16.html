@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Wednesday 16 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Wednesday 16 December 2026 · 19 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Anthropic&#39;s UK policy chief and Andy Burnham have both warned this week that AI capability is now outpacing human oversight.</li><li>The New York Times has struck its second AI licensing deal, this time with Google, even as it keeps suing OpenAI and Microsoft over copyright.</li><li>Michael Burry is reportedly shorting a life insurer over its exposure to AI data-centre debt, adding to growing nerves about a credit bubble.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Anthropic executive says humans can no longer keep pace with AI progress</a></li><li><a href="#story-1">New York Times signs AI licensing deal with Google</a></li><li><a href="#story-2">OpenAI pushes for new federal agency to oversee advanced AI</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">FCA scraps £7.5bn motor finance redress scheme after criticism</a></li><li><a href="#story-4">Michael Burry reportedly shorts life insurer over AI data-centre debt exposure</a></li><li><a href="#story-5">Bank of America survey names AI corporate bonds as top credit risk</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Goodfire raises $200m at $2.1bn valuation to make AI models understandable</a></li><li><a href="#story-7">Israeli AI security start-up Irregular raises $200m at $1.5bn valuation</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Anthropic executive says humans can no longer keep pace with AI progress</h3>
+    <p class="standfirst">A senior Anthropic figure and Greater Manchester mayor Andy Burnham both warn that AI capability is accelerating beyond human oversight, with Burnham suggesting a serious incident could come within weeks.</p>
+    <div class="body"><p>A British executive at AI lab Anthropic has told the BBC and the Telegraph that the point at which humans can no longer keep pace with artificial intelligence has already arrived. The comment came alongside a separate warning from Andy Burnham, the mayor of Greater Manchester, who said a dangerous AI incident could be only weeks away.</p><p>The warnings reflect growing unease inside the industry itself, not just from outside critics. Anthropic, one of the best-funded AI labs, has built its reputation partly on publishing research into AI safety risks, including scenarios where models become difficult for their own creators to understand or control. The company&#39;s own staff raising alarms suggests these concerns are not merely theoretical marketing points.</p><p>Behind this is a long-running debate about scaling laws, the finding that AI models tend to get more capable fairly predictably as they are given more data and computing power, with few signs yet of that improvement slowing down. If capability keeps climbing while human understanding of these systems lags, labs and regulators face a widening gap between what AI can do and what people can reliably check.</p><p>No concrete incident has been detailed in the reports, and the comments were made as warnings rather than announcements of a specific event. What happens next will likely shape the debate over the proposed new AI regulatory bodies also in the news today.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE51TWFscjRZVVAxQlB0V1ZYTGZGRUZKbHROZFJ4VlVtVmZydWlJRmhFS0tFNUFneDdxaXZiWFJYRDdyanpYVE9kMUVkbG9hbjBQd3RJZVB5RVdFRVU?oc=5" target="_blank" rel="noopener">BBC</a> · <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOaGEyaTNwc09rbU1Bd0Q4NXFvV21RN001Q29iSXNqdmZwckFxVmxsQWpTdzhLZERDXzZKQkZDZjRfX1kzdFUyLUR4WnQ0VGRSQ1RMNF9mM3p3WHBDTWNUa2JkMEx5NXpQYWdkcnFMUHJfWVZPVzBOaUFOZUdRRFB5dFR5QU5PNXpCUi1JU2YzY3hHaVZWMGx3LTNKZ2tMdVh6S0Zr?oc=5" target="_blank" rel="noopener">The Telegraph</a> · <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE4zLTJyNWJvNldCNi0ydy1yQkV1S2VweXBSZVFuQ2thN3hMVndNNjh1SDdCekhIcEpGS3FZOUhVMEtfRllmWFhhcmpoYV9oSEVwd3E2d2pYVFpGX0U?oc=5" target="_blank" rel="noopener">BBC</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Scaling laws</dt><dd>These describe the rough pattern that AI models get more capable the more data and computing power you train them with, somewhat predictably. For example, doubling the training compute often produces a model that performs noticeably better on benchmark tests.</dd></div><div><dt>Recursive self-improvement</dt><dd>Reminder: this is the idea that an AI system could use its own abilities to improve its own design or training, potentially speeding up its own progress without needing as much human input.</dd></div><div><dt>Existential risk</dt><dd>In AI safety discussions, this refers to a worst-case scenario where advanced AI causes catastrophic, irreversible harm to humanity, not just smaller-scale mistakes or misuse.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>These warnings reinforce demand for AI safety and governance roles, the kind of work done by interpretability start-ups like Goodfire featured below. If asked about this in an interview, you can note the tension between rapid capability gains and the slower pace of human oversight and regulation.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>New York Times signs AI licensing deal with Google</h3>
+    <p class="standfirst">The publisher will let Google train models on its articles and show summaries in AI products, even as it continues suing rival AI firms for copyright infringement.</p>
+    <div class="body"><p>The New York Times announced on Tuesday a multiyear agreement allowing Google to train its AI models on the newspaper&#39;s articles and to surface summaries and excerpts of them within Google&#39;s AI products. It is the second such licensing deal struck by the Times, following a similar arrangement with Amazon last year.</p><p>The move sits alongside ongoing litigation: the Times is still suing OpenAI, Microsoft, Perplexity and SpaceX, alleging their AI models reproduce its journalism near-verbatim without permission or payment. That contrast highlights a split strategy in the publishing industry, with some companies choosing to licence content for a fee while pursuing legal action against firms that have not agreed terms.</p><p>Google&#39;s News AI pilot programme, which pays publishers to let their content train and power AI features, now has more than 400 members, including Axios, CNN, the Financial Times and Forbes, according to the company. Apple has similarly signed licensing deals with major outlets so that Siri can draw on more current, higher-quality information.</p><p>The deal underscores how large AI firms increasingly need high-quality, well-sourced training data, and are willing to pay for it rather than risk copyright disputes. It also raises the question of how publishers will balance revenue from licensing against the risk that AI summaries reduce the need for readers to click through to original articles.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal" target="_blank" rel="noopener">The Verge</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Training data</dt><dd>Reminder: this is the text, images or other material an AI model learns patterns from during training. A news licensing deal means a model can legally use a publisher&#39;s articles as part of that material.</dd></div><div><dt>Data licensing</dt><dd>Reminder: this is a commercial agreement where a company pays to use someone else&#39;s content, such as news articles, for training or displaying in its products, instead of using it without permission.</dd></div><div><dt>Fair use</dt><dd>Reminder: this is a US legal doctrine allowing limited use of copyrighted material without permission in certain circumstances, such as commentary or research. The Times&#39;s lawsuits argue AI firms have gone well beyond this by reproducing content in full.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Licensing deals like this create jobs in media-AI partnerships and content strategy, and show how &#39;where does the training data come from&#39; is now a commercial and legal question, not just a technical one. It&#39;s a good example to cite if asked how AI companies are managing copyright risk.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>OpenAI pushes for new federal agency to oversee advanced AI</h3>
+    <p class="standfirst">OpenAI&#39;s leadership is reportedly lobbying for both a new US regulator and global oversight body dedicated to frontier AI systems.</p>
+    <div class="body"><p>OpenAI executives have pitched the creation of a new federal agency in the United States specifically tasked with regulating advanced AI, according to reports from Axios, AP News and Qazinform. The proposal reportedly also includes calls for some form of global coordination body to oversee the most powerful AI systems.</p><p>Currently, AI regulation in the US is split across existing agencies that were not designed with AI in mind, creating gaps in oversight. A dedicated agency could set clearer rules for frontier AI labs, but would also need buy-in from a divided Congress and an administration that has so far favoured lighter-touch rules to keep the US competitive with rivals like China.</p><p>Critics are likely to note that incumbent leaders proposing their own regulator risks shaping rules in ways that favour large, well-resourced labs over smaller challengers, a dynamic sometimes called regulatory capture. Supporters would argue that without any dedicated oversight body, risks from highly capable AI systems go unmanaged.</p><p>No further details on the structure or powers of the proposed agency have been confirmed. The push comes in the same week as warnings from Anthropic and Andy Burnham about AI capability outpacing human oversight, adding urgency to the broader regulatory debate.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQWk8waWNmbU5SaUVDdkdnNWRqcHlSNkIwSDJ4T1EwNUhJV3ZNdEw2NVBSdUFMekE2WlNmRFlzV3BCeHdadjRhY0RJWVVCcEZEbnUtS3lFbEphNFpkOVA3WXA4b1k4S1RaQklQWEVMYzhwdjJYbEhDNThIdWM3eEJvNndveE9kR0gyenloWF9PYjN2dw?oc=5" target="_blank" rel="noopener">Axios</a> · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPODlrZF9hTHl0ZGJPSGVaR2lmaWZMU3U3OHpfZmcxdVRSbXFJLTMtQjNHLVM0dDlBTWRxUVFiQ0hGLThHX1pBS3k4UVBQcUNUX0x5cVZPUU9vcFg1VTlCczQ0c1VSR2FyMmxvOE9sZGNBSWs3TmJXM01BVWJDbHJ5Q2ozdHpQNkZ2MWlLYU5rS2dBZUdMSE8tSEZmaw?oc=5" target="_blank" rel="noopener">AP News</a> · <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQZlBBRnZKT0FnYndYemNWT0NnSWV5NHhGOWxjb291dXlNVXpmd0Y0TWNvWnBrS3lKUUlHMEx2MGZFNHMycExQb0JpSlI3NTl1OVRYRGZMSjB6WFhJMUFhXzBQTDlkd2Q2RjNwQ1FzTG1SRVA4X19qQ29QcFhVcVZpNjdNWVlzc3QySEdFbzZOQUnSAZABQVVfeXFMTW9tZms1cTdPa2VEbXBCUFpTNGdJY2dmLU4tdWw2bTJMWUdxcWlBWV9RX3Bub05lQjRjWWZBZ1dGWFBEZVVrLV96TjlKcF93ZzY1QlpCcVQwUXdITHVFQjFrUzQ4Q1dBT2pvUy01bnFvdW1UZmNlVWZYRk11VE83RWhTX2hmckVVS2NMcm9LU3U2?oc=5" target="_blank" rel="noopener">Qazinform</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Regulatory perimeter</dt><dd>Reminder: this is the boundary of what activities or companies a regulator is legally allowed to oversee. A new federal AI agency would need its own defined perimeter covering things like frontier model training.</dd></div><div><dt>Lobbying</dt><dd>Reminder: this is when companies or groups try to influence lawmakers or regulators, for example by proposing specific rules or agencies that would affect their industry.</dd></div><div><dt>Regulatory capture</dt><dd>This is when a regulator ends up serving the interests of the industry it&#39;s meant to police, often because industry insiders shape or dominate its rules. For example, a new AI agency staffed mostly by former lab executives might write rules that big labs find easy to meet but start-ups find expensive.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Policy and compliance roles focused on AI are growing fast, and understanding proposals like this helps you speak knowledgeably about AI governance in interviews. It also connects to today&#39;s FCA story, showing how regulators across sectors are grappling with fast-moving, high-stakes technology and finance.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>FCA scraps £7.5bn motor finance redress scheme after criticism</h3>
+    <p class="standfirst">The UK&#39;s financial regulator has abandoned its plan to run a formal compensation scheme for car finance customers, leaving millions facing possible delays.</p>
+    <div class="body"><p>The Financial Conduct Authority (FCA) said it will not defend legal challenges against its proposed motor finance redress scheme and has no plans to set up an alternative scheme, according to the regulator and reports from the BBC and Bloomberg. The scheme had been expected to compensate drivers who were overcharged on car loans, with total costs estimated at around £7.5 billion.</p><p>The redress scheme was meant to be a formal, FCA-run process compensating customers automatically, rather than requiring each driver to make an individual complaint or go to court. Its collapse follows legal and procedural errors identified in how the scheme was designed, which reportedly made it vulnerable to challenge.</p><p>Millions of drivers who were expecting compensation now face uncertainty and possible delays, since there is no clear replacement process confirmed. Consumer credit specialists had treated the scheme as a landmark test of how UK regulators handle mass compensation for financial mis-selling.</p><p>The FCA has not announced what comes next for affected customers, and further legal or political pressure is likely given the scale of money involved and the number of people affected.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNMzhlZHZ6clFrbmp1NW15WXlYOUlnTmtYZ1pFX2tGZ3hlUnRHSkF2X0dDaDZBWi1FMU1LLXFvMVEwQjdNVVpxQUhocHNWV0ZhOFFlbFk3R2lxbTJiY2V5a0c5MWVXNGstR29ERXZQbEpudjBDSEh2enQtdzEtUC1xcm03U2swWWU4ckJobGFySWJZSU92bEJKczlmYmVEZERVekVmWXZZLWtxcEdwb1RqNFRFaE4tM0E?oc=5" target="_blank" rel="noopener">Financial Conduct Authority | FCA</a> · <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aN0MtNHNTMlJyaHdPQkVYSnNjVGpHaFVibjBueHpxZFVGN2NESFVZQjBoWG5nQnZZMkFhMDBUb3hXLTBuTk5xNWxuVThyZzlmaVE4T2RLMlNUc1U?oc=5" target="_blank" rel="noopener">BBC</a> · <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOaEVSRmtQQWlfY1ozdE9wd18yTl9VNklZeEdpdm84V0RCc3Faek93RWkxQzVHUDRoV2c1d2NxLW11WG1IX29uN24tT2lzQk80NlJwdDFuTC1kVjNWU0hWSkdqVXNsTVQ2a2JYZmtQcU51UEUtOFhHcVBTWlpWWTFkbDlrd1NDdGlIUDNKSXZoT2RvTHduSGthUm1aUHkwYUE2TkphSVo2cS03NWdoLTY1NzN5M09rUjNzTXRld1NvT0NXcWJkcmRR?oc=5" target="_blank" rel="noopener">Bloomberg</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Financial Conduct Authority (FCA)</dt><dd>This is the UK regulator responsible for overseeing financial firms and protecting consumers in areas like banking, insurance and consumer credit. It can fine firms, demand compensation schemes, or require changes to how products are sold.</dd></div><div><dt>Redress scheme</dt><dd>This is a formal process set up by a regulator to compensate large groups of customers who were wronged in a similar way, without each person needing to sue individually. For example, if a lender overcharged thousands of customers on car loans, a redress scheme could pay them all automatically.</dd></div><div><dt>Consumer credit</dt><dd>This refers to loans or financing given to individuals for personal use, such as car finance or credit cards, rather than loans to businesses. Regulation of consumer credit focuses on protecting borrowers from unfair terms or hidden costs.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This story matters for anyone working in UK financial services or compliance, since it shows how even well-intentioned regulatory schemes can collapse under legal challenge. It&#39;s a useful example in interviews about regulatory risk, especially when discussing how firms and regulators respond when a redress plan goes wrong.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Michael Burry reportedly shorts life insurer over AI data-centre debt exposure</h3>
+    <p class="standfirst">The investor known for predicting the 2008 financial crisis is reportedly betting against a life insurance company linked to AI data-centre borrowing.</p>
+    <div class="body"><p>Michael Burry, the investor who famously bet against the US housing market before the 2008 crash, is reportedly shorting a life insurer over its exposure to debt tied to AI data centres, according to 24/7 Wall St. The report did not disclose the specific insurer&#39;s name or the scale of the position.</p><p>Life insurers often hold large portfolios of corporate bonds and other debt instruments as investments to back their long-term policy obligations. If some of that debt was issued to fund AI data-centre construction, and the AI boom underlying it falters, the value of that debt could fall, hurting insurers that hold it.</p><p>The move is reportedly part of a broader pattern of scepticism from some investors about the mountain of borrowing being used to fund AI infrastructure, often described as AI debt. Critics worry this debt could turn out to be riskier than it appears if the expected returns on AI data centres don&#39;t materialise as fast as hoped.</p><p>Short selling bets like this are speculative, and no outcome has been confirmed. The report adds to a string of warnings this week, including a separate Bank of America survey flagging AI-related corporate bonds as a top credit risk.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPZzRKQ0h1Y1ZmbUw0NVplRS1uZDNIejZRb3IxcmlIdFdfdHJnNFI3Q3ZMTEtvaU5Za24tZVRmeV92eEY0bkpSWURXRDNwdXBNZ21fS1N1QzZtZFZsSXJ3Q21aYlkybXE0QlR5TDJWTDVvVHlieEVhZ0VobWZUN1llUV80SWh6ZWJHeXBqZ3FRR0VpRTN3VjdTT21fS21sdjc4cElLR3JBeHRhZzJQbnc?oc=5" target="_blank" rel="noopener">24/7 Wall St.</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Short selling</dt><dd>This is a way to bet that an asset&#39;s price will fall, typically by borrowing the asset, selling it, and later buying it back cheaper to return it, pocketing the difference. If the price rises instead, the short seller loses money.</dd></div><div><dt>AI debt</dt><dd>Reminder: this is borrowing used to fund AI infrastructure like data centres and chips, often through bonds or loans. Investors worry this debt could become risky if AI revenue growth doesn&#39;t keep pace with the spending it financed.</dd></div><div><dt>Collateral</dt><dd>Reminder: this is an asset pledged to secure a loan, which a lender can seize if the borrower fails to repay. Data centres or chips bought with AI debt are sometimes used as collateral for that borrowing.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Stories like this matter for anyone entering finance because they show how bets on AI&#39;s future are increasingly intertwined with traditional sectors like insurance. In an interview, you could mention this alongside the BofA survey below to show you understand how AI spending creates knock-on financial risk.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Bank of America survey names AI corporate bonds as top credit risk</h3>
+    <p class="standfirst">A new BofA survey of investors flags debt issued to fund AI infrastructure as the biggest credit risk currently on their radar.</p>
+    <div class="body"><p>A Bank of America survey has identified AI-related corporate bonds as the top credit risk cited by investors, according to tokenpost.com. The survey reflects growing caution among bond investors about the scale of borrowing tied to AI data centres and infrastructure.</p><p>Corporate bonds are a common way for companies, including AI labs and the data-centre operators that support them, to raise large sums of money by promising to repay investors with interest over time. As AI firms have ramped up capital expenditure on chips and data centres, much of this has been funded through debt rather than existing cash.</p><p>Investors surveyed appear worried about concentration risk, the danger that too much of the bond market&#39;s value is tied up in one sector or trend. If AI spending slows or expected returns disappoint, a wave of AI-related bonds could lose value at the same time, creating stress across funds and institutions that hold them.</p><p>The survey adds to a chorus of warnings this week, including reports that investor Michael Burry is shorting a life insurer over similar AI debt exposure, suggesting unease about AI financing is spreading beyond niche commentators into mainstream market surveys.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ibmJsOGtMRHlqQkJyWVEwMzB1cDhUTDRsVDl0bUg2YnRGMV9LWGJhU0xsTHlQYXB6c3d1aGNqdUNnakl5cVNRT0dkeFVVY1ZLLXV5QWI2VlgxQQ?oc=5" target="_blank" rel="noopener">www.tokenpost.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Corporate bond</dt><dd>This is a loan investors make to a company, where the company promises to pay back the amount borrowed plus interest over a set period. For example, a data-centre operator might issue bonds to raise £500 million to build new facilities.</dd></div><div><dt>Credit risk</dt><dd>Reminder: this is the risk that a borrower won&#39;t repay a loan or bond as promised. Rising credit risk on AI bonds means investors are less confident AI firms will generate enough revenue to cover their debts.</dd></div><div><dt>Concentration risk</dt><dd>Reminder: this is the danger of having too much exposure to one sector, company or trend, so that if it turns sour, losses pile up everywhere at once. A portfolio heavily weighted in AI-related bonds carries high concentration risk if the AI boom falters.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding credit risk and concentration risk is core knowledge for roles in banking, asset management and risk analysis, and this story gives you a live example to discuss in interviews. It also links directly to the Burry story above, both pointing to the same underlying worry about AI debt.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Goodfire raises $200m at $2.1bn valuation to make AI models understandable</h3>
+    <p class="standfirst">The interpretability start-up, recently hired by OpenAI as a safety auditor, has raised a Series C round led by NEA.</p>
+    <div class="body"><p>Goodfire, a start-up focused on helping AI labs understand how their own models behave, has raised $200 million in a Series C funding round led by venture firm NEA, valuing the company at $2.1 billion. Other investors included Zanbato, Battery Ventures, Sound Ventures and earlier backers Lightspeed, Juniper Ventures, Menlo Park Ventures and Salesforce.</p><p>Founded in June 2024, Goodfire works by embedding directly inside AI labs to audit things like model composition and behaviour, aiming to explain why a model does what it does rather than treating it as an unexplainable black box. In November, OpenAI confirmed it had hired Goodfire as one of several external safety auditors, alongside groups including Apollo Research, METR and Transluce.</p><p>The underlying goal is better alignment, meaning AI systems that reliably follow human instructions and respect safety guardrails rather than behaving unpredictably. Goodfire&#39;s co-founder and chief executive, Eric Ho, said that solving interpretability could eventually let labs monitor models for unwanted behaviour by reading their internal signals, debug misalignment during training, and design models aligned with human values from the start.</p><p>The raise reflects how both OpenAI and Anthropic have increasingly proposed embedded, independent auditors as part of their safety strategies, rather than relying solely on internal teams. It also comes in the same week as warnings from Anthropic staff and Andy Burnham about AI capability outpacing human oversight, underlining why interpretability work is attracting serious investor interest.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxPTjlRS2NmOGRRazRTZ243WUQ2QmQ2XzgySXlRQWZHYnFadzBuRXdnRzBHZTFlWHBCUmhJZFZXSzZGblVTNGpmVUxTeUFWMFZtQjRQbFkzSDBtdDIxYkNBWGJHWnVoUHNHRTZRY01DaFA0N04zYk82UEwybzJXVmR4eU1RclBzOElLVVJlM2ZMYlZSOVNrS21HT2pHalZTSllLWEp6NQ?oc=5" target="_blank" rel="noopener">Semafor</a> · <a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxPb3kxbWdiQXM1bTRGQ291dGFqQkpPSEp3Vnl0ekVsM0FJQl9mVnkwWjdhcjBXdHBaeHc2aVV0dU1DYW16S2dmWWYwNTRXR0JQQUliaVlnYVZTejFpSXFDSlNsUXBrZExRd2pLOUllUFNHY2F4cHI4Mkc2OFI4Ynh6NzRYeEdJc1UxUmFPU3pFSG5TMGFqTlNLTnBnSXVDWjRZeFR2YmRLQkdCSTRWSi1wdGd2bDZoMDJ2RU9tT1dPTS1BX2o2aHlHYXAtdmN5XzVBVEpHX09ISXpFSHRyek9KM2pR?oc=5" target="_blank" rel="noopener">TradingView</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Interpretability</dt><dd>Reminder: this is the effort to understand why an AI model produces the outputs it does, rather than treating it as an impenetrable black box. Goodfire&#39;s whole business is built on making this understanding commercially useful to AI labs.</dd></div><div><dt>AI alignment</dt><dd>Reminder: this means ensuring an AI system&#39;s behaviour matches human intentions and values, rather than pursuing goals or shortcuts its designers didn&#39;t intend. Better interpretability is one tool labs use to check and improve alignment.</dd></div><div><dt>Series C</dt><dd>This is typically the third major round of venture funding a start-up raises, usually once it has a working product and some revenue, and is looking to scale further. Series C rounds tend to be larger than earlier Series A or B rounds, as Goodfire&#39;s $200 million raise shows.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Interpretability and AI safety auditing is becoming a genuine career path, not just an academic research area, with labs like OpenAI directly hiring start-ups like Goodfire. If you&#39;re interested in AI safety work, this is a concrete example to mention of how that research gets funded and applied commercially.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Israeli AI security start-up Irregular raises $200m at $1.5bn valuation</h3>
+    <p class="standfirst">Irregular, which tests AI systems for security weaknesses, has raised a $200 million round to expand its business.</p>
+    <div class="body"><p>Irregular, an Israeli start-up focused on testing AI systems for security vulnerabilities, has raised $200 million in new funding, valuing the company at $1.5 billion, according to Ynetnews, CTech and Superpower Daily. The reports did not name the lead investor or give further details of the round&#39;s structure.</p><p>The company&#39;s work centres on probing AI models for weaknesses before bad actors can exploit them, a practice known as red teaming, which involves deliberately trying to make a system fail or misbehave to find its flaws early. As AI models are deployed more widely in sensitive applications, labs and enterprises are increasingly paying for this kind of specialist testing rather than relying only on their own internal checks.</p><p>This raise comes in a week when AI safety and oversight has featured heavily in the news, alongside Goodfire&#39;s $200 million interpretability raise and warnings from Anthropic and Andy Burnham about AI capability outpacing human oversight. Together, these stories suggest investors see real commercial demand for companies that help make AI systems safer and more predictable, not just more capable.</p><p>No further financial details, such as revenue or customer numbers, have been disclosed publicly.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE95Z2Y0dFhUZXRvY0phNmJldTZ6Uk5LV2lqeWtBUnk3aXFzaXAyc0R0V004RVFJYVZuOWI5T05MVjdYcWNlbUtaN3VydVlkQi1ZNWNzVFJmZzZiSGo3YXpjT21n?oc=5" target="_blank" rel="noopener">Ynetnews</a> · <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5rX2RXdjZQT0piOUYyR0ZiTXNCdmtmdUY5eU1aVEljMGJyU3pESkY2X29CTkRWMEZXQkY3SUJLcGdBNWFXODVhR1U2cVhOZElIbXFEM1lWTnRVZ0VyZ042cFVQMlZmTHc?oc=5" target="_blank" rel="noopener">CTech</a> · <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPNGJzTVZMdldITEE2Vk9YTU04NHRrOFEwMHRGUFUwaXZQam5NSWhjSXl3VkJwWFJLRW85NXVvTWRtV183aUQ2N0tSV3kydkw1TV9mYUIwTnMxM0ZwZWYtY0dxdXd2T2dvWHhkT2Nrb2tSd3h4LU9EY05BVlZxRXBKWjZ0RUV4alk2MlBfR2xZM1RuTEZLaGQxYWJmQUJrWWpwWUdKY09B?oc=5" target="_blank" rel="noopener">Superpower Daily</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Red teaming</dt><dd>This is the practice of deliberately trying to break or exploit a system, including AI models, to find weaknesses before real attackers do. For example, a red team might try to trick a chatbot into giving dangerous instructions to see if its safety filters hold up.</dd></div><div><dt>Funding round</dt><dd>Reminder: this is when a start-up raises money from investors in exchange for equity, usually labelled by stage, such as Series A, B or C. Irregular&#39;s $200 million raise values the company at $1.5 billion, meaning investors believe its future equity is worth that much.</dd></div><div><dt>Valuation</dt><dd>Reminder: this is investors&#39; estimate of what a company is worth, based on the price paid for a stake in the latest funding round. A $1.5 billion valuation on a $200 million raise implies investors bought roughly 13% of the company.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>AI security testing is becoming its own specialist industry alongside interpretability work, both offering career paths for people interested in the safety side of AI rather than just building models. In a startup pitch meeting or interview, comparing Irregular&#39;s security focus with Goodfire&#39;s interpretability focus shows you understand different flavours of &#39;AI safety&#39; as a business.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Simulating an AI summarising a news article (and counting the tokens)</h2>
+  <p class="src">Based on: <a href="#story-1">New York Times signs AI licensing deal with Google</a></p>
+  <p style="margin:0">Today&#39;s New York Times-Google deal is all about AI products summarising articles. Here&#39;s a simplified, offline example showing how a real API call to an LLM might work, using a fake response so you can run it without any API key.</p>
+  <pre><code>def fake_llm_api_call(prompt):
+    # Pretend this came back from a real AI provider&#39;s API
+    return {
+        &#34;choices&#34;: [
+            {&#34;message&#34;: {&#34;content&#34;: &#34;Summary: Google signed a deal to license NYT articles for AI training and summaries.&#34;}}
+        ],
+        &#34;usage&#34;: {&#34;prompt_tokens&#34;: 42, &#34;completion_tokens&#34;: 18, &#34;total_tokens&#34;: 60}
+    }
+
+article = (
+    &#34;The New York Times has struck a multiyear deal allowing Google to train its &#34;
+    &#34;AI models on the paper&#39;s articles and show summaries in its AI products.&#34;
+)
+
+prompt = f&#34;Summarise this article in one sentence: {article}&#34;
+response = fake_llm_api_call(prompt)
+
+summary = response[&#34;choices&#34;][0][&#34;message&#34;][&#34;content&#34;]
+tokens_used = response[&#34;usage&#34;][&#34;total_tokens&#34;]
+
+cost_per_1k_tokens = 0.002  # example price in dollars
+estimated_cost = (tokens_used / 1000) * cost_per_1k_tokens
+
+print(summary)
+print(f&#34;Tokens used: {tokens_used}&#34;)
+print(f&#34;Estimated cost: ${estimated_cost:.5f}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>def fake_llm_api_call(prompt): defines a stand-in function that mimics what a real AI provider&#39;s API would return, so the code runs without needing internet access or an API key.</li><li>The returned dictionary copies the shape of a real API response: a &#39;choices&#39; list containing the AI&#39;s generated text, and a &#39;usage&#39; section reporting how many tokens were used.</li><li>article stores the text we want summarised, and prompt builds the instruction we&#39;d send to the AI, combining a request with the article text.</li><li>response = fake_llm_api_call(prompt) calls our pretend API and stores the result, just like you would with a real request library in production code.</li><li>summary and tokens_used pull specific pieces out of the nested dictionary: the generated text, and the total token count used for the request.</li><li>The cost calculation shows how AI providers typically charge per token, so tokens_used directly determines how much a request costs, which matters a lot at scale.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Try changing the &#39;article&#39; text to something longer, then manually increase &#39;total_tokens&#39; in the fake response to reflect that (tokens roughly track word count), and see how the estimated cost changes.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">In a team meeting, a colleague argues that because Anthropic&#39;s own staff say humans can&#39;t keep pace with AI, your company should let its new AI agent handle customer refunds fully automatically with no review.</p>
+    <p class="ask">What is the most sensible response, based on today&#39;s AI pace warnings?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Agree immediately, since AI is now smarter than humans so oversight is pointless</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Argue for keeping a human-in-the-loop for refund decisions, given the very warnings cited suggest oversight is struggling to keep up, not that it&#39;s unnecessary</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Refuse to use any AI agent at all until a new federal AI agency is created</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Suggest removing all guardrails to let the AI learn faster through trial and error</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The warnings highlight that human oversight is struggling to keep pace with AI capability, which is an argument for stronger safeguards like human-in-the-loop review, not for removing them. Removing oversight entirely (option 0) misreads the warning as an endorsement of AI autonomy rather than a concern about control.</p>
+        <div class="chips"><span>Human-in-the-loop</span><span>Agentic AI</span><span>Recursive self-improvement</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">You&#39;re interviewing for a role at an AI lab and are asked why a company like Goodfire, which doesn&#39;t build its own chatbot, raised $200 million at a $2.1 billion valuation.</p>
+    <p class="ask">What is the best explanation of Goodfire&#39;s value proposition?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It builds a competing chatbot that is cheaper than ChatGPT</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It helps labs understand and audit why their models behave the way they do, supporting better alignment and safety</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It mainly sells cloud computing power to train large models</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It licenses training data from publishers like the New York Times</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Goodfire&#39;s business is interpretability: embedding inside labs to explain model behaviour and support alignment, which is exactly why OpenAI hired it as an auditor. The other options describe different businesses entirely, such as compute providers or data licensors, not what Goodfire does.</p>
+        <div class="chips"><span>Interpretability</span><span>AI alignment</span><span>Valuation</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">In your first week as a junior analyst at a UK bank, a manager asks you to summarise why the FCA&#39;s decision to scrap the motor finance redress scheme matters for the bank&#39;s consumer credit business.</p>
+    <p class="ask">Which explanation best captures the situation?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The FCA found no drivers were overcharged, so the issue is fully resolved</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The FCA abandoned its planned compensation process after legal challenges, leaving affected drivers&#39; compensation path uncertain rather than settled</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The FCA has now banned all car finance lending in the UK</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The redress scheme succeeded and has already paid out the full £7.5 billion</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The FCA dropped its own redress scheme due to legal challenges and errors, not because the underlying overcharging issue was disproven, leaving customers and lenders facing uncertainty. The other options invent outcomes, like a lending ban or completed payouts, that were not reported.</p>
+        <div class="chips"><span>Redress scheme</span><span>Financial Conduct Authority (FCA)</span><span>Consumer credit</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">Your manager asks you to estimate how much it will cost to run an AI summarisation feature on thousands of news articles per day, similar to what Google might do under its new NYT licensing deal.</p>
+    <p class="ask">Which piece of information do you need, beyond the number of articles, to estimate the cost?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The number of employees at the AI lab</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The average number of tokens used per request and the price charged per token</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The stock price of the AI company that day</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The number of lawsuits the AI company is currently facing</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> AI API costs scale with tokens processed per request multiplied by price per token, so you need both figures to estimate total cost, as shown in the code corner example. Stock price, employee count and litigation status have no direct bearing on the per-request cost calculation.</p>
+        <div class="chips"><span>Tokens</span><span>Data licensing</span><span>Training data</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>AI alignment<a href="#story-6">see story</a></dt><dd>Reminder: this means ensuring an AI system&#39;s behaviour matches human intentions and values, rather than pursuing goals or shortcuts its designers didn&#39;t intend. Better interpretability is one tool labs use to check and improve alignment.</dd></div><div><dt>AI debt<a href="#story-4">see story</a></dt><dd>Reminder: this is borrowing used to fund AI infrastructure like data centres and chips, often through bonds or loans. Investors worry this debt could become risky if AI revenue growth doesn&#39;t keep pace with the spending it financed.</dd></div><div><dt>Collateral<a href="#story-4">see story</a></dt><dd>Reminder: this is an asset pledged to secure a loan, which a lender can seize if the borrower fails to repay. Data centres or chips bought with AI debt are sometimes used as collateral for that borrowing.</dd></div><div><dt>Concentration risk<a href="#story-5">see story</a></dt><dd>Reminder: this is the danger of having too much exposure to one sector, company or trend, so that if it turns sour, losses pile up everywhere at once. A portfolio heavily weighted in AI-related bonds carries high concentration risk if the AI boom falters.</dd></div><div><dt>Consumer credit<a href="#story-3">see story</a></dt><dd>This refers to loans or financing given to individuals for personal use, such as car finance or credit cards, rather than loans to businesses. Regulation of consumer credit focuses on protecting borrowers from unfair terms or hidden costs.</dd></div><div><dt>Corporate bond<a href="#story-5">see story</a></dt><dd>This is a loan investors make to a company, where the company promises to pay back the amount borrowed plus interest over a set period. For example, a data-centre operator might issue bonds to raise £500 million to build new facilities.</dd></div><div><dt>Credit risk<a href="#story-5">see story</a></dt><dd>Reminder: this is the risk that a borrower won&#39;t repay a loan or bond as promised. Rising credit risk on AI bonds means investors are less confident AI firms will generate enough revenue to cover their debts.</dd></div><div><dt>Data licensing<a href="#story-1">see story</a></dt><dd>Reminder: this is a commercial agreement where a company pays to use someone else&#39;s content, such as news articles, for training or displaying in its products, instead of using it without permission.</dd></div><div><dt>Existential risk<a href="#story-0">see story</a></dt><dd>In AI safety discussions, this refers to a worst-case scenario where advanced AI causes catastrophic, irreversible harm to humanity, not just smaller-scale mistakes or misuse.</dd></div><div><dt>Fair use<a href="#story-1">see story</a></dt><dd>Reminder: this is a US legal doctrine allowing limited use of copyrighted material without permission in certain circumstances, such as commentary or research. The Times&#39;s lawsuits argue AI firms have gone well beyond this by reproducing content in full.</dd></div><div><dt>Financial Conduct Authority (FCA)<a href="#story-3">see story</a></dt><dd>This is the UK regulator responsible for overseeing financial firms and protecting consumers in areas like banking, insurance and consumer credit. It can fine firms, demand compensation schemes, or require changes to how products are sold.</dd></div><div><dt>Funding round<a href="#story-7">see story</a></dt><dd>Reminder: this is when a start-up raises money from investors in exchange for equity, usually labelled by stage, such as Series A, B or C. Irregular&#39;s $200 million raise values the company at $1.5 billion, meaning investors believe its future equity is worth that much.</dd></div><div><dt>Interpretability<a href="#story-6">see story</a></dt><dd>Reminder: this is the effort to understand why an AI model produces the outputs it does, rather than treating it as an impenetrable black box. Goodfire&#39;s whole business is built on making this understanding commercially useful to AI labs.</dd></div><div><dt>Lobbying<a href="#story-2">see story</a></dt><dd>Reminder: this is when companies or groups try to influence lawmakers or regulators, for example by proposing specific rules or agencies that would affect their industry.</dd></div><div><dt>Recursive self-improvement<a href="#story-0">see story</a></dt><dd>Reminder: this is the idea that an AI system could use its own abilities to improve its own design or training, potentially speeding up its own progress without needing as much human input.</dd></div><div><dt>Red teaming<a href="#story-7">see story</a></dt><dd>This is the practice of deliberately trying to break or exploit a system, including AI models, to find weaknesses before real attackers do. For example, a red team might try to trick a chatbot into giving dangerous instructions to see if its safety filters hold up.</dd></div><div><dt>Redress scheme<a href="#story-3">see story</a></dt><dd>This is a formal process set up by a regulator to compensate large groups of customers who were wronged in a similar way, without each person needing to sue individually. For example, if a lender overcharged thousands of customers on car loans, a redress scheme could pay them all automatically.</dd></div><div><dt>Regulatory capture<a href="#story-2">see story</a></dt><dd>This is when a regulator ends up serving the interests of the industry it&#39;s meant to police, often because industry insiders shape or dominate its rules. For example, a new AI agency staffed mostly by former lab executives might write rules that big labs find easy to meet but start-ups find expensive.</dd></div><div><dt>Regulatory perimeter<a href="#story-2">see story</a></dt><dd>Reminder: this is the boundary of what activities or companies a regulator is legally allowed to oversee. A new federal AI agency would need its own defined perimeter covering things like frontier model training.</dd></div><div><dt>Scaling laws<a href="#story-0">see story</a></dt><dd>These describe the rough pattern that AI models get more capable the more data and computing power you train them with, somewhat predictably. For example, doubling the training compute often produces a model that performs noticeably better on benchmark tests.</dd></div><div><dt>Series C<a href="#story-6">see story</a></dt><dd>This is typically the third major round of venture funding a start-up raises, usually once it has a working product and some revenue, and is looking to scale further. Series C rounds tend to be larger than earlier Series A or B rounds, as Goodfire&#39;s $200 million raise shows.</dd></div><div><dt>Short selling<a href="#story-4">see story</a></dt><dd>This is a way to bet that an asset&#39;s price will fall, typically by borrowing the asset, selling it, and later buying it back cheaper to return it, pocketing the difference. If the price rises instead, the short seller loses money.</dd></div><div><dt>Training data<a href="#story-1">see story</a></dt><dd>Reminder: this is the text, images or other material an AI model learns patterns from during training. A news licensing deal means a model can legally use a publisher&#39;s articles as part of that material.</dd></div><div><dt>Valuation<a href="#story-7">see story</a></dt><dd>Reminder: this is investors&#39; estimate of what a company is worth, based on the price paid for a stake in the latest funding round. A $1.5 billion valuation on a $200 million raise implies investors bought roughly 13% of the company.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-16.html" aria-current="page">2026-12-16</a></li><li><a href="../archive/2026-12-15.html">2026-12-15</a></li><li><a href="../archive/2026-12-14.html">2026-12-14</a></li><li><a href="../archive/2026-12-13.html">2026-12-13</a></li><li><a href="../archive/2026-12-12.html">2026-12-12</a></li><li><a href="../archive/2026-12-11.html">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li><li><a href="../archive/2026-11-17.html">2026-11-17</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
