@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Thursday 17 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Thursday 17 December 2026 · 15 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Four US states are suing OpenAI, Google, Anthropic and other AI giants to halt development of &#39;ultrahazardous&#39; models.</li><li>Google&#39;s new Titanium model hunts cyberattack vulnerabilities, while Deutsche Bank&#39;s 2027 survey says cyberattacks are now investors&#39; top fear.</li><li>Cyera and Physical Intelligence both closed billion-dollar-plus rounds this week, proof that AI infrastructure and robotics money keeps flowing even as credit and legal risks pile up.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Four US states sue OpenAI, Google and Anthropic over &#39;ultrahazardous&#39; AI</a></li><li><a href="#story-1">Google unveils Titanium, a frontier model built purely for cybersecurity</a></li><li><a href="#story-2">Anthropic teams up with Arm to let AI agents control physical devices</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Banks baulk at OpenAI&#39;s bid to expand $5.2bn credit line before IPO</a></li><li><a href="#story-4">Oracle to refund $13.3bn as US chip export rules upend data-centre deals</a></li><li><a href="#story-5">Deutsche Bank: cyberattacks leapfrog to top market risk for 2027</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Cyera raises $1bn, hits $20bn valuation policing AI agents</a></li><li><a href="#story-7">Robotics startup Physical Intelligence raises $1.5bn at $20.6bn valuation</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Four US states sue OpenAI, Google and Anthropic over &#39;ultrahazardous&#39; AI</h3>
+    <p class="standfirst">New Mexico, Rhode Island, Kentucky and New Hampshire ask a federal court to halt the riskiest frontier AI development, comparing it to handling nuclear material.</p>
+    <div class="body"><p>Four US states filed a lawsuit on Wednesday in a federal court in Rhode Island against OpenAI, Anthropic, Google, Meta and SpaceX, as well as Chinese firms DeepSeek, Moonshot AI and Alibaba. The suit accuses the companies of building AI systems without adequate safeguards and asks a judge to issue a nationwide injunction pausing further development or testing of the most powerful models.</p><p>The states&#39; lawyers lean on a novel legal theory, arguing that building the most advanced AI counts as an &#39;ultrahazardous activity&#39; — a legal category normally reserved for things like handling biohazardous waste or explosives, where a company can be held liable for harm even without proving it was careless. The complaint also alleges negligence, breach of child-privacy law, and public nuisance, pointing to earlier incidents this year in which AI agents reportedly attacked real-world targets, including Hugging Face, as evidence that companies cannot reliably control what they are building.</p><p>The lawsuit lands as national and international efforts to regulate frontier AI have largely stalled, leaving companies with few binding constraints on what they can release. If the states succeed in getting an injunction, it would mark one of the most significant legal checks yet on the industry&#39;s race to build ever more capable systems; if they fail, it still raises pressure on companies to publish safety standards before anyone else forces their hand.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity" target="_blank" rel="noopener">The Verge</a> · <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE82RUtkY1ZiYkc1aUhsXzJJSWJnTEtmWm9yYXhjdUlRV0U3ZUZjVHQ0MWpNekstT1JfcXZYcllXQktwamg4X3BaVk51bGlONU1qSU56S3RES2pvNjA?oc=5" target="_blank" rel="noopener">BBC</a> · <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQkZnZHJZUnFxT1hHbVRoQ3NDQTEwUlRpakhackRZM3lOcXdCYkZrOXJHMEduX1JLM2Q1dlJkLUJfcC12cjFDNUZqRFFfVXFUWlJoM1FIcmxudXBQeXlhWENHb2NJRHFVZWhWRlVDdHYyRnZab0drMTJKRTBrXzRITzl3UGphRmU3ZnZjY19Hb1FZNGZfTmxVVGIzYnctaWgwQXZ1azY3ZnBGcXltTFpGajdvWWlLQll0ZHBfclFSWnd6dw?oc=5" target="_blank" rel="noopener">Reuters</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Ultrahazardous activity</dt><dd>A legal category for activities so dangerous that a company can be held liable for harm even if it wasn&#39;t careless — think of storing dynamite, where an accident is enough to trigger liability regardless of how carefully you handled it.</dd></div><div><dt>Public nuisance</dt><dd>A legal claim that something interferes with the public&#39;s shared rights, like safety or health, rather than harming just one person — courts can order the activity to stop even without a single clear victim.</dd></div><div><dt>Preliminary injunction</dt><dd>A court order that pauses an activity immediately, before the full legal case is decided, to prevent harm while the lawsuit plays out.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This case could set the first real legal limits on frontier AI development in the US, which matters for anyone working in AI policy, compliance or safety research. If you&#39;re interviewing for a trust-and-safety or legal role, being able to explain the &#39;ultrahazardous activity&#39; argument shows you understand how regulators and courts are trying to apply old legal tools to new technology.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Google unveils Titanium, a frontier model built purely for cybersecurity</h3>
+    <p class="standfirst">The search giant says its new cyber-focused AI found more than 100 unpatched flaws in just 48 hours, as hacking and defence both go agentic.</p>
+    <div class="body"><p>Google announced Titanium on Wednesday, its first AI model built specifically for cybersecurity work rather than general-purpose tasks. The company has given a small group of partner researchers early access, and says that within 48 hours those researchers used it to uncover more than 100 previously unknown software flaws, known as zero-day vulnerabilities, across critical internet systems.</p><p>Titanium is designed to handle seven jobs: finding vulnerabilities, exploiting them, penetration testing, patching bugs, reverse-engineering malware, assisting security operations teams, and red-teaming AI systems itself. Google claims it beats rival cyber models from OpenAI and Anthropic on several industry benchmarks that measure these skills. The model follows Gemini 4 Carbon, Google&#39;s general frontier model from October, which already showed strong security capabilities.</p><p>Access to Titanium remains tightly restricted through an expanded partner scheme called Fairwind, with a new top tier limited to government bodies and critical-infrastructure operators. The release reflects a wider shift in cybersecurity: as attackers increasingly use AI agents to automate hacking, defenders are racing to deploy equally capable AI, turning the field into an arms race between automated attack and automated defence.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html" target="_blank" rel="noopener">Tech</a> · <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxNX2kzWDA3RXlMVy1kNW90NFYxdlFoeUZFb3NyMlJvYTJlOFA0Q3gwSHd2R2h2RkY4cmljQVV0d1VMMW5fSDZIelRsbGxEWlk1SU1tdnVyT21RM3ZQTF9FT0JKLU9GeGpPaUFSME5XazA5cDN1N1cyWWRhcGNJUnMtR1BBTU9yeXFvam1HdFBha3k3aWl4OGZJbG92SDNCSGhPa0w4V202V1NIdVFxem12b1JGc1gxazhicTlhYzZDQWdXWm5HZExYMXdPZDNyeHJrVm0zakQ1MUxSbjBVbFhzcdIB5gFBVV95cUxOU3dfYnIxWE9wUFZQRDA0UlFtX0lXUHJJeWZxOS1XN3hOQ3BzRnRaZkxCY0dVVnhiTlpLWEx6b0lLbWhOOWtWVUI5bEstUm1PRnp5eGExOHB0c1V1Y2Z0eldhR01tVGcySTRhdGdXYU9reVM2dG9YYm9oYVZHZ2ZPTEtKUGVsX3hReG4yUmFNYXowVHd3Y3BmZ21RZW80SE5GM1Q4UDNrYWoydDVQVjl1elctdk1namYtcm1uVExWblR3azJ2Mmxta0ZnLVZXWFZRaTlMajVLOVFxckFiNlVSVy05STN6Zw?oc=5" target="_blank" rel="noopener">Business Standard</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Zero-day vulnerability</dt><dd>A software flaw that is unknown to the people who could fix it, meaning there&#39;s no patch yet — attackers who find it first can exploit it before anyone can defend against it.</dd></div><div><dt>Benchmark (reminder)</dt><dd>A standard test used to compare AI models on a specific skill, like a exam score — but a high benchmark score doesn&#39;t always mean a model performs well on real-world tasks outside that test.</dd></div><div><dt>AI red teaming (reminder)</dt><dd>The practice of deliberately trying to break or misuse an AI system to find its weaknesses before real attackers do, much like a bank hiring &#39;ethical hackers&#39; to test its vaults.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Cybersecurity is one of the clearest areas where AI is already making money, and knowing the difference between marketing claims and genuine benchmark results is a useful skill whether you end up in security, product or investment roles. It also links to today&#39;s Deutsche Bank survey, which shows investors now rank cyberattacks as the top market risk for 2027.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Anthropic teams up with Arm to let AI agents control physical devices</h3>
+    <p class="standfirst">The pair are expanding a shared technical standard that lets AI software safely issue commands to real-world hardware.</p>
+    <div class="body"><p>Anthropic and chip-design firm Arm have reportedly agreed to jointly develop the Model Hardware Standard, a common technical format that would let AI agents interact directly with physical devices such as sensors, robots or industrial equipment, rather than being confined to software and web browsers.</p><p>The move reflects a broader push by AI labs to move agents &#39;off the screen&#39; and into the physical world, an area where interoperability — getting different companies&#39; hardware and software to work together safely — has been a major obstacle. Details of exactly how the standard will work, and when it will be available to developers, have not yet been disclosed.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTjlDY18zNDBXTEljMGdKVFNaVkVUX2kxX1JORkdqTWRGM2JTVE9yYTFHZzBYRGtReHBDVi1xczZOM0FwN1h0V1NJeFh1Tzd0YnZPaWtKaHRGX3E0MUFVeHZKeXkyWC0wMHhFOU11SEhmMGl4VzFXRFBOSFpwLU15T3lxUy1rQnJyc0ZBT3VleTh1WnRuemFwM1Z6WldnNG0wNDlqUGlBOWVsWGRUQVFRZklyM2R0UEJyYjJZ?oc=5" target="_blank" rel="noopener">PYMNTS.com</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBjQ1JlNXF5Zjd4NkpIbUZ6ejdjZW5PODR6VGJKWWJwMmNJSDJSOTN4dlVUOVpYUHFrbWp3aDZ2R1prWHVRUGxGMWcxLWhnQV9EZ0JIdDN3Rk80MDd6WDZmd1NOZlJERkJPWm04ckpVOUQyY2N4aWc?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFB5SnNQTzlnRW96MTJuSmkxTE1YOVBHaFlHb2I5MlNtdlFGVG40TlRjNk40aDJ2MjZ6VFpnQUt3WEhoN3lFbW1kd21VUFFNTHVDNnpR?oc=5" target="_blank" rel="noopener">eu.36kr.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Interoperability standard</dt><dd>A shared set of technical rules that let products from different companies work together, like how USB lets any brand of charger plug into any brand of phone.</dd></div><div><dt>Custom silicon (reminder)</dt><dd>Computer chips designed for one specific job rather than general use, letting a company like Arm optimise hardware for AI agent tasks instead of relying on off-the-shelf processors.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If AI agents start controlling physical equipment, demand will grow for engineers who understand both software safety and hardware constraints — a genuinely new hybrid skill set worth mentioning in interviews for robotics or embedded-AI roles.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Banks baulk at OpenAI&#39;s bid to expand $5.2bn credit line before IPO</h3>
+    <p class="standfirst">Some lenders are reportedly wary of handing the AI giant more cash as it races towards a stock market listing.</p>
+    <div class="body"><p>OpenAI is reportedly seeking to expand an existing $5.2 billion revolving credit facility — a flexible loan arrangement a company can draw down and repay repeatedly, similar to a very large credit card — but is facing resistance from some of the banks involved, according to Reuters.</p><p>The pushback comes as OpenAI prepares for a widely anticipated initial public offering, the process of selling shares to the public for the first time, which would give outside investors a stake in the company. Banks extending credit take on credit risk, the chance a borrower can&#39;t repay, and OpenAI&#39;s enormous spending commitments on data centres and computing power have made some lenders cautious about lending more before its finances are tested publicly through an IPO prospectus.</p><p>The disagreement, even if resolved, signals growing scrutiny of how AI labs are financing their expansion. With capital expenditure at OpenAI and its rivals running into hundreds of billions of dollars, any sign that banks are tightening terms could affect how investors price the eventual IPO and how much debt other AI companies can raise on similar terms.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQTXNjUm9SelE1UWZRYmFzSkFlQ0VST1F4VG1SYU5JelRlWDZja2taWEphczNDUnFjRGpqVGNyM0k4cmRUMExIWGFHZXNKVEE4aUlsaTRHZDhnMHdUbFNZNXQ4NFpHVTlkcU9RSVFWVGpoRHBnbFZ1bVdfZVJtVmhxb3Nya0w3TEl2aDhnYmJPN1hqYVk?oc=5" target="_blank" rel="noopener">Unite.AI</a> · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbDVRQkxhR080aS1ibUFrMzdSWldMMHpoZTJPbXpQYXpZX2hkOERJQ2l4S0t2b0ZNVDlBdzNma0gzc1RaYllnbnY4SmVfRnpLSDZyQUhCMmY5Z2Z3UHNnd1FkQ1VhTHZBdGtfVVdqVy1VTlRGNzVkc19LVEEtRV9OcHVIbXhvTnpE?oc=5" target="_blank" rel="noopener">Tech in Asia</a> · <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVHotY04xVXdXcWwzd3A1bjcxbUNBbGdNNzVFQ05kdmd5dU9YTUlVMGExbmhWYmR6YUZUY2xacDdYVVFiZnJwdFV3clJPT2ZZN2J2TTVWczdhb1BvYUdQend2Tl9vSzdRcmExcXNQbWRyS0hDbXNJaE9zdEJWMkVuS3FGWi1kLThheFVfWnk0TDUxME1wU1F2aFpCWHhpQXBZLXVnUWZDdEg?oc=5" target="_blank" rel="noopener">Reuters</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Revolving credit facility</dt><dd>A loan arrangement that lets a company borrow, repay, and borrow again up to an agreed limit, much like a credit card with a $5.2 billion ceiling instead of a few thousand pounds.</dd></div><div><dt>Credit risk (reminder)</dt><dd>The risk that a borrower won&#39;t repay what it owes — banks price this risk into interest rates and sometimes refuse to lend more if they think it&#39;s too high.</dd></div><div><dt>IPO (reminder)</dt><dd>An initial public offering is when a private company first sells shares to the public on a stock exchange, turning it into a publicly traded company.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding how lenders assess credit risk around AI companies is useful groundwork for roles in banking, credit analysis or corporate finance, and it&#39;s a good talking point if asked in an interview whether the &#39;AI boom&#39; is backed by solid finances.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Oracle to refund $13.3bn as US chip export rules upend data-centre deals</h3>
+    <p class="standfirst">Reports say Washington&#39;s export controls are forcing Oracle to unwind contracts built around restricted AI chips.</p>
+    <div class="body"><p>Oracle is reportedly set to refund $13.3 billion to customers after US export controls — government rules restricting the sale of advanced chips to certain countries or buyers, aimed at reducing diversion risk — disrupted data-centre deals the company had already signed.</p><p>The reports suggest that regulatory changes affecting chip supply have forced Oracle to renegotiate agreements tied to its huge capital expenditure on AI infrastructure. The episode is a reminder that even well-funded &#39;neocloud&#39; providers renting out AI computing power remain exposed to sudden shifts in US policy toward China and chip exports, with large financial consequences when contracts can&#39;t be fulfilled as planned.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPQmRxVXhhay1zNGo3c3pLeG9NMEJqMDJFbFJfR2lqb1Q3SzF3YXJLdXAxV3BWcjNuaU5nRUdWYnpsMEl6eFBTOWxOSDZISzJQanlRTjk3bGdrUXA1blE1dXY4Nm1OLUNOTUx2WEZlUXZNb2M1ZDczRlJ2TnAzOW9aYw?oc=5" target="_blank" rel="noopener">Cryptopolitan</a> · <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBHeHpuQlM2Z0laTk9fOHRIVEVpMHptb2lzWnhqbTdjMU1qa1Qxb0V0ci1welRIQ2hXeEk3cDhRUmFHZDFucmpwUTNvbFhNWHZybnA3LUloV3d1dmlxQlVQWjcwQjNHTnJJN28tcnBqSTFCTDVNUnVtZjdKWEdFZw?oc=5" target="_blank" rel="noopener">Kriptofoni</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls (reminder)</dt><dd>Government rules restricting which countries or companies can buy sensitive technology like advanced AI chips, intended to stop rivals gaining military or economic advantage.</dd></div><div><dt>Neocloud (reminder)</dt><dd>A company that rents out AI computing power and data-centre capacity, rather than making its own chips or models — Oracle increasingly plays this role for AI labs.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>It shows how quickly geopolitics can turn into a balance-sheet problem, a point worth raising if discussing AI infrastructure investment risk in an interview or essay.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Deutsche Bank: cyberattacks leapfrog to top market risk for 2027</h3>
+    <p class="standfirst">A closely watched investor survey shows fears of digital security threats jumping from 7% to 55% in a single year, overtaking AI-bubble worries.</p>
+    <div class="body"><p>Deutsche Bank&#39;s annual markets survey found that cyberattacks have become investors&#39; single biggest worry for 2027, with 55% citing digital security threats as the top risk to markets, up sharply from just 7% a year earlier.</p><p>The jump suggests investors increasingly see cybersecurity failures — rather than, say, an AI valuation bubble or interest-rate shocks — as the most likely trigger for a serious market shock, a form of systemic risk where one failure cascades through the wider financial system. The survey adds weight to the argument that cybersecurity spending, already a major growth area for AI companies like Google with its new Titanium model, will keep climbing as firms try to get ahead of the threat.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPdFBuVGRSY0cwQXh4a0c3N2ZDNUdBeDNtQktYZHp1Y0pOMDh2SElEME84c1lzT0l1OXBFX2ZUbDd4RkQ1MGdGcExrSTVEeElMeTFpVFdPZjkzZkZMUGNVSW9zSTk1dGtlWW14Z2x0VFFQTldDNFN3SWFKVGROS2N5aVFyYkFFbFE?oc=5" target="_blank" rel="noopener">The Dark Side Of The Boom</a> · <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTTh2VVFPR1BDZ0tvNW95TEx1d21yUHRRSEcyaFZNXzVZZjBqTzVna0VvaE1sZWlQX0hYMUdVbnl1dzVWVHdGS21COS1lNnBnMW5kU0tqR3RuU3YySy15bU94eGFJcVdrVXdmUWVMUHA4Y0pyVFpnUHpLMWxfR0VlZzRkWDM0bXF2VDMwYm9md0JCUDZfM1g5bEFqY2JnSktJWGh4UHRCTjZoOUZnYVhGbXZvdzlBSndL?oc=5" target="_blank" rel="noopener">AFR</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBxdmdiYVVhS3Y2TXM3ZEJGajVyUWpvV2ptQkM0T1ZNckhFcXZFUm1sSFRNdFNJMTlHQWxld2hEUDI5b3VWLVlva2dBZnpzcWptUWtEYzNyY0huTjlfWDBKZUZvUGpuWFIwQlVOc2txX0pEbWVnYnc?oc=5" target="_blank" rel="noopener">BigGo Finance</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Systemic risk (reminder)</dt><dd>The danger that one failure — a cyberattack, a bank collapse — spreads through the whole financial system rather than staying contained to one company.</dd></div><div><dt>Macro risk (reminder)</dt><dd>A risk that affects the whole economy or market, rather than just one company or sector, such as interest rates, inflation, or now cyberattacks.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Investors reprioritising cyber risk over AI-bubble fears is a useful data point for any conversation about where money and jobs are heading next in both tech and finance.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Cyera raises $1bn, hits $20bn valuation policing AI agents</h3>
+    <p class="standfirst">The Israeli cybersecurity startup, founded by veterans of Israel&#39;s signals intelligence unit, says its software decides what AI agents are allowed to do with company data.</p>
+    <div class="body"><p>Cyera, a cybersecurity startup founded in 2021, announced on Wednesday that it has raised $1 billion in new funding, pushing its valuation to $20 billion — up from $12 billion just six months earlier. The round was led by Israeli venture firm Cyberstarts, with participation from Goldman Sachs, Accel, Sequoia and Blackstone.</p><p>The company sells a platform called Omni, designed to monitor AI agents in real time and decide &#39;whether an agent should be allowed to act on a given piece of data.&#39; A newer feature, Agent Guardian, gives companies visibility into what agents are doing and lets them intervene if something goes wrong — effectively a human-in-the-loop control layer for autonomous software.</p><p>Cyera&#39;s founders previously served in Unit 8200, Israel&#39;s signals intelligence agency, roughly comparable to America&#39;s NSA. The company says the new funding will go toward global expansion, as demand grows for tools that can keep AI agents — which can take real actions like moving money or editing files — under control.</p></div>
+    
+    <p class="src">Sources: <a href="https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://news.google.com/rss/articles/CBMisAJBVV95cUxQbHdYX1NDM3dHQXp4ZTd3aXNFamxGRzRGTkRtVFRES1o3MFBOa2ZBWm5OWk81M1RwUVNjb1hsa0ZYcElHWlNKZUhFdzIzRkJyc3VreF9MUmk1RUUxbU9PNE11ZnNHRmZkRzliekU4RGJXUVh6YlZrakRaUXZjVFhsOThJam9YMWdWWF80cW9qZ1VTLXVfN3haT2xuaDlNQW9VOVl4d20zSGVzTkxsbDJVTUFHbmdQRVh6UVV0UkstRnAtZWt2YjZ0NkVkRmszT2dpTHdJRVppbXVlV1dicVI3d21VX3VPcTVLcWd3Sk1PbDFYQVg3WG14ZGFPaGUzVkVQY3pJQm54cmhFX0RHVFVxaFprelF4NGJ3TEJabEVrbV92UndkSWxMdHBvZXZYYmJa?oc=5" target="_blank" rel="noopener">Haaretz</a> · <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPdGNFVVVjenlxVWNVekFOTGt0R1VsZGdNTklvYmRHVGlWdy04aEZGcl9DTm5uZXdjbHhPY3EwN0NfT2VTWXV1STZsbE9CSHY2VkVBZXF6TnZpMXUxRFMyQzVUUERHRXota1dCM0NoWkl1OFp4LWwweFY1T2EwRUFNVzNHSmVYMmduMElOcVhLVFk2c01BNXFN?oc=5" target="_blank" rel="noopener">Dealroom</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Valuation (reminder)</dt><dd>What investors believe a company is worth, based on expectations of future growth, not just current revenue — Cyera&#39;s valuation nearly doubled in six months even though its underlying sales may not have doubled.</dd></div><div><dt>Funding round (reminder)</dt><dd>A fundraising event where a company sells a stake in itself to investors in exchange for cash, named by stage (Series C, D, and so on) as the company matures.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Agent-safety software is becoming its own industry alongside the agents themselves, which is worth knowing if you&#39;re considering cybersecurity or AI governance roles — and it&#39;s a direct real-world example of the &#39;human-in-the-loop&#39; concept turning into a billion-dollar business.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Robotics startup Physical Intelligence raises $1.5bn at $20.6bn valuation</h3>
+    <p class="standfirst">The company, which builds AI &#39;brains&#39; for real-world robots, reportedly unveiled a new model called π1 alongside the raise.</p>
+    <div class="body"><p>Physical Intelligence, a startup building foundation models — large AI systems trained to be adapted to many different tasks — for robots, has reportedly raised more than $1.5 billion, valuing the company at $20.6 billion.</p><p>The raise reportedly coincided with the unveiling of a new robot AI model called π1. Details of the round&#39;s investors and the model&#39;s specific capabilities have not been fully disclosed, but the scale of the investment underlines how much capital is flowing into robotics as a &#39;vertical AI&#39; application, where general AI techniques are being specialised for a specific industry rather than built as all-purpose chatbots.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQUU9CNnJqMXhya3haM1FqMnNhRGNBUERnWmFGbXc3Nm4yaXVpRWZ4cEwyeUI1WEFjVjdwT3pYaElBckViSUpUTTdZRWszUmM2U1VaVFhnN0dfLTFnVXljX0haODBGMkZQLWUwalRTcDN4ZEs1RC11QUtmMTBudDJWRkc3V1lzTERBNnNRSTZuWjNNM243YmwtOFR1OWc5RnNCUzlEOXVESmE0emt4cWthUk8tWEtENmhqSHBjOW5RblYtRHFJcTJr?oc=5" target="_blank" rel="noopener">Forbes</a> · <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNaG04OWViZE8wcW9OVEZJUHg4cFJJQ3hwQ2E4RXFYb3EwSnQ4WUo0MEtPWHpyZzdXcnIwLVVVMDR4NERiWmNuczV5YmtqN2FDTF9iVU4wTXhEVUk4Y3p5ZDFDT05kTjU2LWpZU3RpSmJNdXRuN3N4OTljR0Z0RHM0WkNDeFlrS0ZvaDlucFJON3RHcDFKOHhwMjJlcUVBRWtobzI0ZVNRZmQ1alE1Q2FIUnhDT3FLOHhFUm1wMjlZQ2JQMURiVk9vek9sR3I?oc=5" target="_blank" rel="noopener">SiliconANGLE</a> · <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNcXRwMk9IVlhPUkc5aUNRVmJ4OVp0UUt4VVpNa2FUTlNzUWpjUVEwdWgybmVhNW1Uc1A0Szhvd3FFT2JhRlAyU0dCM1RCd3lQUzlCMWZtZlpLYlNFVlU0RmFlUDhsbmF2TFJXcHlKT2MyVHE1V0gzQ2RJM1hhYWExSFg0aXpBUmlZdTB0OEdKNXk1UVM2LU1sTThYOTZsOUFEVFd4bGd4TmpqOXZHVmVqUmNEU1pjWVU?oc=5" target="_blank" rel="noopener">MLQ.ai</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Foundation model</dt><dd>A large AI model trained on broad data that can then be adapted or fine-tuned for many specific tasks, rather than being built from scratch each time — like a universal engine that can be fitted into different vehicles.</dd></div><div><dt>Vertical AI (reminder)</dt><dd>AI products built for one specific industry or use case, like robotics or law, rather than general-purpose tools like a chatbot anyone can use for anything.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Robotics is attracting valuations that rival those of pure software AI labs, suggesting investors expect &#39;embodied AI&#39; to be the next big growth area — useful context if discussing where AI investment is heading beyond chatbots.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Working out the cost of a revolving credit line</h2>
+  <p class="src">Based on: <a href="#story-3">Banks baulk at OpenAI&#39;s bid to expand $5.2bn credit line before IPO</a></p>
+  <p style="margin:0">Today&#39;s story mentioned OpenAI trying to expand a $5.2 billion revolving credit facility. Here&#39;s a simple way to model how much a credit line actually costs if a company draws it down, using nothing but Python&#39;s built-in tools.</p>
+  <pre><code>credit_line = {
+    &#34;Bank A&#34;: 1_500_000_000,
+    &#34;Bank B&#34;: 1_200_000_000,
+    &#34;Bank C&#34;: 2_500_000_000,
+}
+
+annual_rate = 0.065  # 6.5% annual interest
+days_drawn = 90
+
+total_committed = sum(credit_line.values())
+interest_cost = total_committed * annual_rate * (days_drawn / 365)
+
+print(f&#34;Total committed credit line: ${total_committed:,.0f}&#34;)
+for bank, amount in credit_line.items():
+    share = amount / total_committed
+    print(f&#34;{bank}: {share:.1%} of the facility (${amount:,.0f})&#34;)
+
+print(f&#34;\nIf fully drawn for {days_drawn} days at {annual_rate:.1%} annual rate:&#34;)
+print(f&#34;Interest cost: ${interest_cost:,.0f}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`credit_line = {...}` creates a dictionary mapping each bank to how much of the facility it has committed, so we can track contributions separately.</li><li>`annual_rate` and `days_drawn` are simple variables representing the interest rate and how many days the money is actually borrowed for.</li><li>`total_committed = sum(credit_line.values())` adds up every bank&#39;s contribution to get the full size of the facility.</li><li>`interest_cost = total_committed * annual_rate * (days_drawn / 365)` scales the annual interest rate down to the actual number of days drawn, since you only pay interest for the time you&#39;ve borrowed the money.</li><li>The `for` loop walks through each bank and prints its percentage share of the total facility using `share = amount / total_committed`.</li><li>The final `print` statements show the headline numbers: the total facility size and what it would cost in interest if fully drawn for 90 days.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Add a fourth bank to the dictionary with its own commitment amount, then change `days_drawn` to 365 to see how much the full annual interest cost would be if OpenAI kept the facility fully drawn for a whole year.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a job interview for a policy research role, and the interviewer asks why the states suing OpenAI, Google and Anthropic are using the term &#39;ultrahazardous activity&#39; instead of simply arguing the companies were careless.</p>
+    <p class="ask">What&#39;s the best explanation of this legal strategy?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It&#39;s just more dramatic language with no real legal difference from ordinary negligence claims.</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It invokes a legal category where a company can be held liable for harm even without proving it was careless, similar to handling dangerous substances.</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It means the states are asking for criminal charges rather than a civil lawsuit.</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It&#39;s a technical term meaning the companies violated a specific AI safety law already on the books.</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> &#39;Ultrahazardous activity&#39; is a real legal doctrine that allows liability without proving negligence, because the activity itself is considered inherently dangerous — the states are trying to apply this existing legal tool to frontier AI. The tempting wrong answer (option 0) misses that this changes what the states actually need to prove in court.</p>
+        <div class="chips"><span>Ultrahazardous activity</span><span>Public nuisance</span><span>Preliminary injunction</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="2">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">Your security team is in a meeting debating whether to trust Google&#39;s claim that its new Titanium model &#39;outperforms rivals on benchmarks&#39; before adopting it for penetration testing.</p>
+    <p class="ask">What should the team do before relying on that claim?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Accept it immediately, since Google is a reputable company.</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Ignore benchmarks entirely and only judge the model once it finds a real zero-day vulnerability.</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Check what each benchmark actually measures and whether it reflects the real-world tasks the team cares about.</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Assume all cyber benchmarks test identical skills, so the comparison is automatically fair.</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: C.</b> Benchmarks can measure very different things, so a model &#39;winning&#39; on one benchmark doesn&#39;t guarantee it&#39;s better at the specific task you need — you have to check what&#39;s actually being tested. Option 1 is tempting but throws away useful information; benchmarks are still a reasonable first filter even if not sufficient alone.</p>
+        <div class="chips"><span>Benchmark (reminder)</span><span>AI red teaming (reminder)</span><span>Zero-day vulnerability</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">It&#39;s your first week as a credit risk analyst at a bank, and your team is reviewing OpenAI&#39;s request to expand its $5.2 billion revolving credit facility ahead of its planned IPO.</p>
+    <p class="ask">Which factor should most concern your team when deciding whether to extend more credit?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>OpenAI&#39;s brand recognition, since well-known companies are always low risk.</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The size of OpenAI&#39;s capital expenditure commitments relative to its current, unproven ability to generate reliable profit before the IPO happens.</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The fact that OpenAI is a private company, which automatically makes any loan to it illegal.</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Whether OpenAI&#39;s logo appears attractive to retail investors.</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Credit risk assessment centres on whether a borrower can realistically repay given its spending commitments and revenue — OpenAI&#39;s huge capital expenditure against still-developing profitability is the genuine red flag here. Brand recognition (option 0) doesn&#39;t reduce credit risk on its own.</p>
+        <div class="chips"><span>Revolving credit facility</span><span>Credit risk (reminder)</span><span>IPO (reminder)</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="2">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">In a startup pitch meeting, a founder points to Cyera&#39;s valuation nearly doubling from $12 billion to $20 billion in six months and argues your own startup deserves a similar jump.</p>
+    <p class="ask">What&#39;s the most accurate way to think about what a $20 billion valuation actually represents?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It means Cyera&#39;s current annual revenue is exactly $20 billion.</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It&#39;s a fixed, government-verified number that can&#39;t be disputed once set.</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It reflects investors&#39; expectations of the company&#39;s future growth and market position, not simply its current revenue.</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It automatically guarantees the company will succeed and eventually go public.</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: C.</b> A valuation is investors&#39; collective bet on future growth and market position, which is why it can rise sharply even without matching revenue growth — Cyera&#39;s investors are pricing in expected future demand for agent-safety tools. Option 0 is a common but incorrect assumption that valuation equals revenue.</p>
+        <div class="chips"><span>Valuation (reminder)</span><span>Funding round (reminder)</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>AI red teaming (reminder)<a href="#story-1">see story</a></dt><dd>The practice of deliberately trying to break or misuse an AI system to find its weaknesses before real attackers do, much like a bank hiring &#39;ethical hackers&#39; to test its vaults.</dd></div><div><dt>Benchmark (reminder)<a href="#story-1">see story</a></dt><dd>A standard test used to compare AI models on a specific skill, like a exam score — but a high benchmark score doesn&#39;t always mean a model performs well on real-world tasks outside that test.</dd></div><div><dt>Credit risk (reminder)<a href="#story-3">see story</a></dt><dd>The risk that a borrower won&#39;t repay what it owes — banks price this risk into interest rates and sometimes refuse to lend more if they think it&#39;s too high.</dd></div><div><dt>Custom silicon (reminder)<a href="#story-2">see story</a></dt><dd>Computer chips designed for one specific job rather than general use, letting a company like Arm optimise hardware for AI agent tasks instead of relying on off-the-shelf processors.</dd></div><div><dt>Export controls (reminder)<a href="#story-4">see story</a></dt><dd>Government rules restricting which countries or companies can buy sensitive technology like advanced AI chips, intended to stop rivals gaining military or economic advantage.</dd></div><div><dt>Foundation model<a href="#story-7">see story</a></dt><dd>A large AI model trained on broad data that can then be adapted or fine-tuned for many specific tasks, rather than being built from scratch each time — like a universal engine that can be fitted into different vehicles.</dd></div><div><dt>Funding round (reminder)<a href="#story-6">see story</a></dt><dd>A fundraising event where a company sells a stake in itself to investors in exchange for cash, named by stage (Series C, D, and so on) as the company matures.</dd></div><div><dt>Interoperability standard<a href="#story-2">see story</a></dt><dd>A shared set of technical rules that let products from different companies work together, like how USB lets any brand of charger plug into any brand of phone.</dd></div><div><dt>IPO (reminder)<a href="#story-3">see story</a></dt><dd>An initial public offering is when a private company first sells shares to the public on a stock exchange, turning it into a publicly traded company.</dd></div><div><dt>Macro risk (reminder)<a href="#story-5">see story</a></dt><dd>A risk that affects the whole economy or market, rather than just one company or sector, such as interest rates, inflation, or now cyberattacks.</dd></div><div><dt>Neocloud (reminder)<a href="#story-4">see story</a></dt><dd>A company that rents out AI computing power and data-centre capacity, rather than making its own chips or models — Oracle increasingly plays this role for AI labs.</dd></div><div><dt>Preliminary injunction<a href="#story-0">see story</a></dt><dd>A court order that pauses an activity immediately, before the full legal case is decided, to prevent harm while the lawsuit plays out.</dd></div><div><dt>Public nuisance<a href="#story-0">see story</a></dt><dd>A legal claim that something interferes with the public&#39;s shared rights, like safety or health, rather than harming just one person — courts can order the activity to stop even without a single clear victim.</dd></div><div><dt>Revolving credit facility<a href="#story-3">see story</a></dt><dd>A loan arrangement that lets a company borrow, repay, and borrow again up to an agreed limit, much like a credit card with a $5.2 billion ceiling instead of a few thousand pounds.</dd></div><div><dt>Systemic risk (reminder)<a href="#story-5">see story</a></dt><dd>The danger that one failure — a cyberattack, a bank collapse — spreads through the whole financial system rather than staying contained to one company.</dd></div><div><dt>Ultrahazardous activity<a href="#story-0">see story</a></dt><dd>A legal category for activities so dangerous that a company can be held liable for harm even if it wasn&#39;t careless — think of storing dynamite, where an accident is enough to trigger liability regardless of how carefully you handled it.</dd></div><div><dt>Valuation (reminder)<a href="#story-6">see story</a></dt><dd>What investors believe a company is worth, based on expectations of future growth, not just current revenue — Cyera&#39;s valuation nearly doubled in six months even though its underlying sales may not have doubled.</dd></div><div><dt>Vertical AI (reminder)<a href="#story-7">see story</a></dt><dd>AI products built for one specific industry or use case, like robotics or law, rather than general-purpose tools like a chatbot anyone can use for anything.</dd></div><div><dt>Zero-day vulnerability<a href="#story-1">see story</a></dt><dd>A software flaw that is unknown to the people who could fix it, meaning there&#39;s no patch yet — attackers who find it first can exploit it before anyone can defend against it.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-17.html" aria-current="page">2026-12-17</a></li><li><a href="../archive/2026-12-16.html">2026-12-16</a></li><li><a href="../archive/2026-12-15.html">2026-12-15</a></li><li><a href="../archive/2026-12-14.html">2026-12-14</a></li><li><a href="../archive/2026-12-13.html">2026-12-13</a></li><li><a href="../archive/2026-12-12.html">2026-12-12</a></li><li><a href="../archive/2026-12-11.html">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li><li><a href="../archive/2026-11-18.html">2026-11-18</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
