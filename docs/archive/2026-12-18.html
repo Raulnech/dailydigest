@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Friday 18 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Friday 18 December 2026 · 15 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Howard Lutnick spent three hours blaming everyone but himself for the Nvidia chip-smuggling scandal, and senators from both parties are openly questioning whether he should keep his job.</li><li>HSBC has decided AI agents can&#39;t touch customer accounts yet, which tells you banks are more worried about accountability than about missing out on the hype.</li><li>Fintech valuations keep climbing even as banks tighten the leash on AI, with Ramp now worth $78 billion and a new AI-agent startup already valued at $1 billion.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Lutnick grilled for three hours over Nvidia chip scandal, blames &#39;trade team&#39;</a></li><li><a href="#story-1">HSBC blocks AI agents from touching customer bank accounts</a></li><li><a href="#story-2">Huawei targets over 2 million AI chips by 2027, but memory shortage looms</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Anthropic reportedly in talks for $17 billion Nvidia chip financing deal</a></li><li><a href="#story-4">Woori Bank says AI-aided hackers exposed over 14,000 customer records</a></li><li><a href="#story-5">TeraWulf shares jump 9% after Anthropic agrees to help cover $5.3bn bond interest</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Ramp raises $3bn at $78bn valuation to expand AI finance tools</a></li><li><a href="#story-7">AI agent-coordination startup All Purpose valued at $1 billion</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Lutnick grilled for three hours over Nvidia chip scandal, blames &#39;trade team&#39;</h3>
+    <p class="standfirst">Commerce Secretary Howard Lutnick faced a hostile Senate panel and repeatedly pointed the finger at colleagues as lawmakers questioned his fitness for office.</p>
+    <div class="body"><p>US Commerce Secretary Howard Lutnick spent more than three hours being grilled by the Senate banking committee on Thursday, deflecting blame for his department&#39;s slow response to warnings that advanced Nvidia chips were being smuggled into China. Lutnick also revealed that Alice Huang, a former executive at the Singapore-based company accused of the smuggling and reportedly a former associate of Nvidia&#39;s chief executive Jensen Huang, is likely to be indicted soon — a disclosure that drew criticism for potentially compromising an ongoing investigation.</p><p>The hearing is the latest chapter in a long-running scandal over whether advanced AI chips, which are subject to US export controls, ended up in China despite restrictions designed to stop that happening. Lutnick repeatedly blamed Treasury Secretary Scott Bessent and the US Trade Representative, calling them the &#39;trade team&#39; responsible for not blacklisting the smuggling company sooner, and insisted there was no meaningful difference between a company&#39;s private &#39;no-sell&#39; list and the government&#39;s public entity list — a claim several senators rejected outright.</p><p>Lutnick also faced questions about a financial conflict of interest tied to his former firm, Cantor Fitzgerald, now run by his sons, which was involved in financing a company receiving over a billion dollars in federal support. With Democrats set to take control of Congress in January, Lutnick, Nvidia executives and the broader handling of the scandal are likely to face renewed scrutiny in the new year.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html" target="_blank" rel="noopener">Tech</a> · <a href="https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing" target="_blank" rel="noopener">The Verge</a> · <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOQWFjb3ZWTjFMbm9CeVoxSmVTUnFPTFRqUnN1aFJ0WXhBS1hJU0RRTmFnY0xoTEtpNTdnUDBYWjBvelRIaDRveGwwVmVOdmg1TzdLd19JSmxud2o2WV9TdE9HeXpCdUczTmo5dmFrMi1USmpGaWFEY1hJTWM5eVJCMFl0dV8zWExWcVpKOA?oc=5" target="_blank" rel="noopener">The Guardian</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Entity list</dt><dd>This is the US government&#39;s public blacklist of companies barred from receiving American exports like advanced chips. It&#39;s different from a company&#39;s private decision not to sell to someone, because it legally binds every US supplier, not just one firm.</dd></div><div><dt>Export controls (reminder)</dt><dd>These are government rules restricting the sale of sensitive technology, like powerful AI chips, to certain countries for national security reasons.</dd></div><div><dt>Diversion risk (reminder)</dt><dd>This is the risk that goods sold legally to one buyer secretly end up with a banned buyer instead — here, chips meant for approved customers allegedly reaching China.</dd></div><div><dt>Conflict of interest</dt><dd>This is when a person&#39;s personal or financial interests could improperly influence decisions they make in an official role, like a minister whose family firm benefits from a policy he oversees.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>If you&#39;re entering fintech or policy-adjacent AI roles, understanding export control enforcement and entity lists is increasingly a real interview topic, not just background noise. This scandal also shows how compliance failures can ripple into stock prices and corporate reputations — a theme worth raising if asked about AI industry risk.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>HSBC blocks AI agents from touching customer bank accounts</h3>
+    <p class="standfirst">The bank has reportedly set strict limits on AI agents&#39; access, requiring conditions to be met before any automated system can act on a customer&#39;s behalf.</p>
+    <div class="body"><p>HSBC has reportedly decided to prevent AI agents — software programmes that can take actions on their own, like booking payments or managing accounts — from directly accessing customer accounts for now. Instead, the bank has set out conditions that future AI agent access would need to satisfy before it&#39;s allowed.</p><p>The move reflects a broader caution across banking: letting an autonomous system move money without a human checking first raises serious questions about fraud, error and accountability. If an AI agent makes a mistake or is tricked by a scammer, it&#39;s unclear who is liable — the bank, the customer, or the AI provider.</p><p>Details on HSBC&#39;s specific conditions were not fully disclosed in early reports. The decision comes as AI agents are being rolled out more aggressively elsewhere in fintech, putting banks under pressure to balance innovation against the risk of a high-profile failure.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWWxxd2RvLVZINjZsZ1MwUjZyeldyVzVOa25Fem1LUGxIVlpuOUF4ZzhsSlktWWtGZHpMaXhZTHRfdXVra0NGZ25SYllSUF91RVUxREN5cUJzNjY5UE12S3RSYnRURVI0ZERFSWR0WTEwSmRaUG1LdU1GQl9STWJockNBZUVmeUN4Z3FJSGFtOF9HZVphaUNkMFdZRjNGVnhqMEJjUkJUTDQ?oc=5" target="_blank" rel="noopener">The Guardian</a> · <a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE9XZFRZdnN0Z0FxX3k1OFBsZXVqZEtUbzNaYWtST19uNzY5UXdRemJjUXJwNjg2aDBvY2tWRkU0SEFIOEtHN1JSQkExeVpVT3ZURmFZR1J3U09rMllsUjVZbkU1QQ?oc=5" target="_blank" rel="noopener">cwibc.co.id</a> · <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBXN2hqSWE5elI0cmM4ODYtVnZRZWg1cXI2TTNOMHJSQ3pkV1llT1hTcjhlWlo3bGpndWpsREVLVUZrVzY5VldVa1dYY3BxZXZCb2NGZVRacnFDRGc5X293eWJsZ01JZTA?oc=5" target="_blank" rel="noopener">BeritaJejaring.co.id</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI agent</dt><dd>This is software that can take multi-step actions on its own, such as searching the web, filling in a form or moving money, rather than just answering a question.</dd></div><div><dt>Human-in-the-loop (reminder)</dt><dd>This means a person must review or approve an AI&#39;s action before it takes effect — like requiring a manager&#39;s sign-off before a payment goes through.</dd></div><div><dt>Fraud risk</dt><dd>This is the danger that a system is manipulated to carry out a harmful or unauthorised action, such as a scammer tricking an AI agent into transferring money to the wrong account.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Banks deciding where to draw the line on AI agent access creates demand for risk and compliance specialists who understand both AI capabilities and banking regulation. In interviews, this is a good example to cite when asked how companies balance automation with accountability.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Huawei targets over 2 million AI chips by 2027, but memory shortage looms</h3>
+    <p class="standfirst">Huawei is reportedly aiming to more than double its AI chip shipments within two years, hoping to exploit Nvidia&#39;s troubles in China.</p>
+    <div class="body"><p>Huawei is reportedly targeting shipments of more than two million AI chips by 2027, according to sources cited by Reuters, as the Chinese tech giant tries to capitalise on Nvidia&#39;s difficulties selling into the Chinese market amid the ongoing chip-smuggling scandal and tightened export controls.</p><p>However, a shortage of memory chips — the components that store data for a processor to use — could threaten that goal. Building powerful AI chips requires large amounts of high-bandwidth memory, which is in short supply globally as every major chipmaker scrambles for the same limited capacity.</p><p>If Huawei can scale production despite the shortage, it would strengthen China&#39;s push for chip self-sufficiency and reduce the country&#39;s reliance on foreign silicon — a central aim of Beijing&#39;s industrial policy, especially as Nvidia faces scrutiny over whether its chips have reached China through improper channels.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOTWN3cXYxRFlmMnFaQ3JQRWRqYldjbEZJdjdGUi1pOGpxai1qMmQ2Mngya3JVbG4wY25JVnl5ZFlxYkRvRjVJeWtJSW96MGktX1RFRUhSbkdoLXR6TW9TOENiMXlnWHlONUVYZXFwQUhTWl9HZXBibEZhbm1ZM1dCdF82VC1GQVdMUGdUQ3NNRkhOb3lHNlplZjRfRmlkbk1td0tNUlBwUkdjTzBfb1V3bE5BQmVSSkI3S2hGSHQ5VQ?oc=5" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPNWRiX08xc3UyenJxRDJoQUZ5V2N6YXBTMkdTZkxnalQtNW1JRWo1YmpmTE1vY0ZnOTNPYmJwZXN5TXlXZHFDRFV6MERsTkFWVkoyXzVDbFQ1c0Q3Z0xxSVFwMm4ybTg2R3M4SE5pMzRPbzVSdkFfcnQtVFNwM25YSkNRNXg4VEdTRm9iSjRBM0h4X0tlN2JxOHVqNA?oc=5" target="_blank" rel="noopener">Yahoo Finance</a> · <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9Qa29EdFRGa1h6Q3pKMndyZFlQaHZob0laTmx5S3JLZVU5dm84eTkwLUxxeS1Sa29XM0xJT0dQcnZleUZ6dkltb0NsUXF0UElmamxrNXJzX0NqU0V4T3dmUlpDTFJNWW1PVkQ2Uw?oc=5" target="_blank" rel="noopener">The Jerusalem Post</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Custom silicon (reminder)</dt><dd>This refers to chips designed specifically for one company&#39;s needs rather than bought off the shelf — Huawei builds its own AI chips rather than relying on Nvidia or other outside suppliers.</dd></div><div><dt>Memory shortage</dt><dd>AI chips need fast memory chips alongside them to store and retrieve data; when demand for this memory outstrips supply, it can bottleneck even well-funded chip production plans.</dd></div><div><dt>Export controls (reminder)</dt><dd>US rules restricting the sale of advanced chips to China have pushed companies like Huawei to develop their own domestic alternatives instead.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is a reminder that the global AI chip race isn&#39;t just about who designs the best chip — it&#39;s also about supply chains for components like memory, which is a useful angle to bring up if discussing AI infrastructure in an interview.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Anthropic reportedly in talks for $17 billion Nvidia chip financing deal</h3>
+    <p class="standfirst">The AI company is said to be negotiating a major financing arrangement to secure Nvidia chips under a larger $500 billion compute platform.</p>
+    <div class="body"><p>Anthropic is reportedly in early talks to arrange $17 billion in financing tied to Nvidia chips, as part of a broader $500 billion computing platform, according to a single outlet&#39;s report. The structure suggests Anthropic would use debt or leasing arrangements rather than paying upfront cash for the enormous computing power it needs to train and run its AI models.</p><p>This fits a pattern among leading AI labs, which face enormous capital expenditure to buy or rent the chips needed for frontier AI models. Rather than fund this entirely from their own cash or equity, companies have increasingly turned to debt-like financing structures, sometimes backed by the chips themselves.</p><p>If confirmed, the deal would be one of the largest chip financing arrangements in the AI industry to date, underlining both the scale of spending required to stay competitive and the growing reliance on debt to fund that spending.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxQa05HUy1Xc0hVU3lKelNjZTE4dC02R2I4S2lwbjFUM3lNUGRJSkdKN291bWphQlZ2YndHQk44NlhfZVhsZF9NTE9mVlFaR1NxdkVCTnlNX1dCVzFodnpvVUY0MjAwaTVDTTJQaUV2TzNhU3Y3YzZETHI4N2F4aFRsbWZJekpGbU9PWXRpTkc2am91UzRJbUFtcThaN20zTDQ0eTkwSXdXSWR0X05uWkw1QzVJWTJLWkFEN3ptX3dPT3FLVFVHaEU1WGw2bFI4aTg?oc=5" target="_blank" rel="noopener">Disruption Banking</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Chip leasing model (reminder)</dt><dd>Instead of buying chips outright, a company can lease them over time, spreading out the cost like a long-term rental agreement rather than a single huge purchase.</dd></div><div><dt>Capital expenditure (reminder)</dt><dd>This is money spent on long-term assets like chips or data centres, as opposed to day-to-day running costs.</dd></div><div><dt>Neocloud (reminder)</dt><dd>These are newer cloud computing providers built specifically to rent out AI chip capacity, rather than offering general-purpose cloud services.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Financing structures like this are becoming central to how AI companies fund their growth, and understanding debt versus equity funding is useful for anyone pursuing finance or fintech roles connected to the AI boom.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Woori Bank says AI-aided hackers exposed over 14,000 customer records</h3>
+    <p class="standfirst">South Korea&#39;s financial regulator will summon five hacked financial groups later this month after an AI-assisted breach bypassed Woori Bank&#39;s login security.</p>
+    <div class="body"><p>Woori Bank has reportedly confirmed that hackers using AI tools bypassed its login system, exposing 14,175 customer records. The bank&#39;s chief has promised a security overhaul in response, according to reports in South Korean media.</p><p>South Korea&#39;s Financial Services Commission, the country&#39;s financial regulator, is reportedly set to summon five financial holding companies affected by hacking incidents to a meeting on 22 December. The use of AI to assist in breaching bank defences highlights a growing concern: the same technology that helps banks detect fraud can also be used by attackers to automate and scale their efforts.</p><p>Details of exactly how AI was used in the breach were not fully disclosed. The case adds to a wider pattern of banks facing scrutiny over cybersecurity after AI-related breaches, and is likely to spur increased spending on defensive measures across the sector.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSGExSmltaTJ0aENLMUFCdzkwdVVpUjd4NEd5eVhvV3dYaFVYZnY2bWtlcnZ6ZkJtMmlOdVJrUG04anNuX1JFNmpXaFVNTDdfc3YwUnZ2bw?oc=5" target="_blank" rel="noopener">The Korea Herald</a> · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQWGhpM3RuZTU2dHlYcWs2c09pb0FjTVpLY25HZUp6d0s0SHBZNEVGWDBmRFluMGkybFNxUnM0OUh2clU4dGJqN1o2UXpLUVlsM3pidzRkdjl6N3NxN0R2S19vTWQ5eXFxcWlqS1prZVA4emRqTnBTM29xTHF6V2dpd1YycGM5Yk5vdkNVTG5RZ0dmTGpHdlBrT1RLaw?oc=5" target="_blank" rel="noopener">MLQ.ai</a> · <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTFBIelZEakxuU1EwY2JfSVBHYV9BMUZfQ3ZlOWRlRmFRc0tWdXFGamZFb1NMTUZSQnBFY0lNakdKekRVaDMyRXd3YlE5VDY4eHdIcmgxMmZUZTU?oc=5" target="_blank" rel="noopener">파이낸셜뉴스</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Data breach (reminder)</dt><dd>This is an incident where unauthorised people gain access to private information, such as customer records held by a bank.</dd></div><div><dt>Regulatory probe (reminder)</dt><dd>This is a formal investigation by an authority such as a financial regulator, often leading to penalties or forced changes if wrongdoing is found.</dd></div><div><dt>Cybersecurity spending (reminder)</dt><dd>This is money businesses invest in protecting their systems from attacks, which tends to rise sharply after high-profile breaches.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This story is a reminder that AI isn&#39;t just a tool for innovation but also a tool for attackers, which is driving demand for cybersecurity analysts who understand both traditional hacking and AI-enabled threats.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>TeraWulf shares jump 9% after Anthropic agrees to help cover $5.3bn bond interest</h3>
+    <p class="standfirst">The data centre operator&#39;s stock rose after Anthropic reportedly agreed to help pay interest on a large bond tied to AI infrastructure.</p>
+    <div class="body"><p>Shares in data centre operator TeraWulf reportedly rose 9% after news that Anthropic had agreed to help pay the interest on a $5.3 billion bond issued to fund data centre construction. The arrangement effectively gives bondholders extra reassurance that the debt will be serviced, since a major AI company is backing part of the payments.</p><p>This kind of deal reflects the deep financial entanglement now forming between AI model developers and the infrastructure firms that build the data centres they rely on. As AI labs commit to years of computing capacity, they are increasingly willing to shoulder some of the financial risk themselves to secure that capacity.</p><p>The deal is likely to be watched closely by investors assessing how much debt is being taken on across the AI industry to fund expansion, and whether that debt is adequately backed if demand for AI computing were to slow.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxPNC1qQllMeGRxRXNXV3czWlJGSUl3b0hRbFJObmsyM1VMZzlhbnczX2p2TFhHc0xGNmswNS1fOFdHeVVLems5OWpERUxVU0pNVUxWSlV0RTFsVDk2a0pZaVZFQzFKSTU3RGR0UDRLcXFabW9vZzhWakIydTFZQkJ0aENJTmFHRy1zcDUxX2Y0cFNTRVJ4ek1ya2FWNkgzTnZrcExSM3Z2RDkwUVZBVW0taVNzVFdIOG9kWHRlYWZ3Vjh3bEJhTGY2X3Nmekl0ZzV1OF9EZW9uOUJCbWRfRW9vMzI1NDZBdlVUUVpLZ0o3cnMtRlJteVZGUWhnaw?oc=5" target="_blank" rel="noopener">24/7 Wall St.</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI debt (reminder)</dt><dd>This refers to borrowing used specifically to fund AI infrastructure like data centres and chips, which has grown rapidly as AI companies race to expand capacity.</dd></div><div><dt>Corporate bond (reminder)</dt><dd>A bond is essentially an IOU — a company borrows money from investors and promises to pay it back with interest over time.</dd></div><div><dt>Collateral (reminder)</dt><dd>This is an asset or guarantee backing a loan, reducing risk for lenders; here, Anthropic&#39;s involvement acts similarly to reassure bondholders.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Tracking who is financially backing AI infrastructure debt helps you understand systemic risk in the sector — a key concept for finance roles assessing whether the AI boom is built on solid economic ground.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Ramp raises $3bn at $78bn valuation to expand AI finance tools</h3>
+    <p class="standfirst">The corporate spending platform&#39;s valuation has nearly doubled as investors bet heavily on AI-driven fintech products.</p>
+    <div class="body"><p>Fintech company Ramp has reportedly raised $3 billion in new funding at a valuation of $78 billion, as investors continue to pour money into companies building AI tools for business finance. Ramp, known for corporate spend management and expense software, plans to use the funding to expand its AI capabilities further.</p><p>The scale of the raise highlights how much capital is flowing into vertical AI — AI tools built for a specific industry, in this case corporate finance — rather than general-purpose AI models. Investors appear to be betting that AI-powered automation of expense tracking, budgeting and payments can command premium valuations even in a crowded fintech market.</p><p>The deal adds Ramp to a growing list of fintech firms reaching tens of billions in valuation on the back of AI features, raising questions about whether these valuations are justified by revenue growth or driven primarily by investor enthusiasm for anything AI-branded.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQNmJFeHFHU3Bqa1JHLUtCZllBV2hJTUdjR21lUjVFRkxXRGZBQlFPN0tZMVczWE5Rc2pjS1lqYmNEOUhsdVl0SUFOdUdJX3RfWWJ1MTFNLUk5T3cwSGlhVTNVbTRoOHZnZW9walhlaVVZZ0RjY0NZTVFtSWpURUhDdWVFTEZTQkZ1MlBac2pIZmJFQmdhMEpGTFU0UQ?oc=5" target="_blank" rel="noopener">AI Insider</a> · <a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxQaS1KLU9xSF9QMmQyd3hSVzAwM05SQjR0TElsRlNHSlhVSWZhclp1Tmg3Nk5MX0NSMkJmcDVkcUx0ZU0zSG51dzFjYS1jLW1CV2FXZTJMRzlhanZUaE02N1NqdEVBUU1lZmJ6UVRaaTFKTzI1b0lJUnBzNU4wb3oyemtlUmdkWEdWR0QxTy1YM2FLVy16RldJTlJYOUhrWF9EQm5sX0hvR2VCU0ZIaWxMTGJxbVN1M09CU0ttTGxpaWVJRFNZa01VWG9WVTRhSjZfdFdEbtIB2gFBVV95cUxQQnRkV29rbklPT2RFY3BwaU05bUhMXzE2ZnVlakpuQVNHZ1YzNk5zYmFJeUd4RWJPNGxlVmNIbURlRDJKb3YxY0RZbHRmdXdndW1QUzhSazlBVWNkeURpeFZ3LUZnbTRPcW1SeWxwa2t4ZERYeU5qdndVNXlPbUdDNzB4MDh6dDFGWThUUjJUTFR4OUtaNG1RajJqRkFqVVJGeVBkanJDdjN6R3BKLXNjNEs1Mm5aaEtVX3UtQUQ3c3lBdTV6MDhLZFE4MWt4S3R3emw2Z241cXYzUQ?oc=5" target="_blank" rel="noopener">ET CIO</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Valuation (reminder)</dt><dd>This is what investors believe a company is worth, usually based on a recent funding round price multiplied by all its shares.</dd></div><div><dt>Vertical AI (reminder)</dt><dd>This means AI built specifically for one industry&#39;s needs — like finance or healthcare — rather than a general assistant that does everything.</dd></div><div><dt>Funding round (reminder)</dt><dd>This is when a company raises money from investors in exchange for equity, with each round typically priced at a new, often higher, valuation.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Fintech-AI valuations like Ramp&#39;s are a useful benchmark to understand when discussing how AI features translate into investor confidence, especially if you&#39;re evaluating or pitching startups yourself.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>AI agent-coordination startup All Purpose valued at $1 billion</h3>
+    <p class="standfirst">The startup, which builds tools to manage groups of AI agents working together, has reportedly reached unicorn status.</p>
+    <div class="body"><p>Startup All Purpose, which is reportedly building technology to coordinate &#39;swarms&#39; of AI agents working together on tasks, has been valued at $1 billion according to the Wall Street Journal. The company aims to solve a practical problem: as businesses deploy multiple AI agents at once, keeping them organised and working toward the same goal becomes difficult.</p><p>Details of the funding round itself were not fully disclosed, but the valuation places All Purpose among a wave of startups focused on agentic AI infrastructure — the software layer that helps individual AI agents cooperate, rather than building the underlying AI models themselves.</p><p>The deal reflects growing investor interest in picks-and-shovels style AI startups that support the broader ecosystem of agent-based tools, rather than competing directly with major model developers like OpenAI or Anthropic.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNOHJNZlZHdUxBTW1UNjRCZnZZcGlJaXVEZl9fbXRQVU1yc0Rucm95UmpyRDM2QlQ1cjQ3Z0p4RXZ4a3NpMUlPNFhpQXFDMzJUbl8wU0Z3T0JmckxOZFZhZ0xNNGhsRk1LbHg3RUtZT0NNS044X3dQUEdmY1BUSWpjYmZ1akNlaDN4VnQwWDRsZUhJSFhWdTloeHJnWE1oS3BzOXhib3F6U2xfQ3dIZ0xBRWsxZEIyRWNHN3pyRlJ3?oc=5" target="_blank" rel="noopener">WSJ</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI agent (reminder)</dt><dd>Software that can take multi-step actions autonomously, such as researching, writing code or managing tasks without needing a human to click through each step.</dd></div><div><dt>Valuation (reminder)</dt><dd>The estimated worth of a company based on what investors are willing to pay for a stake in it.</dd></div><div><dt>Multi-agent orchestration</dt><dd>This is the challenge of coordinating several AI agents so they work together effectively instead of duplicating effort or working against each other, similar to managing a team of employees.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>As more companies deploy multiple AI agents, demand is growing for engineers and product managers who understand how to coordinate and monitor these systems safely — a useful skill to mention if you&#39;re interviewing for AI infrastructure roles.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Calculating annualised revenue run rate like a fintech analyst</h2>
+  <p class="src">Based on: <a href="#story-6">Ramp raises $3bn at $78bn valuation to expand AI finance tools</a></p>
+  <p style="margin:0">Fintech startups like Ramp are often valued partly on their revenue run rate — a quick way to estimate yearly revenue from recent monthly performance. Here&#39;s a simple Python script that calculates month-over-month growth and annualised run rate from a dictionary of monthly revenue figures.</p>
+  <pre><code>monthly_revenue = {
+    &#34;Jan&#34;: 120_000, &#34;Feb&#34;: 128_000, &#34;Mar&#34;: 135_000,
+    &#34;Apr&#34;: 142_000, &#34;May&#34;: 150_000, &#34;Jun&#34;: 158_000
+}
+
+def month_over_month_growth(revenues):
+    months = list(revenues.keys())
+    growth = {}
+    for i in range(1, len(months)):
+        prev, curr = revenues[months[i-1]], revenues[months[i]]
+        growth[months[i]] = (curr - prev) / prev * 100
+    return growth
+
+def annualised_run_rate(latest_month_revenue):
+    return latest_month_revenue * 12
+
+growth_rates = month_over_month_growth(monthly_revenue)
+latest_month = list(monthly_revenue.keys())[-1]
+arr = annualised_run_rate(monthly_revenue[latest_month])
+
+for month, rate in growth_rates.items():
+    print(f&#34;{month}: {rate:.1f}% growth&#34;)
+
+print(f&#34;\nAnnualised run rate based on {latest_month}: ${arr:,.0f}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>monthly_revenue is a dictionary mapping each month to its revenue in dollars — dictionaries store data as key-value pairs, like a mini spreadsheet.</li><li>month_over_month_growth loops through the months, comparing each month&#39;s revenue to the previous one, and calculates the percentage change using (curr - prev) / prev * 100.</li><li>annualised_run_rate takes the most recent month&#39;s revenue and multiplies by 12, giving a simple estimate of yearly revenue if that month&#39;s pace continued.</li><li>The final print statements show growth for each month and the projected annualised run rate, which is the kind of number investors look at when assessing a company&#39;s trajectory before a funding round.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Add a &#39;Jul&#39; entry to monthly_revenue with a lower number than June, then rerun the script — notice how a single bad month changes both the growth rate and the annualised run rate dramatically, showing why run rate projections can be misleading.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a Senate committee staffer role, preparing briefing notes after Lutnick&#39;s testimony. A colleague argues that a private company&#39;s internal &#39;no-sell list&#39; is basically the same as the government&#39;s export blacklist.</p>
+    <p class="ask">What is the key difference between a company&#39;s private &#39;no-sell list&#39; and the US government&#39;s public entity list?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>There is no real difference; both carry the same legal force</span></button></li><li><button type="button" data-i="1"><b>B</b><span>The entity list is public and legally binds every US supplier, while a private no-sell list only applies to one company&#39;s own decisions</span></button></li><li><button type="button" data-i="2"><b>C</b><span>The no-sell list applies to more countries than the entity list</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The entity list only affects software, not hardware like chips</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Senators specifically rejected Lutnick&#39;s claim that the two were equivalent, pointing out that the entity list is public and binds all US suppliers by law, while a private no-sell list is just one company&#39;s internal choice and has no legal force over others. The &#39;no real difference&#39; option is the tempting wrong answer because it echoes Lutnick&#39;s own argument, which lawmakers dismissed.</p>
+        <div class="chips"><span>Entity list</span><span>Export controls</span><span>Diversion risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">Your team at a bank is debating whether to let a new AI agent automatically approve small customer payments without any human review, to speed up service.</p>
+    <p class="ask">Based on how HSBC approached AI agents and bank accounts, what is the most important safeguard to consider before granting an AI agent this level of access?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Making the AI agent&#39;s code open-source so anyone can review it</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Requiring human-in-the-loop approval or strict conditions before the agent can act on real accounts</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Simply increasing the AI model&#39;s context window so it remembers more customer history</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Replacing human customer service staff entirely once the agent works for a week</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> HSBC&#39;s decision to restrict AI agent access and set conditions reflects the industry&#39;s broader caution: without human review or clear limits, an autonomous agent acting on real accounts creates serious fraud and liability risks. Expanding the context window is a red herring — it affects how much information a model can process, not whether its actions are safely supervised.</p>
+        <div class="chips"><span>AI agent</span><span>Human-in-the-loop</span><span>Fraud risk</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">You&#39;re a junior analyst reviewing TeraWulf&#39;s $5.3 billion bond, where Anthropic has agreed to help cover interest payments, before making a recommendation to your manager.</p>
+    <p class="ask">Why might Anthropic&#39;s involvement make this bond more attractive to investors, despite being a form of AI-related debt?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It guarantees TeraWulf&#39;s stock price will never fall</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It effectively adds backing to the debt, reducing the risk that bondholders won&#39;t get paid</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It means the bond is no longer AI debt and carries no sector risk</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It eliminates the need for TeraWulf to build any data centres</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Anthropic helping to pay interest acts similarly to collateral or a guarantee, reassuring bondholders that payments are more likely to be made even if TeraWulf itself struggles — reducing credit risk. The bond is still AI-related debt and still carries sector risk; the backing just mitigates some of that risk, it doesn&#39;t erase it.</p>
+        <div class="chips"><span>AI debt</span><span>Collateral</span><span>Corporate bond</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">In a startup pitch meeting, a founder claims their company is worth $78 billion just like Ramp, citing six months of strong revenue growth as proof.</p>
+    <p class="ask">What should you point out as a limitation of using annualised revenue run rate alone to justify a high valuation?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Run rate projections assume recent performance continues, so a single unusually strong or weak month can distort the yearly estimate</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Run rate is only used by banks, never by startups</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Annualised run rate always underestimates true revenue</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Run rate calculations require an AI model to compute accurately</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> Run rate simply multiplies recent performance by 12, so it can be misleading if that period isn&#39;t representative — a point illustrated by how one bad or unusually strong month swings the projection. The other options misrepresent how run rate works or who uses it; it&#39;s a common tool across both startups and banks, and it doesn&#39;t systematically underestimate revenue.</p>
+        <div class="chips"><span>Annualised revenue run rate</span><span>Valuation</span><span>Month-over-month growth</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>AI agent<a href="#story-1">see story</a></dt><dd>This is software that can take multi-step actions on its own, such as searching the web, filling in a form or moving money, rather than just answering a question.</dd></div><div><dt>AI agent (reminder)<a href="#story-7">see story</a></dt><dd>Software that can take multi-step actions autonomously, such as researching, writing code or managing tasks without needing a human to click through each step.</dd></div><div><dt>AI debt (reminder)<a href="#story-5">see story</a></dt><dd>This refers to borrowing used specifically to fund AI infrastructure like data centres and chips, which has grown rapidly as AI companies race to expand capacity.</dd></div><div><dt>Capital expenditure (reminder)<a href="#story-3">see story</a></dt><dd>This is money spent on long-term assets like chips or data centres, as opposed to day-to-day running costs.</dd></div><div><dt>Chip leasing model (reminder)<a href="#story-3">see story</a></dt><dd>Instead of buying chips outright, a company can lease them over time, spreading out the cost like a long-term rental agreement rather than a single huge purchase.</dd></div><div><dt>Collateral (reminder)<a href="#story-5">see story</a></dt><dd>This is an asset or guarantee backing a loan, reducing risk for lenders; here, Anthropic&#39;s involvement acts similarly to reassure bondholders.</dd></div><div><dt>Conflict of interest<a href="#story-0">see story</a></dt><dd>This is when a person&#39;s personal or financial interests could improperly influence decisions they make in an official role, like a minister whose family firm benefits from a policy he oversees.</dd></div><div><dt>Corporate bond (reminder)<a href="#story-5">see story</a></dt><dd>A bond is essentially an IOU — a company borrows money from investors and promises to pay it back with interest over time.</dd></div><div><dt>Custom silicon (reminder)<a href="#story-2">see story</a></dt><dd>This refers to chips designed specifically for one company&#39;s needs rather than bought off the shelf — Huawei builds its own AI chips rather than relying on Nvidia or other outside suppliers.</dd></div><div><dt>Cybersecurity spending (reminder)<a href="#story-4">see story</a></dt><dd>This is money businesses invest in protecting their systems from attacks, which tends to rise sharply after high-profile breaches.</dd></div><div><dt>Data breach (reminder)<a href="#story-4">see story</a></dt><dd>This is an incident where unauthorised people gain access to private information, such as customer records held by a bank.</dd></div><div><dt>Diversion risk (reminder)<a href="#story-0">see story</a></dt><dd>This is the risk that goods sold legally to one buyer secretly end up with a banned buyer instead — here, chips meant for approved customers allegedly reaching China.</dd></div><div><dt>Entity list<a href="#story-0">see story</a></dt><dd>This is the US government&#39;s public blacklist of companies barred from receiving American exports like advanced chips. It&#39;s different from a company&#39;s private decision not to sell to someone, because it legally binds every US supplier, not just one firm.</dd></div><div><dt>Export controls (reminder)<a href="#story-2">see story</a></dt><dd>US rules restricting the sale of advanced chips to China have pushed companies like Huawei to develop their own domestic alternatives instead.</dd></div><div><dt>Fraud risk<a href="#story-1">see story</a></dt><dd>This is the danger that a system is manipulated to carry out a harmful or unauthorised action, such as a scammer tricking an AI agent into transferring money to the wrong account.</dd></div><div><dt>Funding round (reminder)<a href="#story-6">see story</a></dt><dd>This is when a company raises money from investors in exchange for equity, with each round typically priced at a new, often higher, valuation.</dd></div><div><dt>Human-in-the-loop (reminder)<a href="#story-1">see story</a></dt><dd>This means a person must review or approve an AI&#39;s action before it takes effect — like requiring a manager&#39;s sign-off before a payment goes through.</dd></div><div><dt>Memory shortage<a href="#story-2">see story</a></dt><dd>AI chips need fast memory chips alongside them to store and retrieve data; when demand for this memory outstrips supply, it can bottleneck even well-funded chip production plans.</dd></div><div><dt>Multi-agent orchestration<a href="#story-7">see story</a></dt><dd>This is the challenge of coordinating several AI agents so they work together effectively instead of duplicating effort or working against each other, similar to managing a team of employees.</dd></div><div><dt>Neocloud (reminder)<a href="#story-3">see story</a></dt><dd>These are newer cloud computing providers built specifically to rent out AI chip capacity, rather than offering general-purpose cloud services.</dd></div><div><dt>Regulatory probe (reminder)<a href="#story-4">see story</a></dt><dd>This is a formal investigation by an authority such as a financial regulator, often leading to penalties or forced changes if wrongdoing is found.</dd></div><div><dt>Valuation (reminder)<a href="#story-7">see story</a></dt><dd>The estimated worth of a company based on what investors are willing to pay for a stake in it.</dd></div><div><dt>Vertical AI (reminder)<a href="#story-6">see story</a></dt><dd>This means AI built specifically for one industry&#39;s needs — like finance or healthcare — rather than a general assistant that does everything.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-18.html" aria-current="page">2026-12-18</a></li><li><a href="../archive/2026-12-17.html">2026-12-17</a></li><li><a href="../archive/2026-12-16.html">2026-12-16</a></li><li><a href="../archive/2026-12-15.html">2026-12-15</a></li><li><a href="../archive/2026-12-14.html">2026-12-14</a></li><li><a href="../archive/2026-12-13.html">2026-12-13</a></li><li><a href="../archive/2026-12-12.html">2026-12-12</a></li><li><a href="../archive/2026-12-11.html">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li><li><a href="../archive/2026-11-19.html">2026-11-19</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
