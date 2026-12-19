@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Saturday 19 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Saturday 19 December 2026 · 13 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>A senior Google DeepMind researcher has publicly quit, warning that rushing out AI without enough safety work risks an &#39;AI Chernobyl&#39;.</li><li>Micron&#39;s results show the memory chip shortage feeding the AI boom is nowhere near over, even as investors fret about what happens after the current supercycle.</li><li>Stripe has bought AI routing start-up OpenRouter for $7.5 billion, showing how much money is flowing into the plumbing that connects apps to AI models.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">DeepMind researcher Neel Nanda resigns, warns of &#39;AI Chernobyl&#39;</a></li><li><a href="#story-1">Micron&#39;s revenue quadruples as AI memory shortage keeps prices soaring</a></li><li><a href="#story-2">Nvidia pushes cloud providers to police chip smuggling to China</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Block to pay $964m over Cash App money-laundering failures</a></li><li><a href="#story-4">FCA fines Equifax £781,000 over overseas data access failures</a></li><li><a href="#story-5">JPMorgan and Bank of America back $21bn US chip project</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">Stripe buys AI routing start-up OpenRouter for $7.5bn</a></li><li><a href="#story-7">Palo Alto Networks to buy security start-up Clutch for AI identity risks</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>DeepMind researcher Neel Nanda resigns, warns of &#39;AI Chernobyl&#39;</h3>
+    <p class="standfirst">A leading AI safety researcher has walked away from Google DeepMind, saying the industry is moving too fast to catch its own mistakes.</p>
+    <div class="body"><p>Neel Nanda, a research scientist at Google DeepMind known for his work on understanding how AI models actually think, has resigned publicly, saying the pace of AI development has become reckless. He compared the risk to the 1986 Chernobyl nuclear disaster, where corner-cutting and a rush to meet targets led to catastrophe.</p><p>Nanda reportedly argued that labs, including his own former employer, are releasing increasingly powerful systems faster than they, or regulators, can properly test them for dangerous failures. He is calling for a deliberate slowdown so that safety research can catch up with capability.</p><p>Details of what prompted the resignation, and what Nanda plans to do next, remain limited to a handful of reports. But his departure adds a prominent voice to a small but growing list of AI insiders publicly breaking ranks with their employers over safety concerns.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPUDlLeE5pcXFvZ0NlbzB6NFBVVXhLRGlhTWs4Nl9VS0xKSHktdzgyS0pNRkNCb01ZVjJnT3Y3NTBDejdZemF2MERicy0tRXlUb1RwV1c1MmE2a1RsdXRNNGxBdXppenUwbjlhUWNVLXVpMS1ZaWpkMDJPaVFBekk3ZWF2UGZGNlBZazFhQVJYVlItZw?oc=5" target="_blank" rel="noopener">The Guardian</a> · <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPbEtsckdLV2pFLUpjaXJFYkg2VUVuS0liUVNCMUtjSWdUTHVwMWRjNENIZHlDZDA5emR4dU44SUlBNVcwUG8yWjB5bXFaeDBZdEw1N2hzcFRtNFFZX0RraVJyN2dFVmZZXzlPd2ZNYzRKYWZaQThDNldLNGY4cFhFeEtZOXpIY01oeXNjcHlMUE9rUVlJRjVvVVJXNXZXbHMxQzZMMzRnZUF4ZExOczZMeE15b0ExRUxRSGtvMFFCS1FhYk5nUmhENks4TDlSSDQ5Vnc?oc=5" target="_blank" rel="noopener">NDTV</a> · <a href="https://news.google.com/rss/articles/CBMijwJBVV95cUxPQWNxZ0VOTkNXeTRXWHFlbTc1Ni11NFJxWnpZcXY4V0JaZFE5QWV6cTMxQzEyX3llT0ozcUR0cDBialpYYXREZjJaRl9FSDZSVlFlZ2N2TERvWW4xcUJjaDJPY2E0cmthR3JnT3VmdkdqSWNESWJYaTZnOVktN2RxVUt4WFJXRkFoaXlNX3RUS256STJzcmhoME8yaEFnVUdxdFVDOXgyQTQ0TDZDeEJ4UU85NVBweEpCRVhZVjFTMkFqZ2hna3doWm9LVk1PNGZqSGpMbFVqM05hRjVCX2doaTN4b1J3QXZUc252NUNWZmFQUmlpYkZVODBBWU9yamQtbUo3TnhEVzhIdldKaXhB0gGUAkFVX3lxTE9nX1I3czZmTFBoTEh2Y1NFcDdJRnlWcDZzci1nQ1BaSnNFQmEtM2FjNG1nY1pVWmdOaXM2M0hrZ2dpQVFaZ3gtS3p5SXZmdWNseFFEc2NMZm9rRDhJNTVOb2dFd2J0b0I4d0pnVk8xanctX2h2UHF5OUdaclFkVU9iT0todjQ1STFIVWlyT0pTa1Z2bUFxcTRURU10U3hCVlk1bkF4UVY4QklVeEU4TDZxdXdUcnVXd0tidjdDelFFc20xbVNOV2prd0trenp2dmV2TDlmdXFUTDRFWV9OZmUxZHdQOGVsUkM3SS1WTUpzakRITHJzc0hHeEhtTVFCME5zRV9Jc1ZfTGRZSzh2dVBjRW04Yg?oc=5" target="_blank" rel="noopener">Livemint</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Interpretability (reminder)</dt><dd>This is the effort to understand what is actually happening inside an AI model when it produces an answer, rather than treating it as a mysterious black box.</dd></div><div><dt>AI alignment (reminder)</dt><dd>Alignment means making sure an AI system&#39;s goals and behaviour actually match what humans intend, rather than technically following instructions in harmful ways.</dd></div><div><dt>Existential risk (reminder)</dt><dd>This refers to the far-end worry that sufficiently advanced AI could cause catastrophic, irreversible harm to humanity, not just everyday mistakes.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>High-profile resignations like this keep safety and governance roles in demand at AI labs, and it&#39;s a good example to raise in interviews when asked how you&#39;d weigh speed against risk.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Micron&#39;s revenue quadruples as AI memory shortage keeps prices soaring</h3>
+    <p class="standfirst">Micron beat earnings forecasts and predicted another year of booming demand, but investors sent the stock lower anyway.</p>
+    <div class="body"><p>Micron, one of only three companies in the world making DRAM memory chips at scale, reported revenue of $63.61 billion for its fiscal first quarter, more than four times what it made a year earlier. Earnings per share came in at $39.93, ahead of analyst expectations, and net income soared to $47.2 billion from $5.24 billion the previous year.</p><p>The surge is being driven by demand for high-bandwidth memory, or HBM, the advanced memory stacked together to feed data-hungry AI chips. Gross margin, the share of revenue left after direct production costs, jumped to 86.7% from 56% a year ago as supply has struggled to keep up. Micron&#39;s CEO said conditions are likely to stay tight through 2027 and 2028, with customers locking in long-term contracts through 2031.</p><p>Despite the strong numbers, Micron shares fell more than 5% after hours, reflecting investor nervousness about what happens once this memory supercycle cools, and some softness in consumer devices. The company is ploughing money into new factories in Idaho and New York, worth over $150 billion combined, while rivals SK Hynix and Samsung race to expand in South Korea. Memory has a history of boom-and-bust cycles; three years ago a glut cut Micron&#39;s revenue in half and cost thousands of jobs, so markets are watching closely for signs this one could turn the same way.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html" target="_blank" rel="noopener">Tech</a> · <a href="https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html" target="_blank" rel="noopener">Tech</a> · <a href="https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html" target="_blank" rel="noopener">Tech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>High-bandwidth memory (HBM)</dt><dd>HBM is a type of memory chip stacked in layers to move data faster, which is essential for training and running today&#39;s AI models, and is in short supply.</dd></div><div><dt>Gross margin</dt><dd>Gross margin is the percentage of sales left after subtracting the direct cost of making a product; if a chip costs $10 to make and sells for $75, gross margin is roughly 87%.</dd></div><div><dt>Memory supercycle</dt><dd>A supercycle is an extended period where demand for a product, here AI memory chips, massively outstrips supply, driving prices and profits sharply higher for longer than usual.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Hardware supply chains are as important to the AI story as the models themselves, so understanding chip economics is useful shorthand in finance interviews when asked to explain what&#39;s actually driving AI stock valuations.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Nvidia pushes cloud providers to police chip smuggling to China</h3>
+    <p class="standfirst">Nvidia is now asking data centre operators to vet their own customers&#39; customers after admitting some of its chips reached China illegally.</p>
+    <div class="body"><p>Nvidia has begun requiring AI cloud providers, known as neoclouds, to report suspected breaches of US export controls and to vet companies several layers down their own supply chain, according to compliance documents seen by CNBC. The move follows new US rules introduced on 19 November that crack down on Chinese firms remotely renting access to advanced AI chips hosted overseas.</p><p>CEO Jensen Huang had previously told the US Senate it was &#39;nearly impossible&#39; to track where chips end up once they leave Nvidia&#39;s hands, as they pass through server makers and cloud providers before reaching end users. He has since acknowledged some chips were diverted to China, saying the leak happened &#39;somewhere down the road from our customer&#39;s customer&#39;s customer&#39;, rather than directly from Nvidia.</p><p>The extra checks mean longer approval times: one chip reseller told CNBC the process for a small cluster of chips has stretched from eight months to a year. Some Nvidia chips originally destined for overseas data centres serving Chinese clients have reportedly been pulled back onto the market as sellers prioritise US buyers instead, showing how compliance costs are starting to reshape where AI computing power actually flows.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html" target="_blank" rel="noopener">Tech</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Neocloud (reminder)</dt><dd>A neocloud is a newer company that rents out AI computing power, built mainly around the latest chips rather than traditional broad cloud services.</dd></div><div><dt>Diversion risk (reminder)</dt><dd>Diversion risk is the danger that restricted technology, like advanced chips, ends up in the hands of a banned buyer despite rules meant to stop it.</dd></div><div><dt>Know Your Customer (KYC)</dt><dd>KYC is the process of verifying who you are actually doing business with, similar to a bank checking your ID before opening an account, now being demanded further down the AI chip supply chain.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Export control compliance is becoming a real job function inside chip and cloud companies, creating openings for people who understand both technology and regulation, which is a useful niche to mention if you&#39;re early in your career.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Block to pay $964m over Cash App money-laundering failures</h3>
+    <p class="standfirst">Block has settled with the US Department of Justice after admitting its Cash App service failed to spot illegal transactions for years.</p>
+    <div class="body"><p>Payments company Block has agreed to pay $964 million to settle allegations that its Cash App service willfully broke the Bank Secrecy Act, a US law requiring financial firms to monitor for money laundering. The Department of Justice accused Cash App of running an anti-money laundering programme that was not effective enough to catch suspicious activity.</p><p>Details of exactly how the failures occurred have not been fully disclosed beyond the settlement figure, but the size of the penalty signals how seriously US regulators are treating compliance gaps at fast-growing fintech apps that now move billions of dollars for ordinary consumers.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.finextra.com/newsarticle/48917/block-agrees-964m-settlement-over-cash-app-aml-failures?utm_medium=rssfinextra&amp;utm_source=finextrafeed" target="_blank" rel="noopener">Finextra Research Headlines</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Anti-money laundering (AML)</dt><dd>AML rules require banks and payment firms to watch for and report transactions that look like they&#39;re disguising the source of illegally obtained money.</dd></div><div><dt>Bank Secrecy Act</dt><dd>This is the main US law requiring financial institutions to keep records and file reports that help authorities detect money laundering and fraud.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Fintech compliance is a growing career path as regulators crack down on consumer payment apps, and this case is a reminder that scale and growth don&#39;t exempt firms from basic financial crime controls.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>FCA fines Equifax £781,000 over overseas data access failures</h3>
+    <p class="standfirst">Britain&#39;s financial regulator has penalised the credit reference agency for letting an unregulated foreign firm access UK consumers&#39; credit data.</p>
+    <div class="body"><p>The Financial Conduct Authority has fined Equifax £781,000 after finding the credit reference agency gave an unregulated overseas firm access to UK consumers&#39; credit files, including data linked to car finance. The regulator said this breached rules designed to protect sensitive financial information from being handled outside proper oversight.</p><p>The fine adds Equifax to a growing list of firms penalised by the FCA over how consumer credit data is stored, shared and protected, at a time when regulators across the industry are tightening scrutiny of car finance and lending practices more broadly.</p></div>
+    
+    <p class="src">Sources: <a href="https://www.finextra.com/newsarticle/48918/fca-fines-equifax-for-failing-to-protect-consumer-credit-data?utm_medium=rssfinextra&amp;utm_source=finextrafeed" target="_blank" rel="noopener">Finextra Research Headlines</a> · <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxONDhZSXdTSk5PM1hYdWxPRzVFNUNrRzlyMUJJN2dXTndsVmRRREdVbmlLUXM5VDViOWpZUk4yQldrTk1SMlVqWm52LW43LXNSQWJzU1NBbmhCaEI1Sjlyd2VIWXZhZzZqQXE0OXc2a0dCZHhsbS1yZTEzN1JObFFwa1h2LTVrYS04dVZmRzZtaG1hTlBYcWpDZ0tpREpMd2paZmxpck0wVQ?oc=5" target="_blank" rel="noopener">FF News</a> · <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc3I1a1RUTUJIZ3ByT1ZqZ2VucHF4dDVYV3hqRXhBME9YS3V1N2J2eEdseFZmZWwyWGJXRkVQemQyOGpMQmRVVTJFZkc1X3l1c3UzQWU3bnNGWEc5Q1ZhOFBwaE50MUpzQURlZ2o0MllldlhMbzdGZTBwT05NeTVrODV1X2tBUnVla0dHR3lZdER5YUdwT1F0dElpQm9tSTQtQmtZei1pNW9aa0nSAVZBVV95cUxPVzZJX2xtdEZzYm93UkZDa3pYX0h0Q2RLT1dOY2dQS1FRQ0dMVDlOWS1CMTVqaDNycjBCa0J6VHZ0RGlDQTI2dU9JNEtsa0lDS0tzaG5adw?oc=5" target="_blank" rel="noopener">Law360</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Financial Conduct Authority (FCA) (reminder)</dt><dd>The FCA is the UK regulator that oversees financial firms, from banks to credit agencies, to protect consumers and keep markets fair.</dd></div><div><dt>Regulatory perimeter (reminder)</dt><dd>This is the boundary of which firms and activities a regulator actually has authority over; sending data to a firm outside that boundary can mean losing proper oversight.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Data protection failures at credit agencies directly affect consumers&#39; ability to get loans and mortgages, making data governance a core skill for anyone working in retail banking or fintech risk teams.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>JPMorgan and Bank of America back $21bn US chip project</h3>
+    <p class="standfirst">Two of Wall Street&#39;s biggest banks are financing a major US semiconductor investment amid the global chip boom.</p>
+    <div class="body"><p>JPMorgan and Bank of America are supporting a $21 billion chip manufacturing project in the United States, according to reports, as banks increasingly bankroll the infrastructure behind the AI boom. Few details beyond the headline figure and backers have been confirmed so far.</p><p>The deal underscores how deeply mainstream banks are now embedded in financing the physical build-out of AI, from chip fabs to data centres, alongside their traditional lending business.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQcm5pYmZPclVNSTg0aU5VcU9DazFmX0dnNTNlaTNGdWxoNVg1QUlfNkFsYS1lenhJVXNZR2FOT2JmTGowZE5vQUR0TG54QlJvZkh2WVhCRm1xTGhuejFhNXhraFFRSUFyaU4yRWU4aXNNZ2RTbTNxV1YtM3hmN1J3OVdtWnRDY0pEbVN1VW5Jb1JwOUwzaHNiemJUYk9GTEdhbUcxQUgzY2JzeWNTaE5GMGdCVU1qYmlGUDUyaU53?oc=5" target="_blank" rel="noopener">logos-pres</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Underwriting bank (reminder)</dt><dd>An underwriting bank arranges and often guarantees financing for a large deal, taking on risk in exchange for fees.</dd></div><div><dt>Capital expenditure (reminder)</dt><dd>Capital expenditure is money spent on long-term assets like factories or equipment, as opposed to day-to-day running costs.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Big banks financing chip plants shows how AI&#39;s hardware needs are creating new corporate lending opportunities, a trend worth knowing if you&#39;re aiming for a career in corporate or project finance.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Stripe buys AI routing start-up OpenRouter for $7.5bn</h3>
+    <p class="standfirst">Payments giant Stripe has acquired the AI infrastructure platform just months after a venture firm made a contrarian bet on it.</p>
+    <div class="body"><p>Stripe has acquired OpenRouter, a platform that routes requests between different AI models, in a deal reportedly worth $7.5 billion. OpenRouter lets developers send a single request and have it automatically directed to whichever AI model suits the task and budget, rather than integrating with each model provider separately.</p><p>The acquisition comes only months after venture firm CapitalG led a $113 million investment in OpenRouter, a bet its partner Mo Jomaa described as contrarian at the time. The swift jump in valuation highlights how quickly money is moving into the infrastructure layer that connects everyday apps to AI models, not just the models themselves.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNa18zZlFMQzNvd0tDaVNfZ3pyNzJDa0RDOTdGNmp1eUdsUmdiLW1idDcyYkZEamoyeXpFUkU1Y081QlQ1bU1QS2tKTWM0TVNvTENycENLNVpWRFR5MVNEYnJnUXhPUXZXUzBIU3FIUlV1TFF6OWRzb0pIWU83YU9Ja3pvRWVCUDFGN3JzejlzSUJ1WTNJVG5KTFVtYjQ?oc=5" target="_blank" rel="noopener">FF News</a> · <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbHRSbXNYeUxnak80dmdqNjlOdmRsMmRaTW5nSTVDVDdXMTluSU5tRG1sSHZUNkNOTEFVVDFtemZlN01MTUVmcmxfaGRHd2dJdC02MXVsZ1pZNV9pR1E1RHhhbzlpNllLNHdBV1YyWUZZX2dFTExaUU8xTE9pUWx3MXBmUThjVzA0SnhlZFpJckZvY2dFa3FEMC1ZS2xIVVVTd0FBRjRQT2E?oc=5" target="_blank" rel="noopener">Fortune</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>LLM routing</dt><dd>Routing means automatically choosing which AI model handles a given request, for example sending a simple question to a cheap, fast model and a complex one to a more expensive, powerful model.</dd></div><div><dt>Valuation (reminder)</dt><dd>Valuation is what a company is judged to be worth; here it leapt from roughly $113 million in a funding round to $7.5 billion in an acquisition within months.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>The deal shows that owning the &#39;plumbing&#39; connecting apps to AI models can be as valuable as owning the models themselves, a useful point to make in interviews about where value sits in the AI stack.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Palo Alto Networks to buy security start-up Clutch for AI identity risks</h3>
+    <p class="standfirst">The cybersecurity giant is acquiring Clutch Security to help manage the identity risks created by autonomous AI agents.</p>
+    <div class="body"><p>Palo Alto Networks has agreed to acquire Clutch Security, a start-up focused on managing machine and AI identities, as companies grapple with the security risks of deploying autonomous AI agents across their systems. Shares in Palo Alto Networks rose following news of the deal.</p><p>Full financial terms have not been disclosed, but the acquisition fits a wider pattern of established cybersecurity firms buying smaller specialists to address new risks created by AI systems that can act on their own, often with access to sensitive company data and tools.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQRkdJbDZ2Z3VSdm9MSUxlamlBVHNDaGxwMU81bDVLNnFPcDNMeEpDMUZSSy02QlI1bWduSXRBbGdQVWdVeThpNy0zakNTTXl3b3MzSGRiMmp6TmRSS3IzdW9YTk13UGNic1M1SEFNYTVDUjkwYjZ3SFdIUGZVU2dKaExfckxLQzd0YnpiMnIxSkFwS0N3dVI0Mg?oc=5" target="_blank" rel="noopener">Yahoo Finance</a> · <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE45TEVoRGRUdy1Xd1pfV0ZsRlFGWVBuanctU09ZVU1HNl9ybHFINHVfZXVvMExaVEx0OHZaSTdocW5Na3NpTlVFSFVyQzc3MnNPaFBCY3U3LUNKTFR5andSa2ln?oc=5" target="_blank" rel="noopener">재경일보</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Identity and access management (IAM)</dt><dd>IAM covers the systems that control who, or what, is allowed to access which accounts, files or tools inside a company, now extended to cover AI agents as well as humans.</dd></div><div><dt>AI agent (reminder)</dt><dd>An AI agent is a system that can take multiple steps and use tools on its own to complete a task, rather than just answering a single question.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>As companies give AI agents real access to systems and data, demand is growing for security specialists who understand both cybersecurity and how AI agents actually operate.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Picking the cheapest AI model like an LLM router</h2>
+  <p class="src">Based on: <a href="#story-6">Stripe buys AI routing start-up OpenRouter for $7.5bn</a></p>
+  <p style="margin:0">Stripe just paid billions for OpenRouter, a platform that automatically sends each request to the cheapest suitable AI model. Here&#39;s a tiny simplified version of that idea using a fake list of models and prices.</p>
+  <pre><code>import json
+
+# Fake &#34;API response&#34; listing available models and their prices
+# (dollars per 1,000 tokens), similar to what a router like OpenRouter returns
+models_response = &#39;&#39;&#39;
+[
+    {&#34;name&#34;: &#34;fast-mini&#34;, &#34;price_per_1k_tokens&#34;: 0.0002},
+    {&#34;name&#34;: &#34;balanced-7b&#34;, &#34;price_per_1k_tokens&#34;: 0.0012},
+    {&#34;name&#34;: &#34;frontier-xl&#34;, &#34;price_per_1k_tokens&#34;: 0.0150}
+]
+&#39;&#39;&#39;
+
+models = json.loads(models_response)
+
+prompt = &#34;Summarise today&#39;s fintech news in two sentences.&#34;
+# Rough rule of thumb: one token is about 4 characters of English text
+estimated_tokens = len(prompt) / 4
+
+print(f&#34;Prompt: {prompt}&#34;)
+print(f&#34;Estimated tokens: {estimated_tokens:.0f}\n&#34;)
+
+cheapest = min(models, key=lambda m: m[&#34;price_per_1k_tokens&#34;])
+
+for model in models:
+    cost = (estimated_tokens / 1000) * model[&#34;price_per_1k_tokens&#34;]
+    flag = &#34; &lt;- cheapest&#34; if model is cheapest else &#34;&#34;
+    print(f&#34;{model[&#39;name&#39;]:12} cost: ${cost:.6f}{flag}&#34;)</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>json.loads(models_response) turns the fake JSON text into a Python list of dictionaries, just like parsing a real API response.</li><li>estimated_tokens = len(prompt) / 4 gives a rough token count using the common rule that one token is about four characters of English text.</li><li>The for loop calculates the cost of running this prompt on each model, by converting the token count into thousands and multiplying by that model&#39;s price per 1,000 tokens.</li><li>min(models, key=lambda m: m[&#34;price_per_1k_tokens&#34;]) finds the cheapest model, exactly the kind of decision a router like OpenRouter automates for every request.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Add a fourth model to the list with your own price, then change the prompt to a much longer paragraph and see how the cost gap between the cheapest and most expensive model grows.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">You&#39;re in a technical interview and the interviewer asks you to explain why Micron&#39;s profits are soaring even though it hasn&#39;t launched any new consumer product.</p>
+    <p class="ask">What is the best explanation for Micron&#39;s surging revenue and margins?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Micron switched entirely from memory chips to AI software products</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Demand for high-bandwidth memory used in AI servers is outstripping supply, pushing up prices and margins</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Micron cut all research spending to boost short-term profit</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Government subsidies alone are responsible for the profit increase</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Micron&#39;s results were driven by tight supply of HBM memory for AI chips, which pushed prices and gross margins sharply higher. The other options either misdescribe Micron&#39;s business or invent causes not supported by the story.</p>
+        <div class="chips"><span>High-bandwidth memory (HBM)</span><span>Memory supercycle</span><span>Gross margin</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">Your team at a startup is deciding how to handle AI costs as usage grows, and someone suggests always using the most powerful, expensive model for every request.</p>
+    <p class="ask">Based on how AI routing platforms like OpenRouter work, what is the smarter approach?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Always use the most expensive model to guarantee the best possible answer every time</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Route simple requests to cheaper models and reserve expensive, powerful models for complex tasks, based on estimated token cost</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Only use the cheapest model regardless of task complexity to minimise all costs</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Avoid counting tokens since pricing is unrelated to request length</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Routing matches task difficulty to model cost, which is exactly the value proposition that made OpenRouter worth billions to Stripe. Always picking the priciest or cheapest option ignores the trade-off between quality and cost that routing is designed to solve.</p>
+        <div class="chips"><span>LLM routing</span><span>Tokens</span><span>Valuation (reminder)</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">You&#39;ve just joined a bank&#39;s compliance team and are reviewing why a payments company was fined almost $1 billion by US regulators.</p>
+    <p class="ask">Which failure most directly explains the Department of Justice&#39;s settlement with Block over Cash App?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Cash App charged customers excessive transaction fees</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Cash App&#39;s anti-money laundering programme failed to detect and report suspicious transactions as required by the Bank Secrecy Act</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Cash App leaked customer passwords in a data breach</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Cash App was found to have an illegal monopoly over mobile payments</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The settlement specifically concerned Cash App&#39;s AML programme failing to meet Bank Secrecy Act requirements, not fees, data breaches or monopoly concerns, which are different categories of regulatory risk.</p>
+        <div class="chips"><span>Anti-money laundering (AML)</span><span>Bank Secrecy Act</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">You&#39;re advising a neocloud operator who wants to know what new obligations they face after Nvidia&#39;s latest compliance update.</p>
+    <p class="ask">What has Nvidia started requiring of AI cloud providers to address concerns about chip smuggling to China?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Providers must stop selling any computing power internationally</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Providers must report suspected export control violations and vet customers further down their own supply chain</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Providers must lower prices to compete with Chinese chipmakers</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Providers must switch entirely to chips made outside the United States</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> Nvidia&#39;s new compliance documents ask neoclouds to actively report suspected violations and check customers beyond their direct buyers, addressing diversion risk highlighted in Senate testimony. The other options describe actions not mentioned in the reporting.</p>
+        <div class="chips"><span>Neocloud (reminder)</span><span>Diversion risk (reminder)</span><span>Know Your Customer (KYC)</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>AI agent (reminder)<a href="#story-7">see story</a></dt><dd>An AI agent is a system that can take multiple steps and use tools on its own to complete a task, rather than just answering a single question.</dd></div><div><dt>AI alignment (reminder)<a href="#story-0">see story</a></dt><dd>Alignment means making sure an AI system&#39;s goals and behaviour actually match what humans intend, rather than technically following instructions in harmful ways.</dd></div><div><dt>Anti-money laundering (AML)<a href="#story-3">see story</a></dt><dd>AML rules require banks and payment firms to watch for and report transactions that look like they&#39;re disguising the source of illegally obtained money.</dd></div><div><dt>Bank Secrecy Act<a href="#story-3">see story</a></dt><dd>This is the main US law requiring financial institutions to keep records and file reports that help authorities detect money laundering and fraud.</dd></div><div><dt>Capital expenditure (reminder)<a href="#story-5">see story</a></dt><dd>Capital expenditure is money spent on long-term assets like factories or equipment, as opposed to day-to-day running costs.</dd></div><div><dt>Diversion risk (reminder)<a href="#story-2">see story</a></dt><dd>Diversion risk is the danger that restricted technology, like advanced chips, ends up in the hands of a banned buyer despite rules meant to stop it.</dd></div><div><dt>Existential risk (reminder)<a href="#story-0">see story</a></dt><dd>This refers to the far-end worry that sufficiently advanced AI could cause catastrophic, irreversible harm to humanity, not just everyday mistakes.</dd></div><div><dt>Financial Conduct Authority (FCA) (reminder)<a href="#story-4">see story</a></dt><dd>The FCA is the UK regulator that oversees financial firms, from banks to credit agencies, to protect consumers and keep markets fair.</dd></div><div><dt>Gross margin<a href="#story-1">see story</a></dt><dd>Gross margin is the percentage of sales left after subtracting the direct cost of making a product; if a chip costs $10 to make and sells for $75, gross margin is roughly 87%.</dd></div><div><dt>High-bandwidth memory (HBM)<a href="#story-1">see story</a></dt><dd>HBM is a type of memory chip stacked in layers to move data faster, which is essential for training and running today&#39;s AI models, and is in short supply.</dd></div><div><dt>Identity and access management (IAM)<a href="#story-7">see story</a></dt><dd>IAM covers the systems that control who, or what, is allowed to access which accounts, files or tools inside a company, now extended to cover AI agents as well as humans.</dd></div><div><dt>Interpretability (reminder)<a href="#story-0">see story</a></dt><dd>This is the effort to understand what is actually happening inside an AI model when it produces an answer, rather than treating it as a mysterious black box.</dd></div><div><dt>Know Your Customer (KYC)<a href="#story-2">see story</a></dt><dd>KYC is the process of verifying who you are actually doing business with, similar to a bank checking your ID before opening an account, now being demanded further down the AI chip supply chain.</dd></div><div><dt>LLM routing<a href="#story-6">see story</a></dt><dd>Routing means automatically choosing which AI model handles a given request, for example sending a simple question to a cheap, fast model and a complex one to a more expensive, powerful model.</dd></div><div><dt>Memory supercycle<a href="#story-1">see story</a></dt><dd>A supercycle is an extended period where demand for a product, here AI memory chips, massively outstrips supply, driving prices and profits sharply higher for longer than usual.</dd></div><div><dt>Neocloud (reminder)<a href="#story-2">see story</a></dt><dd>A neocloud is a newer company that rents out AI computing power, built mainly around the latest chips rather than traditional broad cloud services.</dd></div><div><dt>Regulatory perimeter (reminder)<a href="#story-4">see story</a></dt><dd>This is the boundary of which firms and activities a regulator actually has authority over; sending data to a firm outside that boundary can mean losing proper oversight.</dd></div><div><dt>Underwriting bank (reminder)<a href="#story-5">see story</a></dt><dd>An underwriting bank arranges and often guarantees financing for a large deal, taking on risk in exchange for fees.</dd></div><div><dt>Valuation (reminder)<a href="#story-6">see story</a></dt><dd>Valuation is what a company is judged to be worth; here it leapt from roughly $113 million in a funding round to $7.5 billion in an acquisition within months.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-19.html" aria-current="page">2026-12-19</a></li><li><a href="../archive/2026-12-18.html">2026-12-18</a></li><li><a href="../archive/2026-12-17.html">2026-12-17</a></li><li><a href="../archive/2026-12-16.html">2026-12-16</a></li><li><a href="../archive/2026-12-15.html">2026-12-15</a></li><li><a href="../archive/2026-12-14.html">2026-12-14</a></li><li><a href="../archive/2026-12-13.html">2026-12-13</a></li><li><a href="../archive/2026-12-12.html">2026-12-12</a></li><li><a href="../archive/2026-12-11.html">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li><li><a href="../archive/2026-11-25.html">2026-11-25</a></li><li><a href="../archive/2026-11-24.html">2026-11-24</a></li><li><a href="../archive/2026-11-23.html">2026-11-23</a></li><li><a href="../archive/2026-11-22.html">2026-11-22</a></li><li><a href="../archive/2026-11-21.html">2026-11-21</a></li><li><a href="../archive/2026-11-20.html">2026-11-20</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
