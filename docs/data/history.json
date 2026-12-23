@@ -1,64 +1,5 @@
 [
   {
-    "date": "2026-12-16",
-    "headlines": [
-      "Anthropic executive says humans can no longer keep pace with AI progress",
-      "New York Times signs AI licensing deal with Google",
-      "OpenAI pushes for new federal agency to oversee advanced AI",
-      "FCA scraps \u00a37.5bn motor finance redress scheme after criticism",
-      "Michael Burry reportedly shorts life insurer over AI data-centre debt exposure",
-      "Bank of America survey names AI corporate bonds as top credit risk",
-      "Goodfire raises $200m at $2.1bn valuation to make AI models understandable",
-      "Israeli AI security start-up Irregular raises $200m at $1.5bn valuation"
-    ],
-    "concepts": [
-      "Scaling laws",
-      "Recursive self-improvement",
-      "Existential risk",
-      "Training data",
-      "Data licensing",
-      "Fair use",
-      "Regulatory perimeter",
-      "Lobbying",
-      "Regulatory capture",
-      "Financial Conduct Authority (FCA)",
-      "Redress scheme",
-      "Consumer credit",
-      "Short selling",
-      "AI debt",
-      "Collateral",
-      "Corporate bond",
-      "Credit risk",
-      "Concentration risk",
-      "Interpretability",
-      "AI alignment",
-      "Series C",
-      "Red teaming",
-      "Funding round",
-      "Valuation"
-    ],
-    "links": [
-      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51TWFscjRZVVAxQlB0V1ZYTGZGRUZKbHROZFJ4VlVtVmZydWlJRmhFS0tFNUFneDdxaXZiWFJYRDdyanpYVE9kMUVkbG9hbjBQd3RJZVB5RVdFRVU?oc=5",
-      "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaGEyaTNwc09rbU1Bd0Q4NXFvV21RN001Q29iSXNqdmZwckFxVmxsQWpTdzhLZERDXzZKQkZDZjRfX1kzdFUyLUR4WnQ0VGRSQ1RMNF9mM3p3WHBDTWNUa2JkMEx5NXpQYWdkcnFMUHJfWVZPVzBOaUFOZUdRRFB5dFR5QU5PNXpCUi1JU2YzY3hHaVZWMGx3LTNKZ2tMdVh6S0Zr?oc=5",
-      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4zLTJyNWJvNldCNi0ydy1yQkV1S2VweXBSZVFuQ2thN3hMVndNNjh1SDdCekhIcEpGS3FZOUhVMEtfRllmWFhhcmpoYV9oSEVwd3E2d2pYVFpGX0U?oc=5",
-      "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-      "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWk8waWNmbU5SaUVDdkdnNWRqcHlSNkIwSDJ4T1EwNUhJV3ZNdEw2NVBSdUFMekE2WlNmRFlzV3BCeHdadjRhY0RJWVVCcEZEbnUtS3lFbEphNFpkOVA3WXA4b1k4S1RaQklQWEVMYzhwdjJYbEhDNThIdWM3eEJvNndveE9kR0gyenloWF9PYjN2dw?oc=5",
-      "https://news.google.com/rss/articles/CBMimwFBVV95cUxPODlrZF9hTHl0ZGJPSGVaR2lmaWZMU3U3OHpfZmcxdVRSbXFJLTMtQjNHLVM0dDlBTWRxUVFiQ0hGLThHX1pBS3k4UVBQcUNUX0x5cVZPUU9vcFg1VTlCczQ0c1VSR2FyMmxvOE9sZGNBSWs3TmJXM01BVWJDbHJ5Q2ozdHpQNkZ2MWlLYU5rS2dBZUdMSE8tSEZmaw?oc=5",
-      "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZlBBRnZKT0FnYndYemNWT0NnSWV5NHhGOWxjb291dXlNVXpmd0Y0TWNvWnBrS3lKUUlHMEx2MGZFNHMycExQb0JpSlI3NTl1OVRYRGZMSjB6WFhJMUFhXzBQTDlkd2Q2RjNwQ1FzTG1SRVA4X19qQ29QcFhVcVZpNjdNWVlzc3QySEdFbzZOQUnSAZABQVVfeXFMTW9tZms1cTdPa2VEbXBCUFpTNGdJY2dmLU4tdWw2bTJMWUdxcWlBWV9RX3Bub05lQjRjWWZBZ1dGWFBEZVVrLV96TjlKcF93ZzY1QlpCcVQwUXdITHVFQjFrUzQ4Q1dBT2pvUy01bnFvdW1UZmNlVWZYRk11VE83RWhTX2hmckVVS2NMcm9LU3U2?oc=5",
-      "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMzhlZHZ6clFrbmp1NW15WXlYOUlnTmtYZ1pFX2tGZ3hlUnRHSkF2X0dDaDZBWi1FMU1LLXFvMVEwQjdNVVpxQUhocHNWV0ZhOFFlbFk3R2lxbTJiY2V5a0c5MWVXNGstR29ERXZQbEpudjBDSEh2enQtdzEtUC1xcm03U2swWWU4ckJobGFySWJZSU92bEJKczlmYmVEZERVekVmWXZZLWtxcEdwb1RqNFRFaE4tM0E?oc=5",
-      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aN0MtNHNTMlJyaHdPQkVYSnNjVGpHaFVibjBueHpxZFVGN2NESFVZQjBoWG5nQnZZMkFhMDBUb3hXLTBuTk5xNWxuVThyZzlmaVE4T2RLMlNUc1U?oc=5",
-      "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaEVSRmtQQWlfY1ozdE9wd18yTl9VNklZeEdpdm84V0RCc3Faek93RWkxQzVHUDRoV2c1d2NxLW11WG1IX29uN24tT2lzQk80NlJwdDFuTC1kVjNWU0hWSkdqVXNsTVQ2a2JYZmtQcU51UEUtOFhHcVBTWlpWWTFkbDlrd1NDdGlIUDNKSXZoT2RvTHduSGthUm1aUHkwYUE2TkphSVo2cS03NWdoLTY1NzN5M09rUjNzTXRld1NvT0NXcWJkcmRR?oc=5",
-      "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZzRKQ0h1Y1ZmbUw0NVplRS1uZDNIejZRb3IxcmlIdFdfdHJnNFI3Q3ZMTEtvaU5Za24tZVRmeV92eEY0bkpSWURXRDNwdXBNZ21fS1N1QzZtZFZsSXJ3Q21aYlkybXE0QlR5TDJWTDVvVHlieEVhZ0VobWZUN1llUV80SWh6ZWJHeXBqZ3FRR0VpRTN3VjdTT21fS21sdjc4cElLR3JBeHRhZzJQbnc?oc=5",
-      "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ibmJsOGtMRHlqQkJyWVEwMzB1cDhUTDRsVDl0bUg2YnRGMV9LWGJhU0xsTHlQYXB6c3d1aGNqdUNnakl5cVNRT0dkeFVVY1ZLLXV5QWI2VlgxQQ?oc=5",
-      "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTjlRS2NmOGRRazRTZ243WUQ2QmQ2XzgySXlRQWZHYnFadzBuRXdnRzBHZTFlWHBCUmhJZFZXSzZGblVTNGpmVUxTeUFWMFZtQjRQbFkzSDBtdDIxYkNBWGJHWnVoUHNHRTZRY01DaFA0N04zYk82UEwybzJXVmR4eU1RclBzOElLVVJlM2ZMYlZSOVNrS21HT2pHalZTSllLWEp6NQ?oc=5",
-      "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
-      "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPb3kxbWdiQXM1bTRGQ291dGFqQkpPSEp3Vnl0ekVsM0FJQl9mVnkwWjdhcjBXdHBaeHc2aVV0dU1DYW16S2dmWWYwNTRXR0JQQUliaVlnYVZTejFpSXFDSlNsUXBrZExRd2pLOUllUFNHY2F4cHI4Mkc2OFI4Ynh6NzRYeEdJc1UxUmFPU3pFSG5TMGFqTlNLTnBnSXVDWjRZeFR2YmRLQkdCSTRWSi1wdGd2bDZoMDJ2RU9tT1dPTS1BX2o2aHlHYXAtdmN5XzVBVEpHX09ISXpFSHRyek9KM2pR?oc=5",
-      "https://news.google.com/rss/articles/CBMiYkFVX3lxTE95Z2Y0dFhUZXRvY0phNmJldTZ6Uk5LV2lqeWtBUnk3aXFzaXAyc0R0V004RVFJYVZuOWI5T05MVjdYcWNlbUtaN3VydVlkQi1ZNWNzVFJmZzZiSGo3YXpjT21n?oc=5",
-      "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5rX2RXdjZQT0piOUYyR0ZiTXNCdmtmdUY5eU1aVEljMGJyU3pESkY2X29CTkRWMEZXQkY3SUJLcGdBNWFXODVhR1U2cVhOZElIbXFEM1lWTnRVZ0VyZ042cFVQMlZmTHc?oc=5",
-      "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNGJzTVZMdldITEE2Vk9YTU04NHRrOFEwMHRGUFUwaXZQam5NSWhjSXl3VkJwWFJLRW85NXVvTWRtV183aUQ2N0tSV3kydkw1TV9mYUIwTnMxM0ZwZWYtY0dxdXd2T2dvWHhkT2Nrb2tSd3h4LU9EY05BVlZxRXBKWjZ0RUV4alk2MlBfR2xZM1RuTEZLaGQxYWJmQUJrWWpwWUdKY09B?oc=5"
-    ]
-  },
-  {
     "date": "2026-12-17",
     "headlines": [
       "Four US states sue OpenAI, Google and Anthropic over 'ultrahazardous' AI",
@@ -434,6 +375,61 @@
       "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZHhveG4wRVpZNkYwbEZiN0JuMGxvWjdZenM2cUVkREtVMXdKUzlFYVhiYkc1dWFaTU9JNGdhc29KQU9BS3dtbTNZd1dBYkdiYlZRbmhyMGR2SGYzeHFaNThCT1R1VE5lLWRCdEJRZU84N2pfckdHWTFXWHg5ZV9Oa1I4YnEzYUlNQXpIMVlDRWZHVWhIVlNmdlFudXB2WXdWU1lSMQ?oc=5",
       "https://news.google.com/rss/articles/CBMilwFBVV95cUxPT2Qwd1Q4LXp0M183TkpPX3BiSVVGQ1piblZQaHRWU0pqeWI2eVhwTlljYXM4cGY5NGstaGRVNjVvSUNRa3haSlZPVENlYjFoY3VyQjdoUTZ3eGVJUFhReEFwSG90X2VwRjdubF9WVVJ2ZEotczlLR0hSWThrSzlGVEJzREpTeXZGNGZwZFc5aVJocU5rU19n?oc=5",
       "https://news.google.com/rss/articles/CBMieEFVX3lxTFBJRmhNYXhmNUxWUzdvTk5MeWVHVGFoa3NUeUdWZkpJVlJsZTNnenVlcjdjY0psSXJFYnVUZ3hfeUV0ZWNqcHV6anRodDFYVjRRVnZhZzZFQjJzYkNNR3RYN0VHWEctU2tQOW83aHo4WFJSMHRtbFFTdA?oc=5"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "headlines": [
+      "MiniMax, Alibaba and Tencent Reportedly Plan 2027 Without Nvidia",
+      "Nvidia Pumped $70bn Into AI Firms in 2026, Backing 148 Funding Rounds",
+      "Nvidia's $5bn Intel Bet Raises Question of Who Wins China's AI Customers",
+      "Morgan Stanley Sees AI Infrastructure Financing Hitting $940bn in 2027",
+      "Insurers Warn AI Risks Are Getting Harder to Predict for 2027",
+      "Anthropic Shares Shed Nearly $250bn in Worst Two-Day Run Since IPO",
+      "Israel Signs $780m Compute Deal With Neocloud Nebius",
+      "AI Agent Startup Pickle Raises $73m, Partners With Korean Telcos"
+    ],
+    "concepts": [
+      "Export controls (reminder)",
+      "Custom silicon (reminder)",
+      "Entity list (reminder)",
+      "Vendor financing",
+      "Credit rating",
+      "Neocloud (reminder)",
+      "Equity stake",
+      "Foundry",
+      "Capital expenditure (reminder)",
+      "AI debt (reminder)",
+      "Underwriting",
+      "Systemic risk (reminder)",
+      "Index inclusion",
+      "IPO (reminder)",
+      "Sovereign AI",
+      "Neocloud (reminder)",
+      "AI agent (reminder)",
+      "Funding round (reminder)",
+      "Strategic investor"
+    ],
+    "links": [
+      "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUmZFSjZxM0tTejlHQ3dGVy1ienI3eV9POXp0Smk5TE54aHI5TDFwSDVtN0l0TW5qOTZCeVlZVV9LRlY2UGVVOC1yMVFMVUU1SFRXMnBSNEs2VEN4NXZMcW5JZ05DUjZlUVY2am1WOEVtMWkwZXFlOXBVU1VyTTlWWmZSTFB2VFZOTmNZTVdFSHl5dkNNbkIxSXpkYm85RTVhRTVYaFQzemVLbDFVa0VGaHRxUHVTdEhXTTFj?oc=5",
+      "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbHVnYzZnWkV6U0VPTWl6X251MDVSZTA4Wmh5d2dtWVBBVkZjMjJkVGpPYmxoaHd1MWpoQzNjMUpxQU9jUHY2cmQtckt3YjcwRUJoeVlDVmRISWM3WF9taE4tT3N0WTFLY1MwWkZ6dGhEYXJWZVc0QldmaWd2cmtFRTFMdFYwX0V3eUFQRnRHclJBRDJVU1Q3NC1VcUhibXptbFhCaA?oc=5",
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUGZBNWZYREdmTk12OXpwSUJtZmhONWthQTFEclM1Qjc1b0p6UjFic1dnTnozZU05NzlIejVJU2pWaTc3dkgzWDhKS1lXOUo2SlRMYVMySGxCeEU0UjB3bzZ2SEVJNWpUREswdkh0N1R1VmxaeEdKbVpMUDRGLTFOZF9zMjRHYVQyQjh5eQ?oc=5",
+      "https://news.google.com/rss/articles/CBMic0FVX3lxTE0yLTJ0NW5VV21neEtTTTU0SVN4bWVLeDF5N0JGN1VKUkhJS0o3dUpWX1NQQmhGdWF1VGxDMm1HdE1oS1Eyajl2cldRNkdNRzhtWXlNX0h5cF83clhfZk1ob01kcE5kaFdjb00yYnEzU1RZZzQ?oc=5",
+      "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+      "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUkY4UkNzcU9FakwzOEdFbHk3NDByYTZiLTBwbEdndC1aRGZRZExYemtVX284c3BPb2d4OUxBaThaZHUtMWZ2dkV2Z19Jd09iVXBON2FZQWx3OGZwQ0xRRHVSYTRyLVBueDBhdkVuUHJDby04RlBJdVFsZ2tXT0tGSnA2S181X1E?oc=5",
+      "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb0h0amVIaVZMRDNKdGxqM0NtRGtiTDNETFJaU25YSjZLSWcyTGxBdU5ncS1PQmdzQkRTb28wejZ5WF83bUJwWWhBcVUwZlpQc0toWTBScUtaYkl5dk04ME5yWXA5YUZmTkRncnR0WmtfM2FuVk1mclIxNGVieUVMUGd1RlpEUGdGaUhYZk9GZ3plRUpSOHNmWEY3cWRVcE9ET2hVa0ctWENkZWo5Q1ZiLXdraUlPdw?oc=5",
+      "https://news.google.com/rss/articles/CBMidkFVX3lxTE92cFprRzFvVklvbFQ1YXd4RWJneGhwZ0Y1Z3pDU1dwVWdhdjVJYy0xdzBDMWZRX0RfNjM4M2E0TmM4ZDRzUUFzM1N6a0NEYU54TlpjZnFXa2lTOUZvamFubW1LeUdSSGVXQjg0RG5LRHNBY2xmV3c?oc=5",
+      "https://news.google.com/rss/articles/CBMic0FVX3lxTE9pZ3JLV3czRGZ2anZnVmFMQk5McV9IaWlhUTZTWDdMUEdMeF9sd2NROHBuYWpJWm5lellSOERST0V2Wm9ZSFNia1g5NlVqczFnTHJqNGRGbWFEOFY1U2RuM3BBWWRlUTRZVkIzVVNZNXRIUzQ?oc=5",
+      "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNcE5NRll0X09pNDRkT3Uyb04tU0IzNmFVTGs3cVd2NWJfbUxqUjBVNzJTeXp6dU0tUFF4Yzl2X2Z6MUZKZ0x5XzV6aGwydHhEeS1DRTZkT0R0MDFsanpmQkVPUFdlT1M0OURKa0YyWHdvRER2VnpCNy1ULXpLdFJOa25HdU9NTWlkblU2MkVYdzhLU2w0RUVmRmdUMUVmejdnbk1sOHNxRU5UWVY1a0FzMWJnb2R5UnYyRWJEM1d4a2RER2hGZW9FcDRFclFWNzZ5d0pDOFFR?oc=5",
+      "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQT0x4RVkxY1g0ZnF4RS1OR1VvS05nMVRmQVdTc2lKWGltQm5WbkpQN1M2c092am1kREVsNmhPeER4QkMwQVB6LWk5YkFyc3FMemdpdU4tckxDMnVYaV9Lb3NQOEVlNEJabFJMLU92R3RBNzY5NXRoS0VaU3F0Z1drNGhDa2ZBNWhWV2dmOU1SVFppQWZyLVRvcndDR29uYkI0Wjh4VXNrZ2ZJOTRuakJIaVBLUk9kdEtSUGQ5cm9DUnZ3b1hBYnV5aW9aaTJzWmRRMGZlN05aRVE0ZVlKQnpYWFROYw?oc=5",
+      "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRHBQeWFFVVhjcHMzN09FUW5sUV9tUWFMRzQwcDBlRmF1dHVUdnJUS2xUdGttcG93SWJ4dUw1N1BlQ2dnZmZ2Qm9QVmZCeUJrbk9RNTJPQlpGOWZwSDZ1cm1pS21TNGo2dzhoUkhuM1lnekhXZ3NmRVQzYzlIVDFCenUtX3Z4SlZvOVRXSFctU2h0SlA1QlVkQ0xLQjRseU1yN0E?oc=5",
+      "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbUI0eEpEQUltU0R1VlNyNWM4TjJ4UzMxemMxZmtZWjMzVDRNaGdDQzN0YXFGTVZNOFd3VFA3bXMydHpyMmY4anBOUEthbmtDS0ppRFpuX2diVjBaUDgza1JTMlRNUWxzWjI1UURPZWxEUDdaNnpDNW44OVQ5X0Q0aDhsOFJvZ2V1MFZtX2djY0lsUlJJbFM1UHV4MWJmaDgyMlFVbXd6SHFXTTBKeDdsc0JRVQ?oc=5",
+      "https://news.google.com/rss/articles/CBMickFVX3lxTE52eFR1ak5QeGZDNTA2T09VdTU5a2hBaUtkc2NNSGdWNUl6cFNUc0wyVnB6b3NoMGxDQmZGM24zM2JGczdzTWMzcmNQS0ItRWlqb0M0RU9oMmV3WWpVRldwVG1jeHJWVHpWQ2FmNkI0b29CUQ?oc=5",
+      "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQnhHMG5TVHN3TV92NjJyX0Q2ckFYV2lhNk5nSURvZml2ZEtQWE91MVJiT2ZhZjVMT05jVVRmbFNyX2YwSlh2UE9OWGp5Ni1iNmJtNEs4SzEtRHh5RlA3RWNjR3RleUhvUG80ejU2MHREOWZSdmQ5aHVLTVJzMUdzWGM2eVpmek9VZ2VFc2hWOA?oc=5",
+      "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONFdwSG1ld05ueXhQX1RyVDFKQVo3RFIwY1hzZDBpSXp2akhsYThFNUxDaVBxd0pUam85UmRaRFlaZzhFZnN3MXhPaWRENUVYZ2V1eTN5OG95UjZyb3J4MWhVM3d1Wk5JdDBSMndZa3JwQlZZdmFzdXgteU02LS1EbGJPVXQ1LVFPMEdfTWlSQ2htTXlQSFE0NHdGSUxObzF6bTU4NHoxQjRkSktqWUxJU1VkakozRm8yLXdjRmxSSF9qeWZPcThPU2oxR1VnQzhaTVlZVnl0VzA3RS1mZWNhUDBSbDZ5Ymdr?oc=5",
+      "https://news.google.com/rss/articles/CBMizAFBVV95cUxQdEVLa3hDM293XzJuRVduWWtjNloycTBEMm5mU3Z0b0dteE1YaXdYR01va3I1T3VrckZvY05rM09mWmZOQk5ONnNCb3lVSFNLWlJZbE40dEdoVDduTnlOVEVWMFM5dy1aZGc4cmdFZXpTM25hVnNUMDg3TlZkS1I5cWl1TzhqbW9fd3JYQk1xS3ZOcUlfcmFhUTl1M1hhZms1T0wtN2QtRXFUTHdNYW5zaGJXUThDNDNTN3NWTkdCT3R2RmdibXVjTlRnVnTSAdIBQVVfeXFMUDNSdFJsUjVHaGxBcnZzNjAydVdLQWRydXNWbldTY0lETFRFaUhLc2FKclppM1Z4c1JwWUlYR00yR2cyUFdCNFM5d2hCZC03alYxdURsREw3Wmltdk95alI3a1NIZHl2TVdqSFZwSGk0Y0ZMbVNPNGwzbzBwTGE2d2RPMC1aR2pySlFWNlo0T0t4eUJ4T3pmVG9OMTBDUTBJMDVkWnZ3M016aTcxc3lYdVB4TGhVT2k2X1FTZHBKUmVhVnpNLXdFTE9VX3dfV3Fja3Zn?oc=5",
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ZRWJaVzVVRjVKQUhnYWlJdW81dkY3UHRwMVVsWnhUTGI5N3B2S2RMaHBKQ3NZN3l2cldnV293WWFPN0IxQkk1SFdaNGJOODFOcHZOU1hxWlN0Zk4tX05OVXJaSEZuRkFPQ0J2MGhQVU1mZTd4b1JFdzc3cDFJT2c?oc=5",
+      "https://news.google.com/rss/articles/CBMiV0FVX3lxTE43LWxDQlRmTlFJZEoyZ3lDLU1COGxSeHBNMDh0ZWd2dDkwbkYtQVBuTVFIU3YxclIzSFV4aFd3bi1KOG5TUXRFRTNndzF5WkNzUTczZmp0RQ?oc=5"
     ]
   }
 ]
