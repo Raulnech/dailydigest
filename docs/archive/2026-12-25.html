@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Morning Brief · Friday 25 December 2026</title>
+<meta name="theme-color" content="#3A55C8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F7; --paper:#FFFFFF; --ink:#141827; --muted:#5B6275; --line:#DDE0E8;
+  --industry:#3A55C8; --industry-soft:#E6EAFA;
+  --finance:#1C7453; --finance-soft:#E1F1EA;
+  --startups:#A8561A; --startups-soft:#F7EADF;
+  --code-bg:#161A26; --code-ink:#E4E7F0;
+  --right:#1C7453; --right-soft:#E1F1EA; --wrong:#B3261E; --wrong-soft:#FBE7E5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F121B; --paper:#171B27; --ink:#E8EAF1; --muted:#9AA1B4; --line:#2A3042;
+    --industry:#8FA3F5; --industry-soft:#20284A;
+    --finance:#6CCBA3; --finance-soft:#15332A;
+    --startups:#E8A06A; --startups-soft:#3A2618;
+    --code-bg:#0B0D14; --code-ink:#E4E7F0;
+    --right:#6CCBA3; --right-soft:#15332A; --wrong:#F2A29B; --wrong-soft:#3A1B19;
+  }
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:700px;margin:0 auto;display:grid;gap:36px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--industry);outline-offset:3px;border-radius:4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{display:grid;gap:10px}
+header .date{color:var(--muted)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--industry)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+nav a.industry{color:var(--industry)} nav a.finance{color:var(--finance)} nav a.startups{color:var(--startups)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:64px}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0;line-height:1.15}
+.panel > .mono{color:var(--muted)}
+.talk ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.toc{display:grid;gap:14px}
+.toc h3{margin:0 0 4px}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc li a{text-decoration:none}
+.toc li a:hover{text-decoration:underline}
+
+section{display:grid;gap:22px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;border-top:3px solid var(--c);padding-top:12px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:0;line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .mono{color:var(--c)}
+.industry{--c:var(--industry);--cs:var(--industry-soft)}
+.finance{--c:var(--finance);--cs:var(--finance-soft)}
+.startups{--c:var(--startups);--cs:var(--startups-soft)}
+
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:grid;gap:16px;scroll-margin-top:64px}
+article .kicker{color:var(--c)}
+article h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.standfirst{margin:0;font-size:18px;line-height:1.5;color:var(--muted)}
+.body{display:grid;gap:14px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65;max-width:65ch}
+.body p{margin:0}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.concepts{background:var(--cs);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.concepts .mono{color:var(--c)}
+.concepts dl{margin:0;display:grid;gap:10px}
+.concepts dt{font-weight:600}
+.concepts dd{margin:2px 0 0}
+.why{display:grid;gap:4px;border-left:2px solid var(--c);padding-left:14px}
+.why .mono{color:var(--c)}
+.why p{margin:0}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace}
+.walk{margin:0;padding-left:20px;display:grid;gap:6px}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+.tryit{background:var(--industry-soft);border-radius:10px;padding:12px 16px}
+.tryit p{margin:0}
+
+.q{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.q:first-of-type{border-top:0;padding-top:0}
+.scenario{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:17px}
+.q .ask{margin:0;font-weight:600}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.opts button:hover{border-color:var(--industry)}
+.opts button b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.opts button.right{background:var(--right-soft);border-color:var(--right)}
+.opts button.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.opts button:disabled{cursor:default}
+details{border-radius:10px}
+summary{cursor:pointer;font-weight:500;color:var(--industry)}
+.answer{display:grid;gap:8px;margin-top:10px}
+.answer p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+.gloss{margin:0;display:grid;gap:12px}
+.gloss dt{font-weight:600}
+.gloss dt a{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.archive{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.archive a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-variant-numeric:tabular-nums;font-size:14px}
+.archive a[aria-current]{border-color:var(--industry);color:var(--industry)}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono date">Friday 25 December 2026 · 15 min read</span>
+  <h1>AI Morning <em>Brief</em></h1>
+  <p class="lede">Today's AI and fintech news as short articles, with every key concept explained, a bit of Python, and a scenario quiz to check it stuck.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#industry" class="industry">The AI industry</a>
+  <a href="#finance" class="finance">AI &amp; finance</a>
+  <a href="#startups" class="startups">Startups &amp; funding</a>
+  <a href="#code">Code corner</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<div class="panel talk">
+  <span class="mono">If you only read one thing</span>
+  <h2>Three things to be able to say today</h2>
+  <ol><li>Google is reportedly pouring billions into its own chips as its search business feels the squeeze from AI competition.</li><li>DeepMind&#39;s new MultiVerse benchmark shows even the best AI agents still bungle about three in ten everyday tasks.</li><li>Gary Gensler says the AI spending boom looks like a bubble that could pop within two years.</li></ol>
+</div>
+
+<div class="panel">
+  <span class="mono">In today's brief</span>
+  <div class="toc">
+  
+    <div class="industry"><h3 class="mono" style="color:var(--c)">The AI industry</h3>
+      <ul><li><a href="#story-0">Google Bets Big on Chips With Search Revenue Under Pressure</a></li><li><a href="#story-1">DeepMind&#39;s MultiVerse Benchmark Finds Top AI Agents Still Fail 30% of Everyday Tasks</a></li><li><a href="#story-2">Supermicro Accused of Helping Smuggle Nvidia AI Chips to China</a></li></ul>
+    </div>
+  
+    <div class="finance"><h3 class="mono" style="color:var(--c)">AI &amp; finance</h3>
+      <ul><li><a href="#story-3">Gensler Says AI Boom Is a Bubble That Could Burst Within Two Years</a></li><li><a href="#story-4">Citi Warns High US Interest Rates Could Threaten AI Investment Boom</a></li><li><a href="#story-5">FCA Warns AI Trading Agents May Need Full Regulatory Authorisation</a></li></ul>
+    </div>
+  
+    <div class="startups"><h3 class="mono" style="color:var(--c)">Startups &amp; funding</h3>
+      <ul><li><a href="#story-6">AI Coding Startup Factory Acquires Browser-Agent Maker Composite</a></li><li><a href="#story-7">Defence Drone Maker Quantum Systems Reaches $11bn Valuation</a></li></ul>
+    </div>
+  
+  </div>
+</div>
+
+
+<section id="industry" class="industry">
+  <div class="sec-head">
+    <span class="mono">Section 1</span>
+    <h2>The AI industry</h2>
+    <p>Big labs, big tech and the direction of travel.</p>
+  </div>
+  
+  <article id="story-0">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Google Bets Big on Chips With Search Revenue Under Pressure</h3>
+    <p class="standfirst">Alphabet is reportedly ramping up spending on its in-house chips as rivals chip away at its core search business.</p>
+    <div class="body"><p>Alphabet is reportedly increasing investment in its own custom-built chips, known as TPUs, as pressure mounts on its traditional search advertising revenue. The move comes as AI chatbots and search tools from competitors give users new ways to find information without clicking through to Google&#39;s results pages.</p><p>Google has spent years developing its own silicon rather than relying solely on Nvidia&#39;s chips, a strategy that lets it control costs and tailor hardware specifically to its own AI models. Building chips in-house is expensive upfront but can pay off at scale, since Google avoids paying a margin to an outside supplier for every chip it needs.</p><p>The bigger question is whether this spending will pay off quickly enough. Search advertising has long funded nearly all of Alphabet&#39;s profit, so a serious and sustained decline would force the company to lean even harder on its chip investments and cloud business to keep growing.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPREtjZWZVQmliNVRSbTRBaWlLUHFtYWhqRnZJQWlZUW9OLVBDNTRhdjdMUzllZXJvOFF3MUY0VnpLWUhNNURWa1R0bGpNQTdBWlVFbE05Z1BVNnl5Z1NRSENGaGhyX2xOaUlESGp0ZFZsQmFUVmgwRlRFM3FtS0JTRldKSDZDODVsNU9yVDZvM1AtSW1PRWM5NmtrSEpBRmN6UVZ0azZCaENSV2oxLVZwajVB?oc=5" target="_blank" rel="noopener">Bloomberg.com</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Custom silicon</dt><dd>Reminder: this means a company designs its own computer chips rather than buying off-the-shelf ones, aiming for better performance or lower long-term costs.</dd></div><div><dt>Capital expenditure</dt><dd>Reminder: capex is money spent on long-term assets like chips, data centres or buildings, as opposed to day-to-day running costs.</dd></div><div><dt>TPU</dt><dd>A Tensor Processing Unit is Google&#39;s own chip, built specifically to speed up the maths behind AI models, rather than a general-purpose chip like those from Nvidia.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is a live example of how tech giants are hedging against competitive threats by controlling their own hardware supply chain. In an interview, you could point out that vertical integration in chips is becoming a competitive weapon, not just a cost-saving measure.</p></div>
+  </article>
+  
+  <article id="story-1">
+    <span class="mono kicker">The AI industry</span>
+    <h3>DeepMind&#39;s MultiVerse Benchmark Finds Top AI Agents Still Fail 30% of Everyday Tasks</h3>
+    <p class="standfirst">A new Google DeepMind test designed around real-world chores shows even the best AI agents stumble on roughly a third of them.</p>
+    <div class="body"><p>Google DeepMind has released a new benchmark called MultiVerse, built to test how well AI agents handle everyday tasks rather than narrow, artificial puzzles. According to reports, even the top-performing agents still fail close to 30% of the tasks set in front of them.</p><p>Benchmarks like this matter because they give the industry a shared yardstick for progress, rather than relying on marketing claims. An AI agent is a system that can take actions on its own, such as browsing the web, filling in forms or booking something, rather than just answering questions in a chat window. Testing agents on everyday tasks, things like managing files or completing multi-step errands, is much harder than testing them on exam-style questions, because real life is messy and unpredictable.</p><p>The results are a reminder that despite breathless claims about autonomous AI, these systems are still unreliable enough that a human often needs to check their work. That has big implications for companies rushing to deploy agents in customer service or finance, where a 30% failure rate would be unacceptable without oversight.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQVldjaWJRWXY3LXl1TFIzak1XSnZDcmRkTWhRczg2cUp4OXJvWVlEZk9zY3MxcmpUVUZIWGFIRzZWQ1ZJMGlocldNbW8yYm0tc0tyOE9yUW1FSldlUzNMdVg1WEtSWjlHdUtzY0pqUkQ2RzZ4MkZqQm5HUktMQkt5S1FDR3VraE1yQkNUVmNmSnhZWWNCNm83Q0hEUHRrV0lHR0tUWGF2M1VkUmV4MG1oNXpwNFZ0R05uU0tWcFoxekk?oc=5" target="_blank" rel="noopener">The Decoder</a> · <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQcE1DV2xwd2dqYzVlTDdyS0RvRUJ3bDNtMmRhSW9GclNtUUJzczYwYlF3SUt5MUlKdmRqTmx0MHc5d3RiSFg4cm0ySU9vTHV4ZFVueXVPRWpMaTlKTE54eWc5ci1WSkJoLWV2M1ZjSHhQd0xoTDhmM3p2WWZpYlNjZS1PZDNzVG44eXhaenltMVlOOEFWQmZjdmxfMWQzLWN3bHk1bVVlcmNqTEdZbWlF?oc=5" target="_blank" rel="noopener">Arageek</a> · <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE90SlB6bUlpTHdIUldPblNHS2VYR0FBV1NwdFpjQUQ4MTBxSjQxcUhWVklWWGhTREdGaWtyN25GeGVQWWNPSXU3RlhzbzVyUS1uelRMNEZTVlF6SmJsdzIzZWpkVGxKZFVYT044U1FEMDhWSHpfSlQ2RWpqQnY1cGM?oc=5" target="_blank" rel="noopener">Crypto Briefing</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI agent</dt><dd>Reminder: software that can take multi-step actions on its own, like booking a flight or fixing a bug, rather than just chatting back and forth.</dd></div><div><dt>Benchmark</dt><dd>A standardised test used to compare how different AI systems perform on the same tasks, a bit like a driving test that every model has to take.</dd></div><div><dt>Evals</dt><dd>Short for evaluations: the structured tests researchers run to measure how well an AI model or agent performs, which is how figures like a 30% failure rate get calculated in the first place.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This matters for anyone building or buying AI agent products, since it shows why human-in-the-loop checks remain essential rather than optional. If you&#39;re asked in an interview whether a company should deploy a fully autonomous AI agent, citing a concrete failure rate like this is a strong, evidence-based answer.</p></div>
+  </article>
+  
+  <article id="story-2">
+    <span class="mono kicker">The AI industry</span>
+    <h3>Supermicro Accused of Helping Smuggle Nvidia AI Chips to China</h3>
+    <p class="standfirst">Reports allege that servers made by Supermicro have been used to route restricted Nvidia AI chips around US export controls into China.</p>
+    <div class="body"><p>According to reports from the New York Times and other outlets, Supermicro, a major maker of servers that house Nvidia&#39;s AI chips, has been named as one of Nvidia&#39;s biggest liabilities over claims it has facilitated the smuggling of restricted chips into China. The allegations describe a pattern where advanced chips meant to stay within approved markets reportedly ended up in China despite US export controls.</p><p>Export controls are US government rules that restrict the sale of advanced technology, including top-tier AI chips, to certain countries over national security concerns. Diversion risk refers to the danger that products sold to one buyer get rerouted to a restricted destination, often through intermediaries or shell companies. Supermicro&#39;s servers are a key link in the AI hardware supply chain because they package Nvidia&#39;s chips into usable systems, which reportedly made them a convenient point for reselling abroad.</p><p>If the allegations hold up, it could intensify scrutiny of Nvidia&#39;s supply chain and its partners, and potentially put more companies at risk of being added to the US entity list, a register of firms barred from receiving sensitive American technology without special permission.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNYS1KQy1mTG52SUM1QWVGaGpoVlJaSkdFMWdTY0lxb3FLcHdJdTRsY3lLVG9uVkh6c0RfenBuRmJRZ3NpT0h1OVZZUmNYSWU2VE9qVVdYZlJ3RzhlOVBmcWpoS09KRzFoWUkwSE1UbVd5OG1palNqQUVkX1VfWHlRRTYwekhsWk9zOVdNVTZOeGpkOE9RMjBBdE45Q1dWcjI3Vl83dQ?oc=5" target="_blank" rel="noopener">AI Weekly</a> · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOM0Z2STIzdU9sRDQzYmxCREJWSGxnMkRzcUlSVGJOejdtc2JCZ21aNURQVm5PVFpHLU5iOTRRQzZVQ1BFZVRwN1JJdHp5M2d6UDl1a0lidjJVZFJNN2ctbXg0TFNDNS1TVm4yeHJWTXdycWdIMTJGSmd3T2pPdUZ5Ul9jQnk5RTRM?oc=5" target="_blank" rel="noopener">조선일보</a> · <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNQUV6b0djcHpkM1ZLNXlGWmVVaDNRa091YWRBczBoX3dlNmsxN0p0VEZIdHNtNWVXM3NBQmx5MGpoTC1odl9samlGU0dPQWhmODgybkN6aDZJaFEwcWdMTUZvaUc4NkFzZUVQaWk1MVZjOWhaZzVSdmlIRHNxRkpSeVgwd2l4MVE0RGJESTRPRXJUOHZSdUhZbVJ5dDZJVFMzTzk5QmRyeU9WcmZmMzFPSg?oc=5" target="_blank" rel="noopener">Neowin</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Export controls</dt><dd>Reminder: US rules restricting the sale of certain advanced technologies, including top-end AI chips, to specific countries for national security reasons.</dd></div><div><dt>Diversion risk</dt><dd>Reminder: the danger that goods sold to an approved buyer are secretly rerouted to a restricted country, often through middlemen.</dd></div><div><dt>Entity list</dt><dd>Reminder: a US government blacklist of companies that need special approval to receive sensitive American technology.</dd></div><div><dt>Supply chain</dt><dd>The network of companies, from chipmakers to server assemblers to resellers, that gets a product like an AI chip from factory to final customer.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This story matters for anyone in compliance, trade law or hardware procurement, since supply-chain diversion is becoming one of the biggest legal risks in the AI chip industry. It also connects to Google&#39;s chip investment story above, showing why some firms prefer building their own silicon rather than relying on a chain of third-party suppliers.</p></div>
+  </article>
+  
+</section>
+
+<section id="finance" class="finance">
+  <div class="sec-head">
+    <span class="mono">Section 2</span>
+    <h2>AI &amp; finance</h2>
+    <p>Where Wall Street and the City meet AI, as users and as funders.</p>
+  </div>
+  
+  <article id="story-3">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Gensler Says AI Boom Is a Bubble That Could Burst Within Two Years</h3>
+    <p class="standfirst">Former SEC chair Gary Gensler has reportedly warned that heavy AI spending resembles a bubble likely to peak by around 2028.</p>
+    <div class="body"><p>Gary Gensler, who previously chaired the US Securities and Exchange Commission, has reportedly said the current AI investment boom looks like a bubble, with spending expected to crest within 12 to 24 months. He pointed to the scale of capital expenditure flowing into AI infrastructure as a sign that valuations may be running ahead of actual returns.</p><p>A bubble describes a situation where asset prices or investment levels rise far beyond what underlying profits can justify, often fuelled by hype and fear of missing out, before eventually correcting sharply. Capital expenditure, the huge sums tech companies are spending on chips and data centres, has become the main yardstick analysts use to judge whether the AI boom is sustainable.</p><p>Gensler&#39;s comments add a prominent voice to a growing chorus of sceptics questioning whether AI spending can keep climbing at its current pace. If capital expenditure does crest as he suggests, companies that borrowed heavily to fund AI data centres could face pressure to show returns quickly, rather than years down the line.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFAxRzNvdFJaMHNBX1RhUWZ6eUJ2TlljX3EzUDdzaTFXcGdhc2xOcWxJclQ4MVlSWFRjRXkyVkNXalZNYktxMEdfUlRYckpHZENQWWNOWElTQWd1b0E?oc=5" target="_blank" rel="noopener">BigGo Finance</a> · <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNWDY4Z0pQbk9lcEFDTTF2bThIV1lMV01QT3FpN3V4OU4zX0t1UmtWRUZ3aGFpVHJmVkhqVU5RUEVNaXZqWlVnQWphdGgwcWI4ZjRGbFhiN0ZfTmdwcFdHcklLQmdtWEhMSTZMZW9pRTZSYlZOa0JDS2hDTkVLblkzSWM4bFFESm10Sms3WE8zS3ZVWWRZSWlvMWxQRGhkS0JrZHc?oc=5" target="_blank" rel="noopener">CNBC</a> · <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNS2JnU1lJbDdhb2xxSlNkeHNfMDRjTWVtTnJoX1cyNTlOQXNSdEtTeFppVXBmZ0JLUjBNUl9yUk52Ul8zWUV1a2F6NTVjeFN3dWNaVlctbXNaQkdCUmN2ZEx0bUd2V01RWUc0dU1Ga3FTZzlxcko5Wm1EaGVMQjV6Y2laS2pSaWw1WWRUNHljM1BkZEJQMEYwMk9La0pJcGVXLW1LWEFqYUdMY0lYQ0hRZm1meUxwZGgwbkhBTUdRSGFtd9IBxwFBVV95cUxNWGdzdkwzNVAwTXZHOGttNmFYcXhiR1RhRllUSHFiek9qZ01aUDVDZXN6SWo5ZFhoeGFya3hlZzQ2WTNtaThBY2pBSDdwNExvbnVwd0RYUW1UYmtXMWFZRVVwbGdwVTZWTEhTOTRzUnlOOVo5WkotWTM1eXp3U2tDNDAzN2J3TjhxOXd3TE5aWEMwU3k4MGpiVG5oakZ3cXlOSmhYa0hPcXBpSzlZUTMxbTZxdnpTckhURlN4VU9UcEVaS1RET2s4?oc=5" target="_blank" rel="noopener">Asianet Newsable</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>AI bubble</dt><dd>A situation where AI-related spending and valuations rise faster than the actual profits companies are generating, raising the risk of a sharp correction once expectations reset.</dd></div><div><dt>Capital expenditure</dt><dd>Reminder: capex is long-term investment spending, like building data centres or buying chips, as opposed to everyday running costs.</dd></div><div><dt>Market correction</dt><dd>A sudden drop in asset prices after they have been judged to be overvalued, often following a period of rapid growth driven by hype.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This is a useful talking point in any finance interview this week, since it shows scepticism about AI valuations is now coming from mainstream regulators, not just critics on the sidelines. It links directly to the capex and debt concerns raised in other recent AI infrastructure stories.</p></div>
+  </article>
+  
+  <article id="story-4">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>Citi Warns High US Interest Rates Could Threaten AI Investment Boom</h3>
+    <p class="standfirst">Analysts at Citi reportedly say that if the Federal Reserve keeps interest rates high, it could choke off the flow of money funding America&#39;s AI buildout.</p>
+    <div class="body"><p>Citi has reportedly flagged that elevated US interest rates pose a risk to the enormous capital expenditure driving the AI boom. Much of the AI infrastructure buildout, from data centres to chip factories, has been financed with borrowed money, and higher rates make that borrowing more expensive.</p><p>When central banks like the Federal Reserve keep interest rates high, it becomes costlier for companies to take on new debt or roll over existing loans. For an industry that has taken on significant AI debt to fund rapid expansion, sustained high rates could squeeze margins and slow the pace of new projects.</p><p>The warning adds to a growing list of financial risks around AI spending, alongside concerns about bubble valuations and debt concentration among a small number of lenders. If rates stay elevated for longer than markets currently expect, some AI infrastructure projects could be delayed or scaled back.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EY29nZ1M3bUxYT3RVdTB1eDRnSGk1eXFSMDI5X3lzLWh3RktyanNGcHNvbG1UZ1UyUnIyTnV4bGNJZFBUa0ZBU0F4VkV3amZodVk2T2ViZXhvdw?oc=5" target="_blank" rel="noopener">TOKENPOST</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Federal funds rate</dt><dd>The interest rate set by the US Federal Reserve that influences borrowing costs across the economy; when it&#39;s high, loans for things like data centres become more expensive.</dd></div><div><dt>AI debt</dt><dd>Reminder: the borrowing that tech and infrastructure companies have taken on to fund AI data centres and chip purchases.</dd></div><div><dt>Capital expenditure</dt><dd>Reminder: capex is the heavy upfront investment spending, such as building data centres, that AI companies rely on to scale up.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>Understanding how interest rates interact with corporate debt is core knowledge for any fintech or banking role, and this story gives you a concrete, current example to discuss in an interview. It also reinforces the Gensler bubble story above by adding a specific mechanism, higher rates, for why the AI spending boom could slow.</p></div>
+  </article>
+  
+  <article id="story-5">
+    <span class="mono kicker">AI &amp; finance</span>
+    <h3>FCA Warns AI Trading Agents May Need Full Regulatory Authorisation</h3>
+    <p class="standfirst">Britain&#39;s financial watchdog has told tech firms that autonomous AI agents making trading decisions could trigger the same licensing rules as human traders.</p>
+    <div class="body"><p>The UK&#39;s Financial Conduct Authority has reportedly warned technology companies that deploying autonomous AI agents to make trading decisions may require them to obtain full regulatory authorisation, the same kind of licence human-run trading firms need. The warning reflects growing concern that AI agents acting independently in financial markets blur the line between software tools and regulated financial activity.</p><p>Regulatory authorisation is the formal permission a firm must obtain from a regulator like the FCA before it can legally carry out activities such as trading or giving financial advice. An AI agent that can independently place trades or manage a portfolio starts to look less like a helpful tool and more like an unlicensed trader, which is why the FCA is paying close attention.</p><p>The warning signals that regulators are not waiting for AI agents to cause a crisis before stepping in, and firms building trading tools will likely need to build compliance into their products from the start rather than treating it as an afterthought.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPR2RxTHQ4bzBHcFVLd1JJN1l0eENod21BUmVDS1RmeHBGZGNFWjRVM28yRWVQRmwycE1URV8tNUJTUnczSk9HdmlEd09BeVdKdHBSTm8yYUpBNWxhdk5zMTBTX1dWdEFyQ3VuRXgzQzlGNFlvYVAxTDZBQThkT3M4TWhNZUx5aFZGUEstUUxQcmVvOVhjck16V3JqMzJzdm51WTlkX1RSa3NsWkh1WHU1NDNJcmNNdzR2VE00UG5oc1lYeWRHZFVEdEI0bw?oc=5" target="_blank" rel="noopener">UKTN</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Financial Conduct Authority (FCA)</dt><dd>Reminder: the UK regulator responsible for overseeing financial firms and markets to protect consumers and maintain market integrity.</dd></div><div><dt>Regulatory authorisation</dt><dd>Formal permission a company must get from a regulator before it can legally perform activities like trading, lending or giving financial advice.</dd></div><div><dt>Algorithmic trading</dt><dd>Using computer programs, including AI agents, to make buy and sell decisions automatically, often faster and more frequently than a human could manage.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This matters for anyone building fintech products that use AI agents, since regulatory requirements can completely change a product&#39;s design and cost. In a job interview, flagging that autonomous agents in finance may trigger licensing obligations shows you understand that AI capability and legal permission are two separate hurdles.</p></div>
+  </article>
+  
+</section>
+
+<section id="startups" class="startups">
+  <div class="sec-head">
+    <span class="mono">Section 3</span>
+    <h2>Startups &amp; funding</h2>
+    <p>Who raised, how much, and what investors are betting on.</p>
+  </div>
+  
+  <article id="story-6">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>AI Coding Startup Factory Acquires Browser-Agent Maker Composite</h3>
+    <p class="standfirst">Factory has bought Composite to extend its AI coding assistants, known as Droids, beyond fixing code into acting across the web.</p>
+    <div class="body"><p>Factory, a startup building AI coding assistants called Droids, has reportedly acquired Composite, a startup focused on browser-based AI agents. The deal is designed to let Factory&#39;s Droids take actions beyond the codebase itself, such as navigating websites and interacting with web applications to complete tasks.</p><p>Factory&#39;s Droids are a form of vertical AI, AI products built to serve one specific industry or workflow, in this case software engineering, rather than being general-purpose assistants. Composite&#39;s browser-agent technology lets AI systems click buttons, fill in forms and navigate web pages the way a human would, which could help Droids test and fix software bugs that only show up when an application is actually running in a browser.</p><p>The acquisition reflects a broader trend of AI coding startups expanding their agents&#39; reach from writing code to actually operating software, blurring the line between a coding assistant and a general digital worker.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPZk1Ib09jYUU3YWx1bHQtTEQ4dzIxS2YwOHhqdnpDcEZBYjJKYnllNWR4bFhHanEzNDB3Z2NxRXRzTlVURzlLQldTQVkwU0dxZFlpYXVsUzJucVZydkV6ekRlTnQtQ2VFUFhOWXBYeEZHd2VvaEViejZRV1J5azhsaQ?oc=5" target="_blank" rel="noopener">The Next Web</a> · <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQS1kwcUcyTWUxUmtxZnJRVFI2MnRiUUdDX3ZadFVxbWg0QjdVbDRuLUwzQ1ExTXVJc3NEaFY3OG13dm5XRUViWVF1cmF4VmsyT3JLV3JpUHBnN0RoWjhqSlBkVGNaaDNSc2NWdnlmSWVBMk41VVZ4NjczZTQ4eWl2X2EwZVA4Nk1jcy1uZ2pVQlJXaEFMWkNN?oc=5" target="_blank" rel="noopener">MLQ.ai</a> · <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYUYxZ045dXc1czR5MmJUNWpTSERKaE5VTURCS1BHeHZpSlJ2YS1hLU1vQXF1Tk5nd25laWxPck9DaUNfU1c4d2lLV19Zd1VtcUs1dk8xUk8zc3FELU45OWgtZUZwRGZ1bkNoWHF0SVpiZHJscllYaWVPVUNXVW5NWUxVS3YtbXNfeVVuZUVIbzQxUFhNTW5FTEpDMko5SWhyX3B3d1Bjcm5Fdw?oc=5" target="_blank" rel="noopener">AI Weekly</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Acquisition</dt><dd>Reminder: when one company buys another outright, usually to gain its technology, team or customers rather than building those things from scratch.</dd></div><div><dt>Vertical AI</dt><dd>Reminder: AI products designed for one specific industry or task, such as coding or legal work, rather than being general-purpose like a chatbot.</dd></div><div><dt>Browser agent</dt><dd>An AI system that can control a web browser directly, clicking links and filling forms, letting it complete tasks on websites the way a person would.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This shows how AI coding startups are racing to make their agents more capable and autonomous, a trend relevant to anyone pursuing software engineering or AI product roles. It also ties back to DeepMind&#39;s benchmark story, since browser agents are exactly the kind of everyday, multi-step task where current AI systems still frequently fail.</p></div>
+  </article>
+  
+  <article id="story-7">
+    <span class="mono kicker">Startups &amp; funding</span>
+    <h3>Defence Drone Maker Quantum Systems Reaches $11bn Valuation</h3>
+    <p class="standfirst">German drone startup Quantum Systems has reportedly been valued at $11 billion following its latest funding round.</p>
+    <div class="body"><p>Quantum Systems, a German maker of defence drones, has reportedly reached an $11 billion valuation after its most recent funding round. The jump reflects surging investor interest in defence technology startups amid heightened geopolitical tensions across Europe.</p><p>A funding round is when a startup raises money from investors in exchange for equity, and its valuation is the price tag investors put on the entire company based on that deal. Quantum Systems makes drones used for surveillance and reconnaissance, a category of defence technology that has drawn growing government and investor attention since the war in Ukraine highlighted the battlefield value of unmanned aircraft.</p><p>The valuation places Quantum Systems among the most highly valued defence startups in Europe, underscoring how capital that once avoided the defence sector is now flowing into it, partly driven by AI-enabled systems that make drones more autonomous and capable.</p></div>
+    
+    <p class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFBOQTk0NDJFWFdjUEt4R1E5VGdOLXVubHhVMHZlQmc0Rm5FVXVsdjdpWXoyUEd2NVpxb2FEeHhOU29kYnBXQWs1aFhRanpMTWl1Y2Nz?oc=5" target="_blank" rel="noopener">Wowtale</a></p>
+    
+    <div class="concepts">
+      <span class="mono">Key concepts in this story</span>
+      <dl><div><dt>Valuation</dt><dd>Reminder: the estimated worth of a company, usually set by what investors are willing to pay for a stake in it during a funding round.</dd></div><div><dt>Funding round</dt><dd>Reminder: a round in which a startup raises money from investors by selling them a share of the company.</dd></div><div><dt>Defence tech</dt><dd>Technology built specifically for military or security use, such as surveillance drones, an area that has seen a sharp rise in startup funding recently.</dd></div></dl>
+    </div>
+    
+    <div class="why"><span class="mono">Why it matters for you</span><p>This story matters for anyone tracking where venture capital is flowing, since defence technology has become one of the hottest sectors alongside AI infrastructure. It&#39;s also a good example to raise in a startup interview to show you understand how geopolitical events can directly drive valuations.</p></div>
+  </article>
+  
+</section>
+
+
+
+<div class="panel" id="code">
+  <span class="mono">Code corner</span>
+  <h2>Scoring an AI Agent Benchmark</h2>
+  <p class="src">Based on: <a href="#story-1">DeepMind&#39;s MultiVerse Benchmark Finds Top AI Agents Still Fail 30% of Everyday Tasks</a></p>
+  <p style="margin:0">DeepMind&#39;s MultiVerse benchmark tests AI agents on everyday tasks and found they still fail about 30% of the time. Here&#39;s a tiny simulation of how you might score an agent&#39;s results on a batch of tasks using nothing but the Python standard library.</p>
+  <pre><code>import json
+
+# Fake results: did the agent complete each task successfully?
+results = [
+    {&#34;task&#34;: &#34;book a table&#34;, &#34;success&#34;: True},
+    {&#34;task&#34;: &#34;fill in a form&#34;, &#34;success&#34;: False},
+    {&#34;task&#34;: &#34;summarise an email&#34;, &#34;success&#34;: True},
+    {&#34;task&#34;: &#34;reschedule a meeting&#34;, &#34;success&#34;: False},
+    {&#34;task&#34;: &#34;buy a train ticket&#34;, &#34;success&#34;: True},
+]
+
+total = len(results)
+successes = sum(1 for r in results if r[&#34;success&#34;])
+failures = total - successes
+
+fail_rate = failures / total * 100
+
+summary = {
+    &#34;total_tasks&#34;: total,
+    &#34;successes&#34;: successes,
+    &#34;failures&#34;: failures,
+    &#34;fail_rate_percent&#34;: round(fail_rate, 1)
+}
+
+print(json.dumps(summary, indent=2))</code></pre>
+  <span class="mono">Line by line</span>
+  <ol class="walk"><li>`results` is a list of dictionaries, each representing one task the agent attempted, with a `task` name and a `success` flag.</li><li>`total = len(results)` counts how many tasks were attempted in total.</li><li>The generator expression `sum(1 for r in results if r[&#34;success&#34;])` counts how many tasks had `success` set to True, giving us the number of wins.</li><li>`failures` is simply the total minus the successes, and `fail_rate` converts that into a percentage.</li><li>`summary` packages everything into a dictionary, and `json.dumps(..., indent=2)` prints it as neatly formatted JSON, the same kind of structured output you&#39;d get back from a real evaluation pipeline.</li></ol>
+  <div class="tryit"><p><b>Try it:</b> Add three more tasks to the `results` list, mixing successes and failures, then rerun the script and check whether the new fail rate goes up or down compared to the original 40%.</p></div>
+</div>
+
+<div class="panel" id="quiz">
+  <span class="mono">Quiz · apply today's concepts</span>
+  <h2>What would you do?</h2>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 1</span>
+    <p class="scenario">Your team is deciding whether to let a new AI agent handle customer support tickets completely on its own, without any human reviewing its responses before they go out.</p>
+    <p class="ask">Based on DeepMind&#39;s MultiVerse benchmark findings, what is the strongest argument for keeping a human in the loop for now?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>AI agents are banned from customer service work by regulators</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Even top AI agents still fail around 30% of everyday tasks, so unsupervised deployment risks frequent mistakes</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Customers always prefer speaking to a human regardless of accuracy</span></button></li><li><button type="button" data-i="3"><b>D</b><span>AI agents cannot process natural language questions from customers</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The benchmark showed that even leading AI agents fail roughly a third of everyday tasks, which is a concrete, evidence-based reason to keep human oversight. The other options are either false (there&#39;s no such ban, and agents clearly can process language) or an unsupported generalisation about customer preference.</p>
+        <div class="chips"><span>AI agent</span><span>Benchmark</span><span>Human-in-the-loop</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 2</span>
+    <p class="scenario">You&#39;re interviewing at a UK fintech that wants to launch an AI agent capable of automatically placing trades for clients without any human sign-off.</p>
+    <p class="ask">What should you flag as a key regulatory consideration based on the FCA&#39;s recent warning?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>The agent only needs a data protection registration, nothing else</span></button></li><li><button type="button" data-i="1"><b>B</b><span>Autonomous trading agents may require the firm to obtain full regulatory authorisation, similar to human traders</span></button></li><li><button type="button" data-i="2"><b>C</b><span>AI agents are automatically exempt from financial regulation since they are software</span></button></li><li><button type="button" data-i="3"><b>D</b><span>The FCA only regulates banks, not technology companies offering trading tools</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> The FCA warned that autonomous AI trading agents may need the same full regulatory authorisation as human-run trading operations, because independently making trading decisions is a regulated activity. The other options understate the regulatory requirements or wrongly assume software is automatically exempt.</p>
+        <div class="chips"><span>Financial Conduct Authority (FCA)</span><span>Regulatory authorisation</span><span>AI agent</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="0">
+    <span class="mono" style="color:var(--muted)">Scenario 3</span>
+    <p class="scenario">As a junior analyst at a bank, you&#39;re asked to summarise why some commentators are worried about the scale of AI infrastructure spending.</p>
+    <p class="ask">Which combination of factors from today&#39;s news best explains the bubble concern raised by Gary Gensler and Citi?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>Rising capital expenditure funded partly by debt, combined with the risk that high interest rates make that debt more expensive to service</span></button></li><li><button type="button" data-i="1"><b>B</b><span>AI chips are becoming cheaper every year, which worries investors</span></button></li><li><button type="button" data-i="2"><b>C</b><span>Too few companies are investing in AI, creating a supply shortage</span></button></li><li><button type="button" data-i="3"><b>D</b><span>Regulators have banned further investment in AI data centres</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: A.</b> Gensler&#39;s bubble warning and Citi&#39;s concern about high interest rates both centre on the scale of debt-funded capital expenditure in AI infrastructure, and how rising rates could make that debt harder to service. The other options misstate the facts: chip costs aren&#39;t the issue, investment is surging rather than scarce, and there&#39;s no such ban.</p>
+        <div class="chips"><span>AI bubble</span><span>Capital expenditure</span><span>AI debt</span><span>Federal funds rate</span></div>
+      </div>
+    </details>
+  </div>
+  
+  <div class="q" data-correct="1">
+    <span class="mono" style="color:var(--muted)">Scenario 4</span>
+    <p class="scenario">You&#39;re in a startup pitch meeting where a defence drone company cites Quantum Systems&#39; $11 billion valuation as proof that investors love the sector.</p>
+    <p class="ask">What is the most accurate way to interpret that $11 billion figure?</p>
+    <ol class="opts"><li><button type="button" data-i="0"><b>A</b><span>It is the exact amount of annual profit Quantum Systems reported</span></button></li><li><button type="button" data-i="1"><b>B</b><span>It is the price investors have put on the whole company based on its latest funding round, not a guaranteed future profit figure</span></button></li><li><button type="button" data-i="2"><b>C</b><span>It represents the total amount of debt the company has taken on</span></button></li><li><button type="button" data-i="3"><b>D</b><span>It is a government-set price fixed by regulators for defence startups</span></button></li></ol>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><b>Answer: B.</b> A valuation reflects what investors were willing to pay for a stake in the company during its latest funding round; it is an estimate of worth, not a measure of profit, debt or a regulated price. The other options confuse valuation with unrelated financial metrics.</p>
+        <div class="chips"><span>Valuation</span><span>Funding round</span><span>Defence tech</span></div>
+      </div>
+    </details>
+  </div>
+  
+</div>
+
+<div class="panel" id="glossary">
+  <span class="mono">Glossary</span>
+  <h2>Every concept from today</h2>
+  <dl class="gloss"><div><dt>Acquisition<a href="#story-6">see story</a></dt><dd>Reminder: when one company buys another outright, usually to gain its technology, team or customers rather than building those things from scratch.</dd></div><div><dt>AI agent<a href="#story-1">see story</a></dt><dd>Reminder: software that can take multi-step actions on its own, like booking a flight or fixing a bug, rather than just chatting back and forth.</dd></div><div><dt>AI bubble<a href="#story-3">see story</a></dt><dd>A situation where AI-related spending and valuations rise faster than the actual profits companies are generating, raising the risk of a sharp correction once expectations reset.</dd></div><div><dt>AI debt<a href="#story-4">see story</a></dt><dd>Reminder: the borrowing that tech and infrastructure companies have taken on to fund AI data centres and chip purchases.</dd></div><div><dt>Algorithmic trading<a href="#story-5">see story</a></dt><dd>Using computer programs, including AI agents, to make buy and sell decisions automatically, often faster and more frequently than a human could manage.</dd></div><div><dt>Benchmark<a href="#story-1">see story</a></dt><dd>A standardised test used to compare how different AI systems perform on the same tasks, a bit like a driving test that every model has to take.</dd></div><div><dt>Browser agent<a href="#story-6">see story</a></dt><dd>An AI system that can control a web browser directly, clicking links and filling forms, letting it complete tasks on websites the way a person would.</dd></div><div><dt>Capital expenditure<a href="#story-4">see story</a></dt><dd>Reminder: capex is the heavy upfront investment spending, such as building data centres, that AI companies rely on to scale up.</dd></div><div><dt>Custom silicon<a href="#story-0">see story</a></dt><dd>Reminder: this means a company designs its own computer chips rather than buying off-the-shelf ones, aiming for better performance or lower long-term costs.</dd></div><div><dt>Defence tech<a href="#story-7">see story</a></dt><dd>Technology built specifically for military or security use, such as surveillance drones, an area that has seen a sharp rise in startup funding recently.</dd></div><div><dt>Diversion risk<a href="#story-2">see story</a></dt><dd>Reminder: the danger that goods sold to an approved buyer are secretly rerouted to a restricted country, often through middlemen.</dd></div><div><dt>Entity list<a href="#story-2">see story</a></dt><dd>Reminder: a US government blacklist of companies that need special approval to receive sensitive American technology.</dd></div><div><dt>Evals<a href="#story-1">see story</a></dt><dd>Short for evaluations: the structured tests researchers run to measure how well an AI model or agent performs, which is how figures like a 30% failure rate get calculated in the first place.</dd></div><div><dt>Export controls<a href="#story-2">see story</a></dt><dd>Reminder: US rules restricting the sale of certain advanced technologies, including top-end AI chips, to specific countries for national security reasons.</dd></div><div><dt>Federal funds rate<a href="#story-4">see story</a></dt><dd>The interest rate set by the US Federal Reserve that influences borrowing costs across the economy; when it&#39;s high, loans for things like data centres become more expensive.</dd></div><div><dt>Financial Conduct Authority (FCA)<a href="#story-5">see story</a></dt><dd>Reminder: the UK regulator responsible for overseeing financial firms and markets to protect consumers and maintain market integrity.</dd></div><div><dt>Funding round<a href="#story-7">see story</a></dt><dd>Reminder: a round in which a startup raises money from investors by selling them a share of the company.</dd></div><div><dt>Market correction<a href="#story-3">see story</a></dt><dd>A sudden drop in asset prices after they have been judged to be overvalued, often following a period of rapid growth driven by hype.</dd></div><div><dt>Regulatory authorisation<a href="#story-5">see story</a></dt><dd>Formal permission a company must get from a regulator before it can legally perform activities like trading, lending or giving financial advice.</dd></div><div><dt>Supply chain<a href="#story-2">see story</a></dt><dd>The network of companies, from chipmakers to server assemblers to resellers, that gets a product like an AI chip from factory to final customer.</dd></div><div><dt>TPU<a href="#story-0">see story</a></dt><dd>A Tensor Processing Unit is Google&#39;s own chip, built specifically to speed up the maths behind AI models, rather than a general-purpose chip like those from Nvidia.</dd></div><div><dt>Valuation<a href="#story-7">see story</a></dt><dd>Reminder: the estimated worth of a company, usually set by what investors are willing to pay for a stake in it during a funding round.</dd></div><div><dt>Vertical AI<a href="#story-6">see story</a></dt><dd>Reminder: AI products designed for one specific industry or task, such as coding or legal work, rather than being general-purpose like a chatbot.</dd></div></dl>
+</div>
+
+<div class="panel">
+  <span class="mono">Past digests</span>
+  <ul class="archive"><li><a href="../archive/2026-12-25.html" aria-current="page">2026-12-25</a></li><li><a href="../archive/2026-12-24.html">2026-12-24</a></li><li><a href="../archive/2026-12-23.html">2026-12-23</a></li><li><a href="../archive/2026-12-22.html">2026-12-22</a></li><li><a href="../archive/2026-12-21.html">2026-12-21</a></li><li><a href="../archive/2026-12-20.html">2026-12-20</a></li><li><a href="../archive/2026-12-19.html">2026-12-19</a></li><li><a href="../archive/2026-12-18.html">2026-12-18</a></li><li><a href="../archive/2026-12-17.html">2026-12-17</a></li><li><a href="../archive/2026-12-16.html">2026-12-16</a></li><li><a href="../archive/2026-12-15.html">2026-12-15</a></li><li><a href="../archive/2026-12-14.html">2026-12-14</a></li><li><a href="../archive/2026-12-13.html">2026-12-13</a></li><li><a href="../archive/2026-12-12.html">2026-12-12</a></li><li><a href="../archive/2026-12-11.html">2026-12-11</a></li><li><a href="../archive/2026-12-10.html">2026-12-10</a></li><li><a href="../archive/2026-12-09.html">2026-12-09</a></li><li><a href="../archive/2026-12-08.html">2026-12-08</a></li><li><a href="../archive/2026-12-07.html">2026-12-07</a></li><li><a href="../archive/2026-12-06.html">2026-12-06</a></li><li><a href="../archive/2026-12-05.html">2026-12-05</a></li><li><a href="../archive/2026-12-04.html">2026-12-04</a></li><li><a href="../archive/2026-12-03.html">2026-12-03</a></li><li><a href="../archive/2026-12-02.html">2026-12-02</a></li><li><a href="../archive/2026-12-01.html">2026-12-01</a></li><li><a href="../archive/2026-11-30.html">2026-11-30</a></li><li><a href="../archive/2026-11-29.html">2026-11-29</a></li><li><a href="../archive/2026-11-28.html">2026-11-28</a></li><li><a href="../archive/2026-11-27.html">2026-11-27</a></li><li><a href="../archive/2026-11-26.html">2026-11-26</a></li></ul>
+</div>
+
+<footer>Written by Claude from the linked sources. Check the original article before quoting figures in an interview.</footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach(function (q) {
+  var correct = Number(q.dataset.correct);
+  var buttons = q.querySelectorAll(".opts button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var picked = Number(b.dataset.i);
+      buttons.forEach(function (x) {
+        var i = Number(x.dataset.i);
+        if (i === correct) x.classList.add("right");
+        else if (i === picked) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      q.querySelector("details").open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
