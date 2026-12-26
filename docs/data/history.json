@@ -1,57 +1,5 @@
 [
   {
-    "date": "2026-12-19",
-    "headlines": [
-      "DeepMind researcher Neel Nanda resigns, warns of 'AI Chernobyl'",
-      "Micron's revenue quadruples as AI memory shortage keeps prices soaring",
-      "Nvidia pushes cloud providers to police chip smuggling to China",
-      "Block to pay $964m over Cash App money-laundering failures",
-      "FCA fines Equifax \u00a3781,000 over overseas data access failures",
-      "JPMorgan and Bank of America back $21bn US chip project",
-      "Stripe buys AI routing start-up OpenRouter for $7.5bn",
-      "Palo Alto Networks to buy security start-up Clutch for AI identity risks"
-    ],
-    "concepts": [
-      "Interpretability (reminder)",
-      "AI alignment (reminder)",
-      "Existential risk (reminder)",
-      "High-bandwidth memory (HBM)",
-      "Gross margin",
-      "Memory supercycle",
-      "Neocloud (reminder)",
-      "Diversion risk (reminder)",
-      "Know Your Customer (KYC)",
-      "Anti-money laundering (AML)",
-      "Bank Secrecy Act",
-      "Financial Conduct Authority (FCA) (reminder)",
-      "Regulatory perimeter (reminder)",
-      "Underwriting bank (reminder)",
-      "Capital expenditure (reminder)",
-      "LLM routing",
-      "Valuation (reminder)",
-      "Identity and access management (IAM)",
-      "AI agent (reminder)"
-    ],
-    "links": [
-      "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUDlLeE5pcXFvZ0NlbzB6NFBVVXhLRGlhTWs4Nl9VS0xKSHktdzgyS0pNRkNCb01ZVjJnT3Y3NTBDejdZemF2MERicy0tRXlUb1RwV1c1MmE2a1RsdXRNNGxBdXppenUwbjlhUWNVLXVpMS1ZaWpkMDJPaVFBekk3ZWF2UGZGNlBZazFhQVJYVlItZw?oc=5",
-      "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPbEtsckdLV2pFLUpjaXJFYkg2VUVuS0liUVNCMUtjSWdUTHVwMWRjNENIZHlDZDA5emR4dU44SUlBNVcwUG8yWjB5bXFaeDBZdEw1N2hzcFRtNFFZX0RraVJyN2dFVmZZXzlPd2ZNYzRKYWZaQThDNldLNGY4cFhFeEtZOXpIY01oeXNjcHlMUE9rUVlJRjVvVVJXNXZXbHMxQzZMMzRnZUF4ZExOczZMeE15b0ExRUxRSGtvMFFCS1FhYk5nUmhENks4TDlSSDQ5Vnc?oc=5",
-      "https://news.google.com/rss/articles/CBMijwJBVV95cUxPQWNxZ0VOTkNXeTRXWHFlbTc1Ni11NFJxWnpZcXY4V0JaZFE5QWV6cTMxQzEyX3llT0ozcUR0cDBialpYYXREZjJaRl9FSDZSVlFlZ2N2TERvWW4xcUJjaDJPY2E0cmthR3JnT3VmdkdqSWNESWJYaTZnOVktN2RxVUt4WFJXRkFoaXlNX3RUS256STJzcmhoME8yaEFnVUdxdFVDOXgyQTQ0TDZDeEJ4UU85NVBweEpCRVhZVjFTMkFqZ2hna3doWm9LVk1PNGZqSGpMbFVqM05hRjVCX2doaTN4b1J3QXZUc252NUNWZmFQUmlpYkZVODBBWU9yamQtbUo3TnhEVzhIdldKaXhB0gGUAkFVX3lxTE9nX1I3czZmTFBoTEh2Y1NFcDdJRnlWcDZzci1nQ1BaSnNFQmEtM2FjNG1nY1pVWmdOaXM2M0hrZ2dpQVFaZ3gtS3p5SXZmdWNseFFEc2NMZm9rRDhJNTVOb2dFd2J0b0I4d0pnVk8xanctX2h2UHF5OUdaclFkVU9iT0todjQ1STFIVWlyT0pTa1Z2bUFxcTRURU10U3hCVlk1bkF4UVY4QklVeEU4TDZxdXdUcnVXd0tidjdDelFFc20xbVNOV2prd0trenp2dmV2TDlmdXFUTDRFWV9OZmUxZHdQOGVsUkM3SS1WTUpzakRITHJzc0hHeEhtTVFCME5zRV9Jc1ZfTGRZSzh2dVBjRW04Yg?oc=5",
-      "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
-      "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html",
-      "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
-      "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
-      "https://www.finextra.com/newsarticle/48917/block-agrees-964m-settlement-over-cash-app-aml-failures?utm_medium=rssfinextra&utm_source=finextrafeed",
-      "https://www.finextra.com/newsarticle/48918/fca-fines-equifax-for-failing-to-protect-consumer-credit-data?utm_medium=rssfinextra&utm_source=finextrafeed",
-      "https://news.google.com/rss/articles/CBMipwFBVV95cUxONDhZSXdTSk5PM1hYdWxPRzVFNUNrRzlyMUJJN2dXTndsVmRRREdVbmlLUXM5VDViOWpZUk4yQldrTk1SMlVqWm52LW43LXNSQWJzU1NBbmhCaEI1Sjlyd2VIWXZhZzZqQXE0OXc2a0dCZHhsbS1yZTEzN1JObFFwa1h2LTVrYS04dVZmRzZtaG1hTlBYcWpDZ0tpREpMd2paZmxpck0wVQ?oc=5",
-      "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc3I1a1RUTUJIZ3ByT1ZqZ2VucHF4dDVYV3hqRXhBME9YS3V1N2J2eEdseFZmZWwyWGJXRkVQemQyOGpMQmRVVTJFZkc1X3l1c3UzQWU3bnNGWEc5Q1ZhOFBwaE50MUpzQURlZ2o0MllldlhMbzdGZTBwT05NeTVrODV1X2tBUnVla0dHR3lZdER5YUdwT1F0dElpQm9tSTQtQmtZei1pNW9aa0nSAVZBVV95cUxPVzZJX2xtdEZzYm93UkZDa3pYX0h0Q2RLT1dOY2dQS1FRQ0dMVDlOWS1CMTVqaDNycjBCa0J6VHZ0RGlDQTI2dU9JNEtsa0lDS0tzaG5adw?oc=5",
-      "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcm5pYmZPclVNSTg0aU5VcU9DazFmX0dnNTNlaTNGdWxoNVg1QUlfNkFsYS1lenhJVXNZR2FOT2JmTGowZE5vQUR0TG54QlJvZkh2WVhCRm1xTGhuejFhNXhraFFRSUFyaU4yRWU4aXNNZ2RTbTNxV1YtM3hmN1J3OVdtWnRDY0pEbVN1VW5Jb1JwOUwzaHNiemJUYk9GTEdhbUcxQUgzY2JzeWNTaE5GMGdCVU1qYmlGUDUyaU53?oc=5",
-      "https://news.google.com/rss/articles/CBMinAFBVV95cUxNa18zZlFMQzNvd0tDaVNfZ3pyNzJDa0RDOTdGNmp1eUdsUmdiLW1idDcyYkZEamoyeXpFUkU1Y081QlQ1bU1QS2tKTWM0TVNvTENycENLNVpWRFR5MVNEYnJnUXhPUXZXUzBIU3FIUlV1TFF6OWRzb0pIWU83YU9Ja3pvRWVCUDFGN3JzejlzSUJ1WTNJVG5KTFVtYjQ?oc=5",
-      "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbHRSbXNYeUxnak80dmdqNjlOdmRsMmRaTW5nSTVDVDdXMTluSU5tRG1sSHZUNkNOTEFVVDFtemZlN01MTUVmcmxfaGRHd2dJdC02MXVsZ1pZNV9pR1E1RHhhbzlpNllLNHdBV1YyWUZZX2dFTExaUU8xTE9pUWx3MXBmUThjVzA0SnhlZFpJckZvY2dFa3FEMC1ZS2xIVVVTd0FBRjRQT2E?oc=5",
-      "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRkdJbDZ2Z3VSdm9MSUxlamlBVHNDaGxwMU81bDVLNnFPcDNMeEpDMUZSSy02QlI1bWduSXRBbGdQVWdVeThpNy0zakNTTXl3b3MzSGRiMmp6TmRSS3IzdW9YTk13UGNic1M1SEFNYTVDUjkwYjZ3SFdIUGZVU2dKaExfckxLQzd0YnpiMnIxSkFwS0N3dVI0Mg?oc=5",
-      "https://news.google.com/rss/articles/CBMiYkFVX3lxTE45TEVoRGRUdy1Xd1pfV0ZsRlFGWVBuanctU09ZVU1HNl9ybHFINHVfZXVvMExaVEx0OHZaSTdocW5Na3NpTlVFSFVyQzc3MnNPaFBCY3U3LUNKTFR5andSa2ln?oc=5"
-    ]
-  },
-  {
     "date": "2026-12-20",
     "headlines": [
       "FAA Whistleblower Says AI Tool 'SMART' Is Confusing Air Traffic Controllers",
@@ -405,6 +353,28 @@
       "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbzE4Rlk4X1g0VEoxN3hFdHZXTkVEaHhxMnV2am9xVXA0ZVVRcVBOelU0eERmLWhEclBfN0RPYzVEMFFVUm5KNnctamFYT2FYSkkwc3JRTWtZTUdCMWY0Q2dxSDBDaUlaaFhsWG5ycnRwTGt6dTZCV1JrS2w1T1R3V051R1pYeEFrY2g0aEhxdw?oc=5",
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTzdaRmNhcUo5ZGJVeFNQdGgwNFhnSlU4SDZBZnptTzZtZnRBOEo1MjhQdlJMclQ1ZkY1NzVLTy1zRVViSlFCT1Z1U0I3dmRVZWZfTGRyQS1EeGFpZnRqeWVFcndndE53S0R6RnNRSjdGSHNhUlVFcUg4SlhrLWd3V2lrWG5NT0lxSHJUZW9YSGI5UkJUU3JBVUtmRGlJMVRIWncweHQ1WnI4dVZJQ2ZNVg?oc=5",
       "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBOQTk0NDJFWFdjUEt4R1E5VGdOLXVubHhVMHZlQmc0Rm5FVXVsdjdpWXoyUEd2NVpxb2FEeHhOU29kYnBXQWs1aFhRanpMTWl1Y2Nz?oc=5"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "headlines": [
+      "S&P Cuts Nvidia's Outlook to Negative Over $118bn in AI Financing Guarantees",
+      "EU Sets 2026-2028 Compliance Dates for AI Act After Digital Omnibus Changes"
+    ],
+    "concepts": [
+      "Credit rating",
+      "AI debt",
+      "Concentration risk"
+    ],
+    "links": [
+      "https://news.google.com/rss/articles/CBMimwFBVV95cUxNa2QxRWtadFRzbEhHY0ZGZDdiZVpiSmU5d2V1X2dNbnBCTUxaMVdoMDNWUmEtbDJfdVdXVWd1cGNSNElvRmFranRsTlRuRVM4bUZQNjl3TDdYYlhPdWZkVmQ0RmV2cDFvTUt1Z0tLUjQ5NlRMNmRYWEx4RVFNUlVhank2VVFQYUhPNTFTWmtQcU0zMFVVc2dDQ0ZoSQ?oc=5",
+      "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUzlxRkkyVy03ZkNncnViT09pVGY3b1RaT0w4ekhhaG1OUm5KajdzRk1Hck94MDliUXNZakJxNkFqU19iUkZHVjVXMndESURCUmVCd2V4U1IyYjN2Y21hMjd1ZW5jNXJVLXVJTXBidWxGNjU0UFFEZ0Y2LVJTVXRKX1VNUVVnWXRqRmFVZVZ6U2tDMUd4Z2c?oc=5",
+      "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNZWYxQVNkYjc2R2Z3a2h3dFgxQVBpMUtVNVNjYUwyWUtNYUc3cU5MU3BJMWtQc3h2QzhkbGFYMkxjZGk1bUF1bnhFVFpmYnZwZ2lEMno4d0FUTkRqSU5oLWNIeGlYQnNLVHZuZUNLcVoyV1Q1dUgtRGozUDU5clhRZ2FyVmRHTmROc1pqZ0x6MElYQ3FYVE5uSkQtWUxlV2tzSTBlUWtTN1RESmh4dlgtcWU4VDJYNU5UM1NGZDVkQlhTM2haV0dLT1dFR09lWEhsc1ZlUndHMFNDR3VQ0gHYAUFVX3lxTE90VmhNNGZzUWVTQXZKalZzNndNVUR3V2p1M3hLOVVtSGx0ai1YNTZrSkFkSDJhUUpER1RjeXZuOExseGdlNjNlSzI4MnRvNmtQWGNpSEg0NUpGM1IwVHpLMTA3TDFOWDdFX3Z0VzZvRkhISzhRZllLT0VkYmZZMl96M3haZzRockNFT3NfRW1SZGdZREtrVTVlNEVBQUtWN1hDRUdQdDFxQVdJLThrMEd2MG5HSHg3enFRcVpEQVJRaDBnR0V4MDZBVUhGaE1DQk83akJvaVktRQ?oc=5",
+      "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPNm85MlAwbDJGZ1BzLXJ6cWViSTNQc2tUOW02c3BwYmgxc29pZkFrdFZwZzFQQ2sxNDlPRFJZeWpxMjRVZlVYLURzQVBpSXRObGRPZXVONEUxdF9WenhMTXI0TXd6dGVRbE8yWGxjZ3FneDEySzN0dG00S3o0RzVnNUpzbVdncWFMbF91cmowdDdjMFNKQ0l3WERXWUFaakJCSXByZXdxS0Y3TGJMUDJjZEI2Ml9adGxGblo2QTRZamhFTEZ1SUhvYTRlenNnSXRmTXRmZlVCWG0tTE1Semxxeg?oc=5",
+      "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOXc1ZU5DMWZMQ21KYk5ieGhLTkVieWtEQ0FhTzdEX2hxaHNLQzlOcUU1RnFxVlNTLVBhT3RnekpBM2RfVTYxcXBGUHBiVjA4dDJVNXdTbVVROG1zLUlzNGc0ZENxUUVpbGowWkpjZ2pnVFZsT2hDUXNyMmdQbHFwS1ExSlhNcWh4ZGwyeHgwUmlGY3NBUTBTU0FzeEZaVHIyV2RtSElldkZpTTNXemZ1YmhyM25EVVFVM3I1cERVTlJNWHVCd0pZdHIta19UbE1xTm5RTU9pSdIB3AFBVV95cUxOcE55NjcxbG13akpYbmZUdmFCOWx4Vl9yN3JZbV8zUk1Mc0pNUGpkVXhzcXlrbk1aY1hNUHo5dHR1N0xsZzVXOUJyMHQ5U05qZHBYUUFrOC0xazZTdEdvNHNKMHFnaTExb3JFUlpzNTYyZ3RBODZGVFBzNjBvZG5wN2ZpdW1tdFBSamhrQ3U0dTRDWGN4Xzg4bzUyQkJocUpBQTduNUxSS01rS1JYQ3hKYzRabEhFZWgwWk5FX0lPakFwV0hweFU3cFBDUHdqQ3oyaFFjb25WSEwyN0dP?oc=5",
+      "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVTVOV0R6VWR6dE5BUW4waU9IZTFEWUtXUWFfdXh3VnhfTTVqSFJVc24wSTVPUHRSVU1GRTlvZ082RDN6SlAxdk1jSVpMWlNmZHJ6WXFNcWJVNDRJZ0RSUmFBblZfQ2tvaUE0MFYyWk9Vc3ZrdDVDLUQtS2JSZTAwVEFKNVpFRlNTM0xrNXZ5eFRLQ0VjdExyRkw0OFBOSGFOTG1uaF9uVDB2bmVwc0thcTRrWnk0X3RB?oc=5",
+      "https://news.google.com/rss/articles/CBMiigFBVV95cUxPN05faGtvbnFVMldVekM4WUhqc2tTaDUzbjhNNExjdndkcWJyS0ZUeFZrYzBjaVJ4a1Y2cFNfTXhvakVRdUdTV0RuVVg1dk4zMGdYYkNxWDlkSW00QkhWTjI0NUFEWjBJcmQ3N3BNSHNveC1rdDFRRUhXbUlVZkRHZWhDa0hJRlJLSXc?oc=5",
+      "https://news.google.com/rss/articles/CBMi1wFBVV95cUxONll4bHpSQk9mclZMa05kRFd3NjNYWXVSdTFQenpCeEF6a2dTNVJ5WmNIeF9ERnhlNC02V20ycGVGdUUxODdLTHo2RDhGUEJPS3h3WmktWWRsRlV3dldsYzhBTE9lQXlYNWdCb25WYlZxcWszNm10OTA1S09Gd1J2Q3g5cUFzUFBiU2FYdDc4TG5YSmdYcEpsdE9sQjRQNnhVVjd5d0t4SS0yb3d1amZIUmV3ZHczX0g2TG9Fd0dONS0xYkliNG5LMExqell1bHVuejBYbmdkTQ?oc=5"
     ]
   }
 ]
